@@ -1,0 +1,142 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Appointment {
+  id              String   @id @default(uuid())
+  bookingId       String   @unique
+  name            String
+  phone           String
+  email           String
+  service         String
+  date            String
+  time            String
+  preferredDoctor String
+  notes           String?
+  status          String   @default("Pending")
+  activeSlotKey   String?  @unique
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([bookingId])
+  @@index([status])
+}
+
+model Enquiry {
+  id        String   @id @default(uuid())
+  enquiryId String   @unique
+  name      String
+  phone     String
+  email     String
+  subject   String
+  message   String
+  status    String   @default("New")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([enquiryId])
+  @@index([status])
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String   @default("Clinic Manager")
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([email])
+}
+
+model BlogPost {
+  id             String    @id @default(uuid())
+  title          String
+  slug           String    @unique
+  excerpt        String
+  content        String
+  featuredImage  String    @default("/images/implants after.jpg.jpeg")
+  imageAltText   String    @default("Fiji Dental Care Featured Image")
+  categoryId     String?
+  category       Category? @relation(fields: [categoryId], references: [id])
+  categoryName   String?   // legacy fallback string
+  author         String
+  status         String    @default("Draft") // "Draft" | "Published" | "Scheduled" | "Archived"
+  featured       Boolean   @default(false)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([featured])
+  @@index([categoryId])
+}
+
+model Category {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  slug        String     @unique
+  description String?
+  blogPosts   BlogPost[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Notification {
+  id            String   @id @default(uuid())
+  type          String   // e.g. "APPOINTMENT_NEW", "ENQUIRY_NEW", "APPOINTMENT_CANCELLED", "APPOINTMENT_CONFIRMED", "BLOG_PUBLISHED"
+  description   String
+  referenceId   String?  // ID of the appointment, enquiry, or blog post
+  referenceType String?  // e.g. "APPOINTMENT", "ENQUIRY", "BLOG"
+  isRead        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+
+model PageContent {
+  id        String   @id @default(uuid())
+  pageSlug  String   @unique
+  content   String   // JSON string
+  updatedAt DateTime @updatedAt
+}
+
+model OfferPopup {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  offerText   String?
+  imageUrl    String?
+  imageAlt    String?
+  buttonText  String?
+  buttonUrl   String?
+  isActive    Boolean   @default(false)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model GlobalSettings {
+  id                 String   @id @default(uuid())
+  clinicName         String   @default("Fiji Dental Care")
+  logoUrl            String   @default("/images/IMG-20260718-WA0012.jpg.jpeg")
+  phone              String   @default("+91 94421 57174")
+  whatsapp           String   @default("9442157174")
+  email              String   @default("info@fijidentalcare.in")
+  address            String   @default("M579, Vruksha Plaza, Shop no. 4, Rayakotta Housing Board, Phase 10, Hosur - 635109")
+  facebookUrl        String?
+  instagramUrl       String?
+  appointmentBtnText String   @default("Book Appointment")
+  updatedAt          DateTime @updatedAt
+}

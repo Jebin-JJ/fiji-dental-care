@@ -1,0 +1,54 @@
+# CMS Expansion Phase 2 Task List
+
+- [x] 1. Database Schema & Seed Data
+  - [x] Update `prisma/schema.prisma` to add `BlogPost` and `Notification` models, and add `name` to `AdminUser`
+  - [x] Apply Prisma changes (`npx prisma db push`)
+  - [x] Update `prisma/seed.ts` to include demo blog posts and seed notifications
+  - [x] Seed the database (`npx tsx prisma/seed.ts`)
+- [x] 2. REST API Endpoints
+  - [x] Create `/api/admin/blog` and `/api/admin/blog/[id]` API handlers
+  - [x] Create `/api/admin/notifications` API handler
+  - [x] Create `/api/admin/settings` API handler
+  - [x] Create `/api/admin/search` API handler
+  - [x] Create CSV exports: `/api/admin/export/appointments`, `/api/admin/export/enquiries`, `/api/admin/export/blog`
+- [x] 3. Public Forms & Blog Pages
+  - [x] Create public articles index `/blog`
+  - [x] Create public dynamic page `/blog/[slug]`
+  - [x] Update public APIs to dispatch notifications (POST `/api/appointment`, POST `/api/enquiry`)
+- [x] 4. Sidebar & Header Layout Integration
+  - [x] Update `/admin/layout.tsx` to support notifications bell popover and state triggers
+  - [x] Implement Global CRM Search header result overlays
+  - [x] Add "Blog" and "Settings" links to the navigation sidebar
+- [x] 5. Dashboard Enhancements
+  - [x] Add "Today's Schedule" section to `/admin`
+  - [x] Add "Quick Actions" block
+  - [x] Integrate Blog statistics & recent posts list
+- [x] 6. Appointments Calendar View
+  - [x] Implement List View / Calendar Grid toggle inside `/admin/appointments`
+  - [x] Build the interactive Monthly Grid Calendar
+- [x] 7. Settings & Blog CMS Management Pages
+  - [x] Create `/admin/settings/page.tsx` tabs (Profile, Security, Notifications)
+  - [x] Create `/admin/blog/page.tsx` list index
+  - [x] Create `/admin/blog/new/page.tsx` editor with slug auto-generator
+  - [x] Create `/admin/blog/[id]/edit/page.tsx` editor with preview capabilities
+- [x] 8. Testing & Verification
+  - [x] Run `npm run lint` and fix warnings/errors
+  - [x] Run `npm run build` to verify compiling output
+
+# Concurrency-Safe Slots Booking System (New)
+
+- [x] 1. Database Constraint
+  - [x] Add unique `activeSlotKey` field to `Appointment` model
+  - [x] Update seed file with unique slots (`npx prisma db push --accept-data-loss` and `npx tsx prisma/seed.ts`)
+- [x] 2. Availability Endpoints
+  - [x] Create `/api/appointments/availability` GET query handler matching weekdays
+- [x] 3. Booking Validations
+  - [x] Update `/api/appointment` POST with strict server-side scheduling rules
+  - [x] Throw 409 conflict responses on double-booking race conditions
+- [x] 4. Frontend Selector
+  - [x] Destructure `watch` and `setValue` inside `components/shared/appointment-form.tsx`
+  - [x] Fetch active slots on date change, disable booked options, and block Sunday/past selections
+- [x] 5. Admin Integration
+  - [x] Implement cancellation release and reactivation validations in `/api/admin/appointments/[id]` PATCH handler
+  - [x] Create availability checking view under `/admin/appointments/availability` and link it to roster
+  - [x] Add slot available vs booked counts widget to Admin Dashboard

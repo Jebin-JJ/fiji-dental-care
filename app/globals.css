@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-gold: var(--gold);
+  --color-coffee: var(--coffee);
+  --color-coffee-light: var(--coffee-light);
+  --color-beige: var(--beige);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  --background: #FFF8F0; /* Cream */
+  --foreground: #2D2118; /* Dark Coffee Text */
+  --card: #F8F3EB; /* Soft Beige */
+  --card-foreground: #2D2118;
+  --popover: #FFF8F0;
+  --popover-foreground: #2D2118;
+  
+  --primary: #4A3428; /* Dark Coffee Brown */
+  --primary-foreground: #FFF8F0;
+  
+  --secondary: #6B4F3F; /* Warm Brown */
+  --secondary-foreground: #FFF8F0;
+  
+  --muted: #E7D8C9; /* Light Sand */
+  --muted-foreground: #6B4F3F;
+  
+  --accent: #C9A66B; /* Accent Gold */
+  --accent-foreground: #FFF8F0;
+  
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #E7D8C9;
+  --input: #E7D8C9;
+  --ring: #C9A66B;
+  --radius: 1.25rem;
+  
+  --gold: #C9A66B;
+  --coffee: #4A3428;
+  --coffee-light: #6B4F3F;
+  --beige: #F8F3EB;
+  --cream: #FFF8F0;
+  --sand: #E7D8C9;
+  
+  --font-playfair: var(--font-playfair-display), Georgia, serif;
+  --font-inter: var(--font-inter-sans), system-ui, sans-serif;
+}
+
+.dark {
+  --background: #1A120B; /* Rich dark warm brown background */
+  --foreground: #F8F3EB;
+  --card: #2D2118; /* Dark coffee brown card */
+  --card-foreground: #F8F3EB;
+  --popover: #2D2118;
+  --popover-foreground: #F8F3EB;
+  
+  --primary: #FFF8F0; /* Cream text/button on dark background */
+  --primary-foreground: #2D2118;
+  
+  --secondary: #E7D8C9; /* Light Sand */
+  --secondary-foreground: #2D2118;
+  
+  --muted: #4A3428; /* Dark Coffee */
+  --muted-foreground: #E7D8C9;
+  
+  --accent: #C9A66B; /* Accent Gold */
+  --accent-foreground: #1A120B;
+  
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #4A3428;
+  --input: #4A3428;
+  --ring: #C9A66B;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-playfair);
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(248, 243, 235, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.dark .glass {
+  background: rgba(45, 33, 24, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 166, 107, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Magnetic / Button effects */
+.btn-magnetic {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 3D and floating animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-reverse {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+
+.animate-float-1 {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-3 {
+  animation: float-reverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 10s ease-in-out infinite;
+}
