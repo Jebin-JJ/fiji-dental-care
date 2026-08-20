@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 import { ClientLayout } from "@/components/layout/client-layout";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PromoPopup } from "@/components/shared/promo-popup";
@@ -80,23 +79,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfairDisplay.variable} h-full antialiased`}
-      suppressHydrationWarning
+      className={`${inter.variable} ${playfairDisplay.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-background text-foreground antialiased pt-16">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <JsonLd type="Dentist" data={dentistSchemaData} />
-          <PromoPopup />
-          
-          <ClientLayout>
-            {children}
-          </ClientLayout>
-        </ThemeProvider>
+      <body className="min-h-screen flex flex-col font-sans bg-background text-foreground antialiased pt-16">
+        <JsonLd type="Dentist" data={dentistSchemaData} />
+        <PromoPopup />
+        
+        <ClientLayout>
+          {children}
+        </ClientLayout>
       </body>
     </html>
   );

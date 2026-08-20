@@ -1,7 +1,8 @@
 "use client";
 
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Clock, ShieldCheck, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { Mail, Phone, MapPin, Clock, ShieldCheck } from 'lucide-react';
 import { useGlobalSettings } from '@/hooks/use-global-settings';
 
 export function Footer() {
@@ -42,9 +43,15 @@ export function Footer() {
           
           {/* Clinic Brand & Info */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-xl bg-accent flex items-center justify-center text-slate-950">
-                <Sparkles className="w-4.5 h-4.5 text-primary" />
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="relative w-9 h-9 rounded-xl overflow-hidden bg-white/90 border border-[#C9A66B]/30 flex items-center justify-center p-1 shrink-0 group-hover:scale-105 transition-transform duration-200">
+                <Image 
+                  src="/images/fiji_logo.webp" 
+                  alt="Fiji Dental Care" 
+                  width={32} 
+                  height={32} 
+                  className="object-contain"
+                />
               </div>
               <span className="text-lg font-bold tracking-tight text-white font-serif">
                 Fiji Dental <span className="text-accent font-sans">Care</span>

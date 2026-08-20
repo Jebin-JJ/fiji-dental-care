@@ -13,7 +13,7 @@ const fallbackDoctor = {
   qualifications: 'MDS Prosthodontics · Dr. MGR University',
   bio: 'Dr. Ajila Theresita MDS, is a highly trained Prosthodontist and Implantologist dedicated to restoring smiles with precision and artistry. Specializing in dental implants, full-mouth rehabilitation, crowns, bridges, and smile makeovers, Dr. Ajila combines clinical excellence with a gentle, patient-centered approach. With a strong foundation in advanced prosthodontic techniques, she is passionate about helping patients regain not just their bite, but their confidence.',
   specializations: 'Dental implants, Crowns & bridges, Full-mouth rehabilitation, Veneers, Dentures',
-  profileImage: '/images/doctor profile.png'
+  profileImage: '/images/dental_profile_aji.webp'
 };
 
 export default function MeetDoctorPage() {

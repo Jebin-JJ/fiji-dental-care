@@ -78,33 +78,6 @@
   --font-inter: var(--font-inter-sans), system-ui, sans-serif;
 }
 
-.dark {
-  --background: #1A120B; /* Rich dark warm brown background */
-  --foreground: #F8F3EB;
-  --card: #2D2118; /* Dark coffee brown card */
-  --card-foreground: #F8F3EB;
-  --popover: #2D2118;
-  --popover-foreground: #F8F3EB;
-  
-  --primary: #FFF8F0; /* Cream text/button on dark background */
-  --primary-foreground: #2D2118;
-  
-  --secondary: #E7D8C9; /* Light Sand */
-  --secondary-foreground: #2D2118;
-  
-  --muted: #4A3428; /* Dark Coffee */
-  --muted-foreground: #E7D8C9;
-  
-  --accent: #C9A66B; /* Accent Gold */
-  --accent-foreground: #1A120B;
-  
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #4A3428;
-  --input: #4A3428;
-  --ring: #C9A66B;
-}
-
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -123,13 +96,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(201, 166, 107, 0.15);
-}
-
-.dark .glass {
-  background: rgba(45, 33, 24, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 166, 107, 0.1);
 }
 
 /* Custom Scrollbar */

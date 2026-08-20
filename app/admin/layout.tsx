@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { 
   LayoutDashboard, 
@@ -252,12 +253,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         
         {/* Branding Logo */}
         <div className="p-6 border-b border-[#4A3428]/50 flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent shrink-0">
-            <svg className="w-4.5 h-4.5" viewBox="0 0 48 48" fill="none">
-              <path d="M16 8C13 8 10 9 10 13C10 16 13 19 13 22" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
-              <path d="M32 8C35 8 38 9 38 13C38 16 35 19 35 22" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
-              <path d="M29.5 28C27.5 26 24.5 26 22.5 28C20.5 30 20.5 33 22.5 35L29.5 42L36.5 35C38.5 33 38.5 30 36.5 28C34.5 26 31.5 26 29.5 28Z" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+          <div className="relative w-8 h-8 rounded-xl bg-white/95 border border-accent/30 flex items-center justify-center p-1 overflow-hidden shrink-0">
+            <Image 
+              src="/images/fiji_logo.webp" 
+              alt="Fiji Dental Care" 
+              width={26} 
+              height={26} 
+              className="object-contain"
+            />
           </div>
           <span className="font-serif font-bold text-base tracking-tight text-[#F8F3EB]">Fiji Dental Care</span>
         </div>

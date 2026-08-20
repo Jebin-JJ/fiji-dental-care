@@ -6,7 +6,8 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { JsonLd } from '@/components/shared/json-ld';
 import { ShieldCheck, Heart, CheckCircle2, Star, MapPin, Phone, Mail, Clock, ArrowRight, User } from 'lucide-react';
-import { motion, useScroll, useMotionValue, useSpring } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { Hero } from '@/components/home/hero';
 import { TestimonialsGrid } from '@/components/home/testimonials-grid';
 import { useCmsContent } from '@/hooks/use-cms-content';
 
@@ -26,32 +27,12 @@ const fallbackDoctor = {
   qualifications: 'MDS (Prosthodontics and Implantology)',
   bio: 'Dr. Ajila Theresita, MDS, is a highly trained Prosthodontist and Implantologist dedicated to restoring smiles with precision and artistry. Specializing in dental implants, full-mouth rehabilitation, crowns, bridges, and smile makeovers, Dr. Ajila combines clinical excellence with a gentle, patient-centered approach. With a strong foundation in advanced prosthodontic techniques, she is passionate about helping patients regain not just their bite, but their confidence.',
   specializations: 'Dental Implants, Full-Mouth Rehabilitation, Crowns & Bridges, Smile Makeovers & Aesthetics',
-  profileImage: '/images/doctor profile.png'
+  profileImage: '/images/dental_profile_aji.webp'
 };
 
 export default function Home() {
   const content = useCmsContent('home', fallbackHome);
   const doctorContent = useCmsContent('meet-the-doctor', fallbackDoctor);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  });
-
-  // Mouse Parallax coordinates for hero
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 60, damping: 20 });
-  const springY = useSpring(mouseY, { stiffness: 60, damping: 20 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const { clientX, clientY } = e;
-    const { innerWidth, innerHeight } = window;
-    const x = (clientX - innerWidth / 2) / 35;
-    const y = (clientY - innerHeight / 2) / 35;
-    mouseX.set(x);
-    mouseY.set(y);
-  };
 
   const localBusinessSchema = {
     name: "Fiji Dental Care",
@@ -147,101 +128,16 @@ export default function Home() {
     <>
       <JsonLd type="LocalBusiness" data={localBusinessSchema} />
 
-      {/* Top Scroll Indicator */}
-      <motion.div 
-        className="fixed top-0 left-0 right-0 h-[3px] bg-accent z-50 origin-left"
-        style={{ scaleX: scrollYProgress }}
-      />
-
       <article 
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        className="bg-[#FFF8F0] dark:bg-[#1A120B] min-h-screen font-sans text-foreground overflow-hidden relative"
+        className="bg-[#FFF8F0] min-h-screen font-sans text-foreground overflow-hidden relative"
       >
         
         {/* Soft Background Gradients */}
         <div className="absolute top-[2%] left-[-15%] w-[60%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,166,107,0.06),transparent_60%)] pointer-events-none" />
         <div className="absolute top-[40%] right-[-20%] w-[60%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(74,52,40,0.05),transparent_60%)] pointer-events-none" />
 
-        {/* 2. Hero Section */}
-        <section className="py-20 md:py-32 bg-[#F8F3EB]/55 dark:bg-[#2D2118]/15 border-b border-border relative overflow-hidden flex items-center min-h-[90vh]">
-          {/* Background shapes & lighting */}
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(201,166,107,0.04)_1.5px,transparent_1.5px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
-          <div className="absolute w-[300px] h-[300px] bg-accent/5 rounded-full blur-3xl top-12 left-1/3 pointer-events-none" />
-          
-          {/* Floating particle animations */}
-          <div className="absolute top-1/4 right-[10%] w-2.5 h-2.5 rounded-full bg-accent/25 animate-float-1" />
-          <div className="absolute bottom-1/4 left-[8%] w-3.5 h-3.5 rounded-full bg-accent/20 animate-float-2" />
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-              
-              {/* Hero Copy */}
-              <div className="lg:col-span-7 space-y-8 text-left">
-                <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/15 px-4 py-2 rounded-full border border-accent/20 inline-block font-sans">
-                  {content.heroSubtitle}
-                </span>
-                
-                <h1 className="text-4xl md:text-7xl font-extrabold text-foreground font-serif leading-tight tracking-tight">
-                  {content.heroTitle}
-                </h1>
-                
-                <p className="text-sm md:text-lg text-muted-foreground leading-relaxed font-sans max-w-2xl">
-                  {content.heroDescription}
-                </p>
-                
-                <div className="flex flex-wrap gap-4 pt-2 font-sans">
-                  <Link href="/appointment">
-                    <Button variant="premium" className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] border border-[#C9A66B]/30 hover:bg-[#6B4F3F] hover:text-white font-bold shadow-2xl shadow-black/10 px-10 py-7 rounded-2xl btn-magnetic transition-all duration-300 text-sm">
-                      {content.heroCtaText}
-                    </Button>
-                  </Link>
-                  <a href="tel:+919442157174">
-                    <Button variant="outline" className="border-border text-foreground hover:bg-secondary/15 px-10 py-7 rounded-2xl text-sm transition-all duration-300">
-                      Call Us Now: +91 94421 57174
-                    </Button>
-                  </a>
-                </div>
-              </div>
-
-              {/* Layered Luxury Visual Stack with mouse parallax */}
-              <motion.div 
-                className="lg:col-span-5 flex justify-center relative"
-                style={{ x: springX, y: springY }}
-              >
-                {/* Visual Frame */}
-                <div className="w-full max-w-md aspect-[4/5] rounded-[38px] overflow-hidden relative shadow-3xl border border-accent/30 bg-[#F8F3EB] p-4">
-                  <div className="absolute inset-0 w-full h-full rounded-[33px] overflow-hidden">
-                    <Image 
-                      src="/images/IMG-20260718-WA0012.jpg.jpeg" 
-                      alt="Fiji Dental Care advanced clinical facility" 
-                      fill
-                      sizes="(max-w-768px) 100vw, 450px"
-                      className="object-cover transition-transform duration-700 hover:scale-103"
-                      priority
-                    />
-                  </div>
-
-                  {/* Overlapping Glass Card */}
-                  <div className="absolute bottom-8 right-[-20px] glass p-4 rounded-2xl border border-white/20 bg-white/70 dark:bg-black/60 shadow-xl max-w-[200px] space-y-2 backdrop-blur-md hidden sm:block">
-                    <div className="flex gap-2 items-center text-accent">
-                      <Clock className="w-4 h-4" />
-                      <span className="text-[10px] font-bold uppercase tracking-wider">Clinical Hours</span>
-                    </div>
-                    <p className="text-[11px] font-extrabold text-foreground leading-normal font-sans">
-                      Mon, Wed–Sun: 11 AM – 8 PM<br />
-                      Tue: 4 PM – 8 PM
-                    </p>
-                  </div>
-                </div>
-
-                {/* Floating shape behind */}
-                <div className="absolute -top-12 -left-12 w-32 h-32 rounded-full border border-accent/15 pointer-events-none -z-10 animate-spin-slow" />
-              </motion.div>
-
-            </div>
-          </div>
-        </section>
+        {/* 2. Innovative Hero Banner Section */}
+        <Hero />
 
         {/* 3. Welcome / Introduction Section (Redesigned Editorial Experience) */}
         <section className="py-24 md:py-32 max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 border-b border-border/40 relative">
@@ -446,13 +342,13 @@ export default function Home() {
                 <div className="w-full max-w-md aspect-[4/5] rounded-[36px] overflow-hidden relative shadow-3xl border border-accent/25 bg-[#F8F3EB] p-[1.5px] group">
                   <div className="absolute inset-0 w-full h-full rounded-[33px] overflow-hidden">
                     <Image 
-                      src={doctorContent.profileImage} 
+                      src={doctorContent.profileImage || "/images/dental_profile_aji.webp"} 
                       alt={`${doctorContent.doctorName} MDS portrait`} 
                       fill
                       sizes="(max-w-768px) 100vw, 450px"
-                      className="object-cover transition-transform duration-750 group-hover:scale-[1.02] mix-blend-luminosity hover:mix-blend-normal"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-102"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#4A3428]/35 via-transparent to-transparent opacity-65" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#4A3428]/20 via-transparent to-transparent opacity-40" />
                   </div>
                 </div>
               </div>

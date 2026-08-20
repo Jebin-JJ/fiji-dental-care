@@ -37,7 +37,7 @@ export const cmsDefaults: Record<string, any> = {
     doctorDescription: 'Dr. Ajila Theresita, MDS, is a highly trained Prosthodontist and Implantologist dedicated to restoring smiles with precision and artistry. Specializing in dental implants, full-mouth rehabilitation, crowns, bridges, and smile makeovers, Dr. Ajila combines clinical excellence with a gentle, patient-centered approach. With a strong foundation in advanced prosthodontic techniques, she is passionate about helping patients regain not just their bite, but their confidence.',
     doctorQualifications: 'MDS – Prosthodontics and Implantology',
     doctorQuote: 'My goal is to give every patient a smile that feels natural, functions perfectly, and lasts a lifetime.',
-    doctorImageUrl: '/images/doctor profile.png',
+    doctorImageUrl: '/images/dental_profile_aji.webp',
     doctorCtaText: 'Book a Consultation with Dr. Ajila',
     doctorCtaUrl: '/appointment',
 
@@ -97,7 +97,7 @@ export const cmsDefaults: Record<string, any> = {
     qualifications: 'MDS (Prosthodontics and Implantology)',
     bio: 'Dr. Ajila Theresita, MDS, is a highly trained Prosthodontist and Implantologist dedicated to restoring smiles with precision and artistry. Specializing in dental implants, full-mouth rehabilitation, crowns, bridges, and smile makeovers, Dr. Ajila combines clinical excellence with a gentle, patient-centered approach. With a strong foundation in advanced prosthodontic techniques, she is passionate about helping patients regain not just their bite, but their confidence.',
     specializations: 'Dental Implants, Full-Mouth Rehabilitation, Crowns & Bridges, Smile Makeovers & Aesthetics',
-    profileImage: '/images/doctor profile.png'
+    profileImage: '/images/dental_profile_aji.webp'
   },
   contact: {
     title: 'Contact Us',

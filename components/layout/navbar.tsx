@@ -3,25 +3,18 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useTheme } from 'next-themes';
 import { useScroll } from '@/hooks/use-scroll';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Sun, Moon, Sparkles } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useGlobalSettings } from '@/hooks/use-global-settings';
 
 export function Navbar() {
   const settings = useGlobalSettings();
   const scrolled = useScroll(20);
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // Avoid hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Close mobile menu on page change
   useEffect(() => {
@@ -40,23 +33,26 @@ export function Navbar() {
   ];
 
   return (
-    <>
-      {/* Scroll Progress Indicator */}
-      <ScrollProgress />
-
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'py-3 bg-[#FFF8F0]/80 dark:bg-[#1A120B]/80 border-b border-border shadow-sm backdrop-blur-xl'
-            : 'py-5 bg-transparent'
-        }`}
-      >
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'py-3 bg-[#FFF8F0]/90 border-b border-border/80 shadow-sm backdrop-blur-xl'
+          : 'py-5 bg-transparent'
+      }`}
+    >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-primary-foreground shadow-md shadow-primary/10 group-hover:scale-105 transition-transform duration-200">
-                <Sparkles className="w-5 h-5 text-accent" />
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0 bg-white border border-[#E7D8C9]/80 flex items-center justify-center p-1">
+                <Image 
+                  src="/images/fiji_logo.webp" 
+                  alt="Fiji Dental Care" 
+                  width={36} 
+                  height={36} 
+                  className="object-contain"
+                  priority
+                />
               </div>
               <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent font-serif">
                 {settings.clinicName.split(' ').map((part, idx) => (
@@ -77,7 +73,7 @@ export function Navbar() {
                     href={link.href}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 hover:text-accent ${
                       isActive
-                        ? 'text-accent bg-accent/5 dark:bg-accent/10'
+                        ? 'text-accent bg-accent/5'
                         : 'text-muted-foreground hover:bg-secondary/10'
                     }`}
                   >
@@ -89,21 +85,6 @@ export function Navbar() {
 
             {/* Right actions */}
             <div className="hidden xl:flex items-center gap-4">
-              {/* Theme Switcher */}
-              {mounted && (
-                <button
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="p-2 rounded-xl border border-border bg-background/50 hover:bg-secondary transition-colors cursor-pointer text-muted-foreground hover:text-foreground"
-                  aria-label="Toggle theme"
-                >
-                  {theme === 'dark' ? (
-                    <Sun className="w-4 h-4 text-amber-400" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-slate-800" />
-                  )}
-                </button>
-              )}
-
               <Link href="/appointment">
                 <Button variant="premium" size="sm" className="btn-magnetic bg-accent text-primary-foreground hover:opacity-90 transition-all font-sans font-bold shadow-md shadow-accent/20">
                   {settings.appointmentBtnText}
@@ -113,21 +94,6 @@ export function Navbar() {
 
             {/* Mobile Actions Menu Trigger */}
             <div className="flex items-center gap-3 xl:hidden">
-              {/* Theme Switcher Mobile */}
-              {mounted && (
-                <button
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="p-2 rounded-xl border border-border bg-background/50 text-muted-foreground hover:text-foreground"
-                  aria-label="Toggle theme"
-                >
-                  {theme === 'dark' ? (
-                    <Sun className="w-4 h-4 text-amber-400" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-slate-800" />
-                  )}
-                </button>
-              )}
-
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 rounded-xl border border-border bg-background/50 text-muted-foreground hover:text-foreground cursor-pointer"
@@ -141,7 +107,7 @@ export function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="xl:hidden absolute top-full left-0 right-0 border-b border-border bg-[#FFF8F0]/95 dark:bg-[#1A120B]/95 backdrop-blur-xl animate-fade-in shadow-lg">
+          <div className="xl:hidden absolute top-full left-0 right-0 border-b border-border bg-[#FFF8F0]/95 backdrop-blur-xl animate-fade-in shadow-lg">
             <nav className="flex flex-col gap-1 p-4">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
@@ -151,7 +117,7 @@ export function Navbar() {
                     href={link.href}
                     className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                       isActive
-                        ? 'text-accent bg-accent/5 dark:bg-accent/10'
+                        ? 'text-accent bg-accent/5'
                         : 'text-muted-foreground hover:bg-secondary/10'
                     }`}
                   >
@@ -170,34 +136,7 @@ export function Navbar() {
           </div>
         )}
       </header>
-    </>
   );
 }
 
-// Inline helper for scroll progress
-function ScrollProgress() {
-  const [width, setWidth] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        const scrolledPercentage = (window.scrollY / totalScroll) * 100;
-        setWidth(scrolledPercentage);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  return (
-    <div className="fixed top-0 left-0 right-0 h-1 bg-transparent z-[100] pointer-events-none">
-      <div 
-        className="h-full bg-gradient-to-r from-accent via-gold to-accent transition-all duration-75"
-        style={{ width: `${width}%` }}
-      />
-    </div>
-  );
-}
 export default Navbar;

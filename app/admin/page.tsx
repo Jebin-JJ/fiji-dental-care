@@ -52,7 +52,7 @@ export default async function AdminDashboardPage() {
   } else {
     todayAllowedSlots = ['11:00 AM', '12:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'];
   }
-  const todayBookedAppointmentsCount = todayAppointments.filter(apt => apt.status !== 'Cancelled').length;
+  const todayBookedAppointmentsCount = todayAppointments.filter((apt: { status: string }) => apt.status !== 'Cancelled').length;
   const todayAvailableSlotsCount = Math.max(0, todayAllowedSlots.length - todayBookedAppointmentsCount);
 
   // 4. Fetch Blog Statistics
