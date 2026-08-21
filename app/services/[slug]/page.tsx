@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { JsonLd } from '@/components/shared/json-ld';
 import { FaqAccordion } from '@/components/shared/faq-accordion';
 import * as Icons from 'lucide-react';
+import { TreatmentIcon } from '@/components/shared/treatment-icon';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {};
 
   return {
-    title: `${service.title} in Hosur | Fiji Dental Care`,
+    title: `${service.title} | Fiji Dental Care Hosur`,
     description: service.overview,
     alternates: {
       canonical: `https://fijidentalcare.in/services/${service.slug}`,
@@ -53,8 +54,6 @@ export default async function ServiceDetailPage({ params }: Props) {
     faqs: service.faqs
   };
 
-  const IconComponent = (Icons as any)[service.icon] || Icons.Activity;
-
   return (
     <>
       <JsonLd type="BreadcrumbList" data={breadcrumbData} />
@@ -78,7 +77,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </span>
                 
                 <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
-                  <IconComponent className="w-6 h-6" />
+                  <TreatmentIcon slug={service.slug} className="w-6 h-6" />
                 </div>
 
                 <h1 className="text-4xl md:text-6xl font-extrabold text-foreground font-serif leading-tight tracking-tight">

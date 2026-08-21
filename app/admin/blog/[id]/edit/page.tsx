@@ -9,7 +9,7 @@ import {
   Save, 
   Send, 
   AlertCircle,
-  Sparkles,
+  Globe,
   Bold,
   Italic,
   Heading2,
@@ -523,7 +523,7 @@ export default function EditBlogPostPage() {
                 <div className="space-y-1.5">
                   <label className="uppercase tracking-wider flex items-center gap-1">
                     <span>URL Slug *</span>
-                    <Sparkles className="w-3 h-3 text-accent" />
+                    <Link2 className="w-3 h-3 text-accent" />
                   </label>
                   <input
                     type="text"
@@ -870,7 +870,7 @@ export default function EditBlogPostPage() {
             {/* SEO section */}
             <div className="space-y-3.5 border-t border-border/40 pt-4">
               <label className="uppercase tracking-wider font-bold text-[10px] text-accent flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Globe className="w-3.5 h-3.5" />
                 <span>SEO Configurations</span>
               </label>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { CheckCircle, ShieldCheck, Heart, Sparkles } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 
 export function WhyChooseUs() {
   const points = [

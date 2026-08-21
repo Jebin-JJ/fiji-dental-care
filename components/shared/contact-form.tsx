@@ -59,24 +59,24 @@ export function ContactForm() {
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto glass p-6 md:p-8 rounded-3xl shadow-xl border border-white/20 dark:border-white/5 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl relative overflow-hidden">
+    <div className="w-full max-w-xl mx-auto glass p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-xl border border-white/20 dark:border-white/5 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl relative overflow-hidden">
       {/* Subtle glowing elements */}
       <div className="absolute -top-12 -left-12 w-24 h-24 bg-[#C9A66B]/10 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute -bottom-12 -right-12 w-24 h-24 bg-[#4A3428]/10 rounded-full blur-2xl pointer-events-none" />
 
       {submitStatus === 'success' ? (
-        <div className="text-center py-12 px-4 animate-fade-in font-sans">
-          <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/25 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600 dark:text-emerald-500">
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="text-center py-10 sm:py-12 px-4 animate-fade-in font-sans">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-500/10 border border-emerald-500/25 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6 text-emerald-600 dark:text-emerald-500">
+            <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h3 className="text-2xl font-bold tracking-tight text-foreground font-serif">Enquiry Submitted!</h3>
-          <p className="text-muted-foreground mt-3 max-w-sm mx-auto text-sm leading-relaxed">
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-serif">Enquiry Submitted!</h3>
+          <p className="text-muted-foreground mt-2 sm:mt-3 max-w-sm mx-auto text-xs sm:text-sm leading-relaxed">
             Thank you for reaching out. Your enquiry has been received. Our clinical panel coordinator will contact you shortly to address your inquiry.
           </p>
           <Button 
-            className="mt-8 bg-[#4A3428] hover:bg-[#6B4F3F] text-white" 
+            className="mt-6 sm:mt-8 bg-[#4A3428] hover:bg-[#6B4F3F] text-white text-xs sm:text-sm" 
             variant="premium"
             onClick={() => setSubmitStatus('idle')}
           >
@@ -84,9 +84,9 @@ export function ContactForm() {
           </Button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 font-sans">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5 font-sans">
           <div className="space-y-1">
-            <h3 className="text-xl font-bold tracking-tight text-foreground font-serif">Send Us a Message</h3>
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground font-serif">Send Us a Message</h3>
             <p className="text-xs text-muted-foreground">Fill in the details below to submit a contact inquiry to our clinic.</p>
           </div>
 
@@ -99,7 +99,7 @@ export function ContactForm() {
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             {/* Name */}
             <div className="space-y-1.5">
               <label htmlFor="name" className="text-xs font-semibold text-foreground/80">Full Name *</label>

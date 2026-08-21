@@ -13,7 +13,7 @@ import {
   Download,
   Eye,
   CheckCircle,
-  Sparkles,
+  Bookmark,
   FolderPlus,
   Settings,
   XCircle,
@@ -583,7 +583,7 @@ export default function BlogAdminPage() {
                       <td className="p-4 text-center">
                         {post.featured ? (
                           <span className="inline-flex items-center justify-center p-1 bg-amber-500/10 rounded-full text-amber-500 border border-amber-500/20" title="Featured Spotlight Banner">
-                            <Sparkles className="w-3.5 h-3.5" />
+                            <Bookmark className="w-3.5 h-3.5 fill-amber-500/20" />
                           </span>
                         ) : (
                           <span className="text-[10px] text-muted-foreground">-</span>

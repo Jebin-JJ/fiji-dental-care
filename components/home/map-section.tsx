@@ -60,8 +60,8 @@ export function MapSection() {
                   <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-semibold text-foreground text-xs uppercase tracking-wider">Email</h5>
-                    <a href="mailto:info@fijidentalcare.in" className="text-muted-foreground hover:text-accent transition-colors text-xs block mt-0.5">
-                      info@fijidentalcare.in
+                    <a href="mailto:drajila@fijidentalcare.com" className="text-muted-foreground hover:text-accent transition-colors text-xs block mt-0.5">
+                      drajila@fijidentalcare.com
                     </a>
                   </div>
                 </div>

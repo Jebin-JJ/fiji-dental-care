@@ -82,7 +82,7 @@ export const services: Service[] = [
         answer: 'Most cosmetic procedures are minimally invasive and cause little to no discomfort. Any necessary anesthesia will be discussed beforehand.'
       }
     ],
-    icon: 'Sparkles',
+    icon: 'Smile',
     image: '/images/veneers after.jpg.jpeg',
     heroImage: '/images/veneers after.jpg.jpeg',
     bodyImage: '/images/smile makeover after.jpg.jpeg',
@@ -287,9 +287,9 @@ export const doctor: Doctor = {
     'Bachelor of Dental Surgery (BDS) - Prestigious Dental Institute, India',
     'Master of Dental Surgery (MDS) in Prosthodontics and Implantology'
   ],
-  experience: '12+ Years of Clinical Excellence',
+  experience: '7+ Years of Clinical Excellence',
   phone: '+91 98765 43210',
-  email: 'doctor@fijidentalcare.in'
+  email: 'drajila@fijidentalcare.com'
 };
 
 export const testimonials: Testimonial[] = [
@@ -327,24 +327,24 @@ export const galleryCases: GalleryCase[] = [
     id: 'g1',
     title: 'Cosmetic Veneers Makeover',
     description: 'Correction of teeth spacing, chipped edges, and discoloration using six ultra-thin porcelain veneers, achieving natural light reflection and shape.',
-    beforeImage: '/images/gallery/veneer-before.jpg',
-    afterImage: '/images/gallery/veneer-after.jpg',
+    beforeImage: '/images/veneers before.jpg.jpeg',
+    afterImage: '/images/veneers after.jpg.jpeg',
     category: 'Cosmetic Dentistry'
   },
   {
     id: 'g2',
     title: 'Dental Implant Restoration',
     description: 'Replacement of a missing molar using a computer-guided titanium implant and a custom-fitted CAD/CAM zirconia crown.',
-    beforeImage: '/images/gallery/implant-before.jpg',
-    afterImage: '/images/gallery/implant-after.jpg',
+    beforeImage: '/images/implants before.jpg.jpeg',
+    afterImage: '/images/implants after.jpg.jpeg',
     category: 'Dental Implants'
   },
   {
     id: 'g3',
     title: 'Full Mouth Rehabilitation',
     description: 'Restoration of bite functionality and facial cosmetics for a senior patient with severely worn and missing teeth.',
-    beforeImage: '/images/gallery/full-before.jpg',
-    afterImage: '/images/gallery/full-after.jpg',
+    beforeImage: '/images/full mouth rehab 2 before.jpg.jpeg',
+    afterImage: '/images/full mouth rehab 2 after.jpg.jpeg',
     category: 'Prosthodontics'
   }
 ];

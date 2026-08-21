@@ -6,6 +6,7 @@ import * as Icons from 'lucide-react';
 import { services } from '@/lib/db';
 import { SectionHeader } from '@/components/shared/section-header';
 import { Card, CardContent } from '@/components/ui/card';
+import { TreatmentIcon } from '@/components/shared/treatment-icon';
 
 export function ServicesGrid() {
   return (
@@ -24,8 +25,6 @@ export function ServicesGrid() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {services.map((service) => {
-            const IconComponent = (Icons as any)[service.icon] || Icons.Activity;
-            
             return (
               <Link key={service.id} href={`/services/${service.slug}`} className="group">
                 <Card className="h-full border border-border bg-[#F8F3EB]/40 dark:bg-[#2D2118]/25 hover:border-accent/30 transition-all duration-300 relative overflow-hidden flex flex-col p-6 rounded-3xl">
@@ -33,7 +32,7 @@ export function ServicesGrid() {
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent/0 via-accent/60 to-accent/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   
                   <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-5 group-hover:scale-105 group-hover:bg-accent group-hover:text-primary-foreground transition-all duration-300 shadow-sm">
-                    <IconComponent className="w-5.5 h-5.5" />
+                    <TreatmentIcon slug={service.slug} className="w-5.5 h-5.5" />
                   </div>
 
                   <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-accent transition-colors duration-200 font-serif">

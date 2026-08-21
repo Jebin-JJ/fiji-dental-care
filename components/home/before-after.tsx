@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { SectionHeader } from '@/components/shared/section-header';
 import { BeforeAfterSlider } from '@/components/shared/before-after-slider';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Layers, Award, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { galleryCases } from '@/lib/db';
 
@@ -60,11 +60,11 @@ export function BeforeAfter() {
 
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2.5 text-xs font-semibold text-foreground/80 font-sans">
-                  <Sparkles className="w-4 h-4 text-accent shrink-0" />
+                  <Layers className="w-4 h-4 text-accent shrink-0" />
                   <span>Custom CAD/CAM Restoration</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs font-semibold text-foreground/80 font-sans">
-                  <Sparkles className="w-4 h-4 text-accent shrink-0" />
+                  <Award className="w-4 h-4 text-accent shrink-0" />
                   <span>Completed by Dr. Ajila Theresita</span>
                 </div>
               </div>

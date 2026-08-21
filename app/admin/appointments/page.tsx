@@ -312,11 +312,11 @@ export default function AppointmentsAdminPage() {
       {viewMode === 'LIST' ? (
         <>
           {/* SEARCH & FILTERS TOOLBAR */}
-          <div className="bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 border border-border dark:border-white/5 p-6 rounded-3xl space-y-4 shadow-sm">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+          <div className="bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 border border-border dark:border-white/5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl space-y-4 shadow-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-end">
               
               {/* Search Box */}
-              <div className="lg:col-span-4 space-y-1.5">
+              <div className="sm:col-span-2 lg:col-span-4 space-y-1.5">
                 <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Search Patient / Booking ID</label>
                 <div className="relative">
                   <Search className="w-4.5 h-4.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/80" />
@@ -361,12 +361,12 @@ export default function AppointmentsAdminPage() {
                 </select>
               </div>
 
-              {/* Date Picker */}
+              {/* Date Filter */}
               <div className="lg:col-span-2 space-y-1.5">
-                <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Preferred Date</label>
+                <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Filter Date</label>
                 <input 
                   type="date"
-                  className="w-full px-3 py-2.2 rounded-xl border border-border dark:border-white/5 bg-background/60 text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground"
+                  className="w-full px-3 py-2.5 rounded-xl border border-border dark:border-white/5 bg-background/60 text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
                 />

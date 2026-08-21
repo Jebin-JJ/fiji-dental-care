@@ -3,8 +3,7 @@ import { Metadata } from 'next';
 import { SectionHeader } from '@/components/shared/section-header';
 import { ContactForm } from '@/components/shared/contact-form';
 import { JsonLd } from '@/components/shared/json-ld';
-import { MapPin, Phone, Mail, Clock, MessageSquare, Navigation } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { MapPin, Phone, Mail, Clock, Navigation } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: "Contact Us | Fiji Dental Care Hosur",
@@ -39,57 +38,79 @@ export default function ContactPage() {
             align="center"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-8">
             
             {/* Contact details & Map */}
-            <div className="lg:col-span-6 space-y-8">
+            <div className="lg:col-span-6 space-y-6 sm:space-y-8">
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                {/* Address card */}
-                <div className="p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-2">
-                  <MapPin className="w-5 h-5 text-accent" />
-                  <h4 className="font-bold text-foreground font-serif text-sm">Address</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">M579, Vruksha Plaza, Shop no. 4, Rayakotta Housing Board, Phase 10, Hosur - 635109</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                
+                {/* Address card */}
+                <div className="p-5 sm:p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-3 shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <h4 className="font-bold text-foreground font-serif text-base">Address</h4>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    M579, Vruksha Plaza, Shop no. 4, Rayakotta Housing Board, Phase 10, Hosur - 635109
+                  </p>
                   <a 
                     href={mapDirectionsUrl} 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="text-[10px] font-bold text-accent hover:underline flex items-center gap-1 mt-2 uppercase tracking-wider"
+                    className="text-[10px] font-bold text-accent hover:underline inline-flex items-center gap-1.5 pt-1 uppercase tracking-wider"
                   >
                     <Navigation className="w-3 h-3" /> Get Directions
                   </a>
                 </div>
 
-                {/* Direct Call card */}
-                <div className="p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-2">
-                  <Phone className="w-5 h-5 text-accent" />
-                  <h4 className="font-bold text-foreground font-serif text-sm">Phone</h4>
-                  <a href="tel:+919442157174" className="text-xs text-muted-foreground hover:text-accent transition-colors block leading-relaxed">
+                {/* Phone & WhatsApp card */}
+                <div className="p-5 sm:p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-3 shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <h4 className="font-bold text-foreground font-serif text-base">Phone</h4>
+                  </div>
+                  <a href="tel:+919442157174" className="text-xs text-muted-foreground hover:text-accent transition-colors block font-medium">
                     +91 94421 57174
                   </a>
                   <a 
                     href="https://wa.me/919442157174?text=Hi%20Fiji%20Dental%20Care,%20I'd%20like%20to%20request%20an%20appointment."
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-[10px] font-bold text-emerald-600 hover:underline flex items-center gap-1 mt-2 uppercase tracking-wider"
+                    className="text-[10px] font-bold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1.5 pt-1 uppercase tracking-wider"
                   >
-                    <MessageSquare className="w-3 h-3 fill-current" /> WhatsApp Chat
+                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.979-.276-.1-.476-.15-.677.15-.2.301-.777.979-.953 1.18-.175.2-.351.226-.652.075s-1.272-.469-2.423-1.496c-.896-.799-1.501-1.786-1.677-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.451-.527.15-.176.2-.301.301-.502.1-.2.05-.376-.025-.527-.075-.15-.677-1.633-.928-2.235-.244-.587-.493-.507-.677-.517l-.577-.01c-.2 0-.526.075-.802.376-.276.301-1.053 1.029-1.053 2.509s1.078 2.91 1.229 3.111c.15.2 2.122 3.241 5.141 4.545.718.31 1.279.495 1.716.634.721.23 1.377.198 1.896.12.578-.088 1.78-.727 2.031-1.431.251-.703.251-1.305.175-1.431-.075-.125-.276-.201-.577-.351zM12.042 21.666a9.58 9.58 0 0 1-4.887-1.336l-.35-.208-3.633.953.97-3.543-.228-.363a9.588 9.588 0 0 1-1.472-5.116c0-5.304 4.316-9.62 9.625-9.62a9.58 9.58 0 0 1 6.806 2.82 9.58 9.58 0 0 1 2.819 6.8c0 5.305-4.316 9.621-9.629 9.621zM12.042 0C5.402 0 0 5.402 0 12.042c0 2.121.554 4.19 1.608 6.015L0 24l6.113-1.603a12.003 12.003 0 0 0 5.929 1.552h.005c6.638 0 12.04-5.402 12.04-12.043 0-3.218-1.253-6.242-3.528-8.518A11.96 11.96 0 0 0 12.042 0z"/>
+                    </svg>
+                    WhatsApp Chat
                   </a>
                 </div>
 
                 {/* Email card */}
-                <div className="p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-2">
-                  <Mail className="w-5 h-5 text-accent" />
-                  <h4 className="font-bold text-foreground font-serif text-sm">Email</h4>
-                  <a href="mailto:info@fijidentalcare.in" className="text-xs text-muted-foreground hover:text-accent transition-colors block">
-                    info@fijidentalcare.in
+                <div className="p-5 sm:p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-3 shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <h4 className="font-bold text-foreground font-serif text-base">Email</h4>
+                  </div>
+                  <a href="mailto:drajila@fijidentalcare.com" className="text-xs text-muted-foreground hover:text-accent transition-colors block">
+                    drajila@fijidentalcare.com
                   </a>
                 </div>
 
                 {/* Hours card */}
-                <div className="p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-2">
-                  <Clock className="w-5 h-5 text-accent" />
-                  <h4 className="font-bold text-foreground font-serif text-sm">Clinic Hours</h4>
+                <div className="p-5 sm:p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-3 shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent shrink-0">
+                      <Clock className="w-4 h-4" />
+                    </div>
+                    <h4 className="font-bold text-foreground font-serif text-base">Clinic Hours</h4>
+                  </div>
                   <p className="text-xs text-muted-foreground leading-normal">
                     Mon, Wed – Sun: 11:00 AM – 8:00 PM<br />
                     Tue: 4:00 PM – 8:00 PM
@@ -100,7 +121,7 @@ export default function ContactPage() {
               </div>
 
               {/* Styled Embedded Map */}
-              <div className="h-[320px] rounded-3xl overflow-hidden border border-border relative">
+              <div className="h-[300px] sm:h-[340px] rounded-3xl overflow-hidden border border-border relative shadow-md">
                 <div className="absolute inset-0 bg-[#4A3428]/5 pointer-events-none z-10 mix-blend-color" />
                 <iframe
                   src={mapEmbedUrl}
@@ -118,10 +139,7 @@ export default function ContactPage() {
 
             {/* Contact / Message Form */}
             <div className="lg:col-span-6">
-              <div className="p-6 md:p-8 rounded-3xl border border-border bg-[#F8F3EB]/40 dark:bg-[#2D2118]/20 shadow-xl">
-                <h3 className="text-xl font-bold text-foreground font-serif mb-6 text-center">Send Us a Message</h3>
-                <ContactForm />
-              </div>
+              <ContactForm />
             </div>
 
           </div>

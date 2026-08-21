@@ -19,11 +19,12 @@ const playfairDisplay = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Best Dental Clinic in Hosur | Fiji Dental Care",
+    default: "Fiji Dental Care",
     template: "%s | Fiji Dental Care",
   },
-  description: "Fiji Dental Care is Hosur's premium, specialist-led dental clinic headed by Dr. Ajila Theresita, MDS. Offering painless dental implants, prosthodontics, cosmetic smile makeovers, and family dentistry.",
+  description: "Fiji Dental Care is Hosur's premier dental clinic led by Dr. Ajila Theresita MDS. Expert dental implants, prosthodontics, cosmetic smile makeovers, root canal, and family dental care in Hosur.",
   keywords: [
+    "Fiji Dental Care",
     "Best Dental Clinic in Hosur",
     "Best Dentist in Hosur",
     "Dental Implants Hosur",
@@ -40,8 +41,8 @@ export const metadata: Metadata = {
     canonical: "https://fijidentalcare.in",
   },
   openGraph: {
-    title: "Best Dental Clinic in Hosur | Fiji Dental Care",
-    description: "Fiji Dental Care offers specialist dental implants, prosthodontics, and cosmetic treatments in Hosur under Dr. Ajila Theresita, MDS.",
+    title: "Fiji Dental Care",
+    description: "Fiji Dental Care is Hosur's premier dental clinic led by Dr. Ajila Theresita MDS. Specialist dental implants, prosthodontics, and cosmetic treatments in Hosur.",
     url: "https://fijidentalcare.in",
     siteName: "Fiji Dental Care",
     locale: "en_IN",
@@ -49,8 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Dental Clinic in Hosur | Fiji Dental Care",
-    description: "Fiji Dental Care offers specialist dental implants, prosthodontics, and cosmetic treatments in Hosur under Dr. Ajila Theresita, MDS.",
+    title: "Fiji Dental Care",
+    description: "Fiji Dental Care is Hosur's premier dental clinic led by Dr. Ajila Theresita MDS. Specialist dental implants, prosthodontics, and cosmetic treatments in Hosur.",
   },
   robots: {
     index: true,

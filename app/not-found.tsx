@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sparkles, ArrowLeft } from 'lucide-react';
+import { Compass, ArrowLeft } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -15,7 +15,7 @@ export default function NotFound() {
         
         {/* Logo */}
         <div className="w-16 h-16 rounded-3xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mx-auto">
-          <Sparkles className="w-8 h-8" />
+          <Compass className="w-8 h-8" />
         </div>
 
         <div className="space-y-2">

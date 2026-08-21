@@ -7,7 +7,7 @@ export function Stats() {
     { value: '10k+', label: 'Happy Smiles Restored', desc: 'Patients treated in Hosur' },
     { value: '99.8%', label: 'Implant Success Rate', desc: 'Precision guide technology' },
     { value: '100%', label: 'MDS Specialized Care', desc: 'Consultant Prosthodontist led' },
-    { value: '12+', label: 'Years of Excellence', desc: 'Clinical trust since 2014' },
+    { value: '7+', label: 'Years of Excellence', desc: 'Clinical trust since 2019' },
   ];
 
   return (

@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/shared/json-ld';
 import * as Icons from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, useScroll } from 'framer-motion';
+import { TreatmentIcon } from '@/components/shared/treatment-icon';
 
 export default function ServicesPage() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -60,8 +61,8 @@ export default function ServicesPage() {
             <span className="text-[10px] font-bold tracking-[0.25em] text-accent uppercase bg-accent/15 px-4 py-1.5 rounded-full border border-accent/20 inline-block font-sans">
               Services Portfolio
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight text-foreground font-serif leading-tight">
-              Comprehensive, Specialist-Led <br className="hidden md:inline" /> Dental Care for Every Age and Need
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground font-serif leading-tight">
+              Comprehensive, Specialist-Led <br /> Dental Care for Every Age and Need
             </h1>
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto font-sans">
               At Fiji Dental Care, we offer a complete range of dental treatments — from routine check-ups to advanced implant and prosthodontic procedures — all delivered with the precision of specialist care and the comfort of a patient-first approach. Explore our services below, or book a consultation to discuss what's right for you.
@@ -79,7 +80,6 @@ export default function ServicesPage() {
         {/* Alternating Editorial Catalog List */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24 md:space-y-32">
           {services.map((service, idx) => {
-            const IconComponent = (Icons as any)[service.icon] || Icons.Activity;
             const isEven = idx % 2 === 0;
 
             return (
@@ -156,7 +156,7 @@ export default function ServicesPage() {
 
                     {/* Floating Lucide Badge */}
                     <div className="absolute bottom-6 left-6 w-12 h-12 rounded-2xl bg-[#FFF8F0]/95 dark:bg-[#1A120B]/95 border border-accent/25 flex items-center justify-center text-accent shadow-xl z-20">
-                      <IconComponent className="w-5.5 h-5.5" />
+                      <TreatmentIcon slug={service.slug} className="w-5.5 h-5.5" />
                     </div>
 
                     {/* Interactive Frame Gold Border */}

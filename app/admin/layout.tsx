@@ -420,7 +420,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               
               {/* Search dropdown results */}
               {searchFocused && (searchQuery.trim().length > 1 || isSearching) && (
-                <div className="absolute right-0 top-10 w-[300px] max-h-[380px] overflow-y-auto bg-white dark:bg-slate-900 border border-border dark:border-white/5 rounded-2xl shadow-2xl p-4 space-y-4 animate-fade-in z-50 text-xs">
+                <div className="absolute right-0 top-10 w-[calc(100vw-32px)] sm:w-[320px] max-h-[380px] overflow-y-auto bg-white dark:bg-slate-900 border border-border dark:border-white/5 rounded-2xl shadow-2xl p-4 space-y-4 animate-fade-in z-50 text-xs">
                   {isSearching ? (
                     <div className="flex items-center justify-center py-6 text-muted-foreground gap-2">
                       <svg className="animate-spin h-4 w-4 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -523,7 +523,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
               {/* Notifications Popover Dropdown */}
               {notificationsOpen && (
-                <div className="absolute right-0 top-10 w-[320px] max-h-[420px] bg-white dark:bg-slate-900 border border-border dark:border-white/5 rounded-2xl shadow-2xl p-4 z-50 flex flex-col justify-between animate-fade-in text-xs text-left">
+                <div className="absolute right-0 top-10 w-[calc(100vw-32px)] sm:w-[320px] max-h-[420px] bg-white dark:bg-slate-900 border border-border dark:border-white/5 rounded-2xl shadow-2xl p-4 z-50 flex flex-col justify-between animate-fade-in text-xs text-left">
                   
                   {/* Popover Header */}
                   <div className="flex justify-between items-center border-b border-border/80 pb-2.5">
@@ -587,7 +587,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         {/* Dashboard Pages Content */}
-        <main className="flex-1 p-6 md:p-8 overflow-y-auto relative">
+        <main className="flex-1 p-3.5 sm:p-6 md:p-8 overflow-y-auto relative">
           {children}
         </main>
 

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/meet-the-doctor',
     '/smile-gallery',
     '/membership-plans',
+    '/blog',
     '/appointment',
     '/contact',
     '/privacy-policy',

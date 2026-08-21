@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { doctor } from '@/lib/db';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles, Award } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { MouseTiltContainer } from '@/components/shared/three-d-decorations';
 import { useCmsContent } from '@/hooks/use-cms-content';
 

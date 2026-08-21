@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { AppointmentForm } from '@/components/shared/appointment-form';
-import { Sparkles, ShieldCheck, Stethoscope, Star } from 'lucide-react';
-import { doctor } from '@/lib/db';
+import { ShieldCheck, Stethoscope, Star } from 'lucide-react';
 
 export function AppointmentCTA() {
   return (

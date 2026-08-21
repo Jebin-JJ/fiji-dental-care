@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { prisma } from '@/lib/db';
 import { SectionHeader } from '@/components/shared/section-header';
-import { Calendar, User, ArrowRight, BookOpen, Sparkles } from 'lucide-react';
+import { Calendar, User, ArrowRight, BookOpen, Bookmark } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,7 +79,7 @@ export default async function PublicBlogPage() {
                 priority
               />
               <span className="absolute top-6 left-6 bg-[#4A3428] text-accent text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border border-accent/25 shadow-md flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3 animate-pulse text-accent" /> Featured • {featuredPost.category?.name || featuredPost.categoryName || 'General Dentistry'}
+                <Bookmark className="w-3 h-3 text-accent fill-accent/30" /> Featured • {featuredPost.category?.name || featuredPost.categoryName || 'General Dentistry'}
               </span>
             </div>
             

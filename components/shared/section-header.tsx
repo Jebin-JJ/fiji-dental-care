@@ -18,7 +18,7 @@ export function SectionHeader({
   return (
     <div className={`mb-10 md:mb-16 ${isCenter ? 'text-center max-w-3xl mx-auto' : 'text-left max-w-2xl'} ${className}`}>
       {subtitle && (
-        <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/10 px-3.5 py-1.5 rounded-full mb-3 inline-block font-sans">
+        <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/10 px-3.5 py-1.5 rounded-full mb-3 w-fit inline-block font-sans">
           {subtitle}
         </span>
       )}

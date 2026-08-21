@@ -1,14 +1,13 @@
 "use client";
 
 import React from 'react';
-import { SectionHeader } from '@/components/shared/section-header';
-import { Card, CardContent } from '@/components/ui/card';
-import { Sparkles, Shield, Heart } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { Award, Shield, Heart } from 'lucide-react';
 
 export function Welcome() {
   const highlights = [
     {
-      icon: Sparkles,
+      icon: Award,
       title: 'Specialist-Led Care',
       desc: 'Headed by a qualified Prosthodontist & Implantologist, bringing advanced-level expertise close to home.'
     },

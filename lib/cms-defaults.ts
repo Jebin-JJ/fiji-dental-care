@@ -85,7 +85,7 @@ export const cmsDefaults: Record<string, any> = {
     introduction: 'At Fiji Dental Care, we believe a healthy, confident smile shouldn\'t require compromise — not on quality, not on comfort, and not on trust. Located in Hosur, our clinic was built around a simple idea: that specialist-level dental expertise and genuine, patient-first care can exist in the same place.',
     mission: 'At the heart of it, Fiji Dental Care exists to make excellent dentistry accessible, understandable, and comfortable — for every member of your family, at every stage of life.',
     vision: 'To establish Hosur\'s leading prosthodontic and implant center, providing world-class specialist treatments locally so patients never have to travel for precision oral care.',
-    mainImage: '/images/IMG-20260718-WA0012.jpg.jpeg'
+    mainImage: '/images/IMG-20260718-WA0019.jpg.jpeg'
   },
   services: {
     title: 'Our Services',
@@ -104,7 +104,7 @@ export const cmsDefaults: Record<string, any> = {
     description: 'We are here to help. Reach out to schedule a consultation, ask a question, or visit our clinic in Hosur.',
     address: 'M579, Vruksha Plaza, Shop no. 4, Rayakotta Housing Board, Phase 10, Hosur - 635109',
     phone: '+91 94421 57174',
-    email: 'info@fijidentalcare.in',
+    email: 'drajila@fijidentalcare.com',
     hours: 'Mon - Sat: 9:00 AM - 8:00 PM\nSunday: Clinic Closed'
   },
   gallery: {
@@ -122,7 +122,7 @@ export const cmsDefaults: Record<string, any> = {
     logoUrl: '/images/IMG-20260718-WA0012.jpg.jpeg',
     phone: '+91 94421 57174',
     whatsapp: '9442157174',
-    email: 'info@fijidentalcare.in',
+    email: 'drajila@fijidentalcare.com',
     address: 'M579, Vruksha Plaza, Shop no. 4, Rayakotta Housing Board, Phase 10, Hosur - 635109',
     appointmentBtnText: 'Book Appointment'
   }
