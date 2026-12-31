@@ -33,10 +33,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#2D2118] text-[#E7D8C9]/70 border-t border-[#4A3428] pt-16 pb-28 md:pb-12 relative overflow-hidden">
+    <footer className="bg-[#2B1A12] text-[#DCC7AC] border-t border-[#9A7545]/40 pt-16 pb-28 md:pb-12 relative overflow-hidden">
       {/* Background glow styling */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#C9A66B]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#C9A66B]/3 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#D6AD63]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#D6AD63]/3 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-8 mb-12">
@@ -44,7 +44,7 @@ export function Footer() {
           {/* Clinic Brand & Info */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="relative w-9 h-9 rounded-xl overflow-hidden bg-white/90 border border-[#C9A66B]/30 flex items-center justify-center p-1 shrink-0 group-hover:scale-105 transition-transform duration-200">
+              <div className="relative w-9 h-9 rounded-xl overflow-hidden bg-[#3A2519] border border-[#9A7545]/60 flex items-center justify-center p-1 shrink-0 group-hover:scale-105 transition-transform duration-200">
                 <Image 
                   src="/images/fiji_logo.webp" 
                   alt="Fiji Dental Care" 
@@ -53,11 +53,11 @@ export function Footer() {
                   className="object-contain"
                 />
               </div>
-              <span className="text-lg font-bold tracking-tight text-white font-serif">
+              <span className="text-lg font-bold tracking-tight text-[#FFF8ED] font-serif">
                 Fiji Dental <span className="text-accent font-sans">Care</span>
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-[#E7D8C9]/60 max-w-sm">
+            <p className="text-sm leading-relaxed text-[#F0E3D1] max-w-sm">
               Hosur's premium dental clinic offering specialist-led dental implants, full-mouth restorations, and cosmetic smile designs in a warm, comfortable clinical environment.
             </p>
             <div className="flex items-center gap-3 pt-2">
@@ -65,7 +65,7 @@ export function Footer() {
                 href="https://facebook.com/fijidentalcare"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-xl bg-[#4A3428]/80 border border-[#6B4F3F]/50 flex items-center justify-center text-[#E7D8C9]/60 hover:text-white hover:bg-[#6B4F3F] hover:border-accent/40 transition-all duration-200"
+                className="w-9 h-9 rounded-xl bg-[#3A2519] border border-[#9A7545]/50 flex items-center justify-center text-[#DCC7AC] hover:text-[#D6AD63] hover:border-[#D6AD63] transition-all duration-200"
                 aria-label="Facebook"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -76,7 +76,7 @@ export function Footer() {
                 href="https://instagram.com/fijidentalcare"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-xl bg-[#4A3428]/80 border border-[#6B4F3F]/50 flex items-center justify-center text-[#E7D8C9]/60 hover:text-white hover:bg-[#6B4F3F] hover:border-accent/40 transition-all duration-200"
+                className="w-9 h-9 rounded-xl bg-[#3A2519] border border-[#9A7545]/50 flex items-center justify-center text-[#DCC7AC] hover:text-[#D6AD63] hover:border-[#D6AD63] transition-all duration-200"
                 aria-label="Instagram"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
@@ -90,11 +90,11 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-bold text-white tracking-wider uppercase mb-4 font-sans">Quick Links</h4>
+            <h4 className="font-serif text-lg font-medium text-[#E8C77E] mb-5">Quick Links</h4>
             <ul className="space-y-2.5">
               {footerLinks.quick.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-xs hover:text-accent transition-colors duration-200">
+                  <Link href={link.href} className="text-sm text-[#F0E3D1] hover:text-[#E8C77E] transition-colors duration-200">
                     {link.name}
                   </Link>
                 </li>
@@ -104,11 +104,11 @@ export function Footer() {
 
           {/* Services Links */}
           <div>
-            <h4 className="text-xs font-bold text-white tracking-wider uppercase mb-4 font-sans">Treatments</h4>
+            <h4 className="font-serif text-lg font-medium text-[#E8C77E] mb-5">Treatments</h4>
             <ul className="space-y-2.5">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-xs hover:text-accent transition-colors duration-200">
+                  <Link href={link.href} className="text-sm text-[#F0E3D1] hover:text-[#E8C77E] transition-colors duration-200">
                     {link.name}
                   </Link>
                 </li>
@@ -118,32 +118,32 @@ export function Footer() {
 
           {/* Clinic Contact Details */}
           <div className="space-y-4">
-            <h4 className="text-xs font-bold text-white tracking-wider uppercase mb-1 font-sans">Contact Fiji</h4>
-            <ul className="space-y-3 text-xs">
+            <h4 className="font-serif text-lg font-medium text-[#E8C77E] mb-2">Contact Fiji</h4>
+            <ul className="space-y-3 text-sm">
               <li className="flex gap-2.5 items-start">
                 <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                <span>{settings.address}</span>
+                <span className="text-[#DCC7AC]">{settings.address}</span>
               </li>
               <li className="flex gap-2.5 items-center">
                 <Phone className="w-4 h-4 text-accent shrink-0" />
-                <a href={`tel:${settings.phone}`} className="hover:text-accent transition-colors">
+                <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`} className="hover:text-[#E8C77E] text-[#F0E3D1] transition-colors">
                   {settings.phone}
                 </a>
               </li>
               <li className="flex gap-2.5 items-center">
                 <Mail className="w-4 h-4 text-accent shrink-0" />
-                <a href={`mailto:${settings.email}`} className="hover:text-accent transition-colors">
+                <a href={`mailto:${settings.email}`} className="hover:text-[#E8C77E] text-[#F0E3D1] transition-colors">
                   {settings.email}
                 </a>
               </li>
               <li className="flex gap-2.5 items-start">
                 <Clock className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white leading-normal">
+                  <p className="text-[#FFF8ED] leading-normal">
                     Mon, Wed – Sun: 11:00 AM – 8:00 PM<br />
                     Tue: 4:00 PM – 8:00 PM
                   </p>
-                  <p className="text-[10px] text-[#E7D8C9]/40 uppercase font-bold tracking-wider mt-0.5">Open All Days</p>
+                  <p className="text-[10px] text-[#D6AD63] uppercase font-bold tracking-wider mt-0.5">Open All Days</p>
                 </div>
               </li>
             </ul>
@@ -151,10 +151,10 @@ export function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-[#4A3428] my-8" />
+        <div className="border-t border-[#9A7545]/40 my-8" />
 
         {/* Footer Bottom */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-[#E7D8C9]/40">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#DCC7AC]">
           <p>© {currentYear} Fiji Dental Care. All rights reserved.</p>
           <div className="flex items-center gap-4">
             {footerLinks.legal.map((link) => (

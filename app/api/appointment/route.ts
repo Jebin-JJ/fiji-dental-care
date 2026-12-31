@@ -1,73 +1,90 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/db';
+import { prisma, services, doctor } from '@/lib/db';
+import { isValidDateString, slotStatuses } from '@/lib/booking';
+import { rateLimit, clientIp } from '@/lib/rate-limit';
+import { sendAppointmentEmails } from '@/lib/email/send';
+import { EMAIL_RE } from '@/lib/email/settings';
+
+// Remove control characters (keeps newlines/tabs in free text) and trim.
+const clean = (v: unknown, keepNewlines = false) => {
+  if (typeof v !== 'string') return '';
+  const pattern = keepNewlines ? /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g;
+  return v.replace(pattern, keepNewlines ? '' : ' ').trim();
+};
 
 export async function POST(request: Request) {
   try {
-    const data = await request.json();
+    // Abuse protection: at most 5 booking attempts per IP every 10 minutes.
+    const limit = rateLimit(`appointment:${clientIp(request)}`, 5, 10 * 60 * 1000);
+    if (!limit.ok) {
+      return NextResponse.json(
+        { error: 'Too many booking attempts. Please wait a few minutes, or call the clinic.' },
+        { status: 429, headers: { 'Retry-After': String(limit.retryAfterSec) } },
+      );
+    }
 
-    // Server-side validation
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
+    }
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
+    }
+    const raw = body as Record<string, unknown>;
+
+    // Honeypot: a hidden field real visitors never fill in. Bots that do get a
+    // normal-looking response, but nothing is saved or emailed.
+    if (clean(raw.website)) {
+      return NextResponse.json({ success: true, message: 'Appointment request received successfully', appointmentId: '' }, { status: 201 });
+    }
+
+    const data = {
+      name: clean(raw.name).replace(/\s+/g, ' '),
+      phone: clean(raw.phone).replace(/[\s-]/g, ''),
+      email: clean(raw.email).toLowerCase(),
+      service: clean(raw.service),
+      date: clean(raw.date),
+      timeSlot: clean(raw.timeSlot),
+      notes: clean(raw.notes, true),
+    };
+
     if (!data.name || !data.phone || !data.email || !data.service || !data.date || !data.timeSlot) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Please fill in all required fields.' }, { status: 400 });
+    }
+    if (data.name.length > 100) {
+      return NextResponse.json({ error: 'Name is too long.' }, { status: 400 });
+    }
+    if (data.name.length < 2 || !/\p{L}/u.test(data.name) || /[<>{}]/.test(data.name)) {
+      return NextResponse.json({ error: 'Please enter your full name.' }, { status: 400 });
+    }
+    // Indian mobile: 10 digits, optional +91 / 0 prefix
+    const phoneDigits = data.phone.replace(/^(\+91|0)/, '');
+    if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
+      return NextResponse.json({ error: 'Please enter a valid 10-digit mobile number.' }, { status: 400 });
+    }
+    data.phone = phoneDigits;
+    if (data.email.length > 200 || !EMAIL_RE.test(data.email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    }
+    if (!services.some((s) => s.title === data.service)) {
+      return NextResponse.json({ error: 'Please choose a service from the list.' }, { status: 400 });
+    }
+    if (data.notes.length > 1000) {
+      return NextResponse.json({ error: 'Notes are too long (max 1000 characters).' }, { status: 400 });
+    }
+    if (!isValidDateString(data.date)) {
+      return NextResponse.json({ error: 'Please choose a valid date.' }, { status: 400 });
     }
 
-    // Phone format validation (simple 10-digit or general phone check)
-    const phoneClean = data.phone.replace(/\D/g, '');
-    if (phoneClean.length < 10) {
-      return NextResponse.json(
-        { error: 'Please enter a valid 10-digit mobile number' },
-        { status: 400 }
-      );
+    // Slot must exist for that day and not have started yet (clinic time)
+    const slot = slotStatuses(data.date, new Set()).find((s) => s.time === data.timeSlot);
+    if (!slot) {
+      return NextResponse.json({ error: 'That time is not available on the selected day.' }, { status: 400 });
     }
-
-    // Email format validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(data.email)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid email address' },
-        { status: 400 }
-      );
-    }
-
-    // Parse input date in local timezone
-    const inputDate = new Date(`${data.date}T00:00:00`);
-    if (isNaN(inputDate.getTime())) {
-      return NextResponse.json(
-        { error: 'Invalid date format' },
-        { status: 400 }
-      );
-    }
-
-    // Validate that selected date is not in the past
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    if (inputDate < today) {
-      return NextResponse.json(
-        { error: 'Past dates are not allowed. Please select a future date.' },
-        { status: 400 }
-      );
-    }
-
-    // Validate weekday is not Sunday (day = 0)
-    const dayOfWeek = inputDate.getDay();
-    if (dayOfWeek === 0) {
-      return NextResponse.json(
-        { error: 'Sundays are not allowed (Clinic Closed).' },
-        { status: 400 }
-      );
-    }
-
-    // Validate selected time is an allowed slot for the weekday
-    const allowedSlots = dayOfWeek === 2 
-      ? ['4:00 PM', '5:00 PM', '6:00 PM']
-      : ['11:00 AM', '12:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'];
-    if (!allowedSlots.includes(data.timeSlot)) {
-      return NextResponse.json(
-        { error: 'Invalid or unavailable time slot for this day.' },
-        { status: 400 }
-      );
+    if (slot.status === 'past') {
+      return NextResponse.json({ error: 'That time has already passed. Please choose a later slot.' }, { status: 400 });
     }
 
     // Check if slot is already booked (status not Cancelled)
@@ -82,6 +99,25 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: 'This appointment slot has just been booked. Please select another available time.' },
         { status: 409 }
+      );
+    }
+
+    // Duplicate protection: one open request per patient per day. Catches
+    // double-clicks and resubmissions that pick a different slot.
+    const duplicate = await prisma.appointment.findFirst({
+      where: {
+        date: data.date,
+        status: { not: 'Cancelled' },
+        OR: [{ phone: data.phone }, { email: data.email }],
+      },
+      select: { bookingId: true },
+    });
+    if (duplicate) {
+      return NextResponse.json(
+        {
+          error: `You already have an appointment request for this date (reference ${duplicate.bookingId}). Our team will contact you to confirm it. To change it, please call the clinic.`,
+        },
+        { status: 409 },
       );
     }
 
@@ -108,14 +144,14 @@ export async function POST(request: Request) {
         appointment = await prisma.appointment.create({
           data: {
             bookingId,
-            name: data.name.trim(),
-            phone: data.phone.trim(),
-            email: data.email.trim().toLowerCase(),
+            name: data.name,
+            phone: data.phone,
+            email: data.email,
             service: data.service,
             date: data.date,
             time: data.timeSlot,
-            preferredDoctor: data.doctor || 'Dr. Ajila Theresita',
-            notes: data.notes ? data.notes.trim() : null,
+            preferredDoctor: doctor.name,
+            notes: data.notes || null,
             status: 'Pending',
             activeSlotKey: `active_${data.date}_${data.timeSlot}`
           },
@@ -156,12 +192,25 @@ export async function POST(request: Request) {
 
     console.log('[Fiji Dental API] Appointment successfully persisted:', bookingId);
 
+    // The appointment is saved. Email is best-effort: a failure is recorded on
+    // the appointment (admin can retry) and never turns this into an error.
+    const notification = appointment
+      ? await sendAppointmentEmails(appointment.id).catch((err) => {
+          console.error('[Fiji Dental API] Email step crashed for', bookingId, err);
+          return { dentist: 'Failed' as const, patient: 'Skipped' as const };
+        })
+      : { dentist: 'Failed' as const, patient: 'Skipped' as const };
+
+    const notified = notification.dentist === 'Sent';
     return NextResponse.json(
-      { 
-        success: true, 
-        message: 'Appointment request received successfully', 
+      {
+        success: true,
+        message: notified
+          ? 'Appointment request received successfully'
+          : 'Appointment request received, but the clinic could not be notified by email. Our team will still see your request.',
         appointmentId: bookingId,
-        appointment
+        clinicNotified: notified,
+        acknowledgementSent: notification.patient === 'Sent',
       },
       { status: 201 }
     );

@@ -6,7 +6,7 @@ import { ShieldCheck, Stethoscope, Star } from 'lucide-react';
 
 export function AppointmentCTA() {
   return (
-    <section id="appointment-section" className="py-20 md:py-28 bg-[#FFF8F0] dark:bg-[#1A120B] relative overflow-hidden border-t border-border">
+    <section id="appointment-section" className="py-20 md:py-28 bg-[#3A2519] dark:bg-[#2B1A12] relative overflow-hidden border-t border-border">
       {/* Background blur effects */}
       <div className="absolute top-1/4 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-accent/3 rounded-full blur-3xl pointer-events-none" />

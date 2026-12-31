@@ -3,7 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/admin/ui';
+import { toast } from 'sonner';
 import { 
   ArrowLeft, 
   Save, 
@@ -131,7 +132,7 @@ export default function CreateBlogPostPage() {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      alert('Please upload a valid image file.');
+      toast.error('Please upload a valid image file.');
       return;
     }
 
@@ -150,14 +151,14 @@ export default function CreateBlogPostPage() {
         if (result.success && result.url) {
           setFeaturedImage(result.url);
         } else {
-          alert(result.error || 'Failed to upload featured image.');
+          toast.error(result.error || 'Failed to upload featured image.');
         }
       } else {
-        alert('Server upload error.');
+        toast.error('Server upload error.');
       }
     } catch (err) {
       console.error(err);
-      alert('Network failure uploading image.');
+      toast.error('Network failure uploading image.');
     } finally {
       setIsUploading(false);
     }
@@ -325,10 +326,10 @@ export default function CreateBlogPostPage() {
 
       // Handle Markdown headers
       if (trimmed.startsWith('## ')) {
-        return <h3 key={index} className="text-xl font-bold font-serif text-[#4A3428] mt-6 mb-3">{trimmed.replace('## ', '')}</h3>;
+        return <h3 key={index} className="text-xl font-bold font-serif text-[#C9A15B] mt-6 mb-3">{trimmed.replace('## ', '')}</h3>;
       }
       if (trimmed.startsWith('### ')) {
-        return <h4 key={index} className="text-lg font-bold font-serif text-[#4A3428] mt-5 mb-2.5">{trimmed.replace('### ', '')}</h4>;
+        return <h4 key={index} className="text-lg font-bold font-serif text-[#C9A15B] mt-5 mb-2.5">{trimmed.replace('### ', '')}</h4>;
       }
 
       // Handle bullet lists
@@ -345,7 +346,7 @@ export default function CreateBlogPostPage() {
       if (trimmed.startsWith('> ')) {
         const quoteText = trimmed.split('\n').map(line => line.replace(/^>\s*/, '')).join('\n');
         return (
-          <div key={index} className="pl-4 border-l-4 border-accent bg-[#F8F3EB]/80 py-3 px-4 rounded-r-xl my-4 text-xs font-medium italic text-[#4A3428] whitespace-pre-line">
+          <div key={index} className="pl-4 border-l-4 border-accent bg-[#3A2519]/80 py-3 px-4 rounded-r-xl my-4 text-xs font-medium italic text-[#C9A15B] whitespace-pre-line">
             {quoteText}
           </div>
         );
@@ -360,7 +361,7 @@ export default function CreateBlogPostPage() {
           return (
             <div key={index} className="my-4 rounded-2xl overflow-hidden bg-secondary/15">
               <img src={url} alt={alt} className="w-full max-h-[300px] object-cover" />
-              {alt && <p className="text-[10px] text-center text-muted-foreground mt-1.5 italic font-sans">{alt}</p>}
+              {alt && <p className="text-[13px] text-center text-muted-foreground mt-1.5 italic font-sans">{alt}</p>}
             </div>
           );
         }
@@ -382,10 +383,10 @@ export default function CreateBlogPostPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border/80 pb-4">
         <div className="space-y-1">
-          <Link href="/admin/blog" className="text-[10px] font-bold text-accent hover:underline flex items-center gap-1 uppercase tracking-wider">
+          <Link href="/admin/blog" className="text-[13px] font-bold text-accent hover:underline flex items-center gap-1 ">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Blog Console
           </Link>
-          <h1 className="text-2xl font-bold font-serif text-[#4A3428] dark:text-[#E7D8C9] pt-1">Write New Publication</h1>
+          <h1 className="text-2xl font-bold font-serif text-[#C9A15B] dark:text-[#CDBEAE] pt-1">Write New Publication</h1>
         </div>
 
         {/* Action triggers */}
@@ -394,14 +395,14 @@ export default function CreateBlogPostPage() {
             onClick={(e) => handleSubmit(e, 'Draft')}
             disabled={isLoading}
             variant="outline"
-            className="border-border hover:bg-secondary/15 rounded-xl text-xs uppercase tracking-wider font-semibold flex items-center gap-1.5"
+            className="border-border hover:bg-secondary/15 rounded-xl text-xs font-semibold flex items-center gap-1.5"
           >
             <Save className="w-3.5 h-3.5" /> Save Draft
           </Button>
           <Button
             onClick={(e) => handleSubmit(e, 'Published')}
             disabled={isLoading}
-            className="bg-[#4A3428] hover:bg-[#6B4F3F] text-white border border-[#C9A66B]/25 rounded-xl text-xs uppercase tracking-wider font-bold px-5 flex items-center gap-1.5 cursor-pointer"
+            className="bg-[#C99B4E] hover:bg-[#D7AC62] text-[#2B1A12] border border-[#B8893D] rounded-xl text-xs font-bold px-5 flex items-center gap-1.5 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5 text-accent" /> Publish Post
           </Button>
@@ -422,19 +423,19 @@ export default function CreateBlogPostPage() {
         <div className="lg:col-span-8 space-y-6">
           
           {/* Editor view toggle controls */}
-          <div className="flex justify-between items-center bg-[#F8F3EB] dark:bg-[#2D2118]/40 p-1 rounded-xl border border-border/80 max-w-[200px]">
+          <div className="flex justify-between items-center bg-[#3A2519] dark:bg-[#1D0F0A]/40 p-1 rounded-xl border border-border/80 max-w-[200px]">
             <button
               onClick={() => setEditorMode('EDIT')}
-              className={`flex-1 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                editorMode === 'EDIT' ? 'bg-accent text-[#2D2118]' : 'text-muted-foreground hover:text-foreground'
+              className={`flex-1 py-1.5 rounded-lg text-[13px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
+                editorMode === 'EDIT' ? 'bg-[#2B1A12] text-white' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <Edit className="w-3.5 h-3.5" /> Edit Mode
             </button>
             <button
               onClick={() => setEditorMode('PREVIEW')}
-              className={`flex-1 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 cursor-pointer transition-colors ${
-                editorMode === 'PREVIEW' ? 'bg-accent text-[#2D2118]' : 'text-muted-foreground hover:text-foreground'
+              className={`flex-1 py-1.5 rounded-lg text-[13px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors ${
+                editorMode === 'PREVIEW' ? 'bg-[#2B1A12] text-white' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <Eye className="w-3.5 h-3.5" /> Preview
@@ -445,21 +446,21 @@ export default function CreateBlogPostPage() {
             <form onSubmit={(e) => handleSubmit(e)} className="space-y-5 text-xs text-foreground/80 font-semibold">
               
               {/* Title & Slug */}
-              <div className="space-y-4 bg-white/40 dark:bg-slate-900/20 p-5 rounded-2xl border border-border/60">
+              <div className="space-y-4 bg-[#3A2519]/50 dark:bg-slate-900/20 p-5 rounded-2xl border border-border/60">
                 <div className="space-y-1.5">
-                  <label className="uppercase tracking-wider">Article Title *</label>
+                  <label className=" ">Article Title *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Understanding Tooth Sensitivity triggers"
                     value={title}
                     onChange={handleTitleChange}
-                    className="w-full px-4 py-2.5 border border-border dark:border-white/5 bg-background/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent font-serif text-sm font-bold text-foreground"
+                    className="w-full px-4 py-2.5 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent font-serif text-sm font-bold text-foreground"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="uppercase tracking-wider flex items-center gap-1">
+                  <label className=" flex items-center gap-1">
                     <span>URL Slug *</span>
                     <Link2 className="w-3 h-3 text-accent" />
                   </label>
@@ -469,19 +470,19 @@ export default function CreateBlogPostPage() {
                     placeholder="e.g. tooth-sensitivity-triggers"
                     value={slug}
                     onChange={handleSlugChange}
-                    className="w-full px-4 py-2 border border-border dark:border-white/5 bg-background/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent font-mono text-[10px] text-accent"
+                    className="w-full px-4 py-2 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent font-mono text-[13px] text-accent"
                   />
                 </div>
               </div>
 
               {/* Featured Image Upload / Media Section */}
-              <div className="bg-white/40 dark:bg-slate-900/20 p-5 rounded-2xl border border-border/60 space-y-4">
+              <div className="bg-[#3A2519]/50 dark:bg-slate-900/20 p-5 rounded-2xl border border-border/60 space-y-4">
                 <div className="flex justify-between items-center border-b border-border/40 pb-2">
-                  <label className="uppercase tracking-wider flex items-center gap-1.5">
+                  <label className=" flex items-center gap-1.5">
                     <ImageIcon className="w-4 h-4 text-accent" />
                     <span>Featured Image *</span>
                   </label>
-                  <span className="text-[9px] text-muted-foreground uppercase font-mono">JPG, PNG allowed</span>
+                  <span className="text-xs text-muted-foreground font-mono">JPG, PNG allowed</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -490,11 +491,11 @@ export default function CreateBlogPostPage() {
                     {featuredImage ? (
                       <img src={featuredImage} alt="Featured Post Visual" className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-[10px] text-muted-foreground uppercase italic">No image selected</span>
+                      <span className="text-[13px] text-muted-foreground italic">No image selected</span>
                     )}
 
                     {isUploading && (
-                      <div className="absolute inset-0 bg-[#2D2118]/85 flex flex-col items-center justify-center text-accent text-[10px] uppercase font-bold tracking-widest gap-2">
+                      <div className="absolute inset-0 bg-[#1D0F0A]/90 flex flex-col items-center justify-center text-accent text-[13px] font-bold gap-2">
                         <Loader2 className="w-5 h-5 animate-spin" />
                         <span>Uploading...</span>
                       </div>
@@ -507,7 +508,7 @@ export default function CreateBlogPostPage() {
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         disabled={isUploading}
-                        className="bg-accent hover:bg-[#6B4F3F] text-[#2D2118] hover:text-white rounded-xl text-[10px] uppercase tracking-wider font-bold py-1.5 px-3 cursor-pointer flex items-center gap-1.5"
+                        className="bg-[#C99B4E] hover:bg-[#D7AC62] text-[#2B1A12] rounded-xl text-[13px] font-bold py-1.5 px-3 cursor-pointer flex items-center gap-1.5"
                       >
                         Upload Custom File
                       </Button>
@@ -515,7 +516,7 @@ export default function CreateBlogPostPage() {
                         type="button"
                         variant="outline"
                         onClick={handleRemoveImage}
-                        className="border-border text-foreground hover:bg-red-500/5 rounded-xl text-[10px] uppercase tracking-wider font-semibold py-1.5 px-3 flex items-center gap-1"
+                        className="border-border text-foreground hover:bg-red-500/5 rounded-xl text-[13px] font-semibold py-1.5 px-3 flex items-center gap-1"
                       >
                         <Trash2 className="w-3 h-3 text-red-500" /> Reset Default
                       </Button>
@@ -529,13 +530,13 @@ export default function CreateBlogPostPage() {
                     </div>
                     
                     <div className="space-y-1">
-                      <label className="text-[9px] uppercase tracking-wider text-muted-foreground">Image Path Reference URL:</label>
+                      <label className="text-xs text-muted-foreground">Image Path Reference URL:</label>
                       <input
                         type="text"
                         required
                         value={featuredImage}
                         onChange={(e) => setFeaturedImage(e.target.value)}
-                        className="w-full px-3 py-1.5 border border-border dark:border-white/5 bg-background/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent font-mono text-[9px] text-foreground/80"
+                        className="w-full px-3 py-1.5 border border-border dark:border-white/5 bg-white rounded-lg focus:outline-none focus:ring-1 focus:ring-accent font-mono text-xs text-foreground/80"
                       />
                     </div>
                   </div>
@@ -543,40 +544,40 @@ export default function CreateBlogPostPage() {
 
                 {/* Alt Text */}
                 <div className="space-y-1.5 pt-2 border-t border-border/40">
-                  <label className="uppercase tracking-wider">Image Alt Text (Accessibility) *</label>
+                  <label className=" ">Image Alt Text (Accessibility) *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Closeup of healthy teeth restoration treatment"
                     value={imageAltText}
                     onChange={(e) => setImageAltText(e.target.value)}
-                    className="w-full px-4 py-2 border border-border dark:border-white/5 bg-background/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground font-sans font-medium"
+                    className="w-full px-4 py-2 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground font-sans font-medium"
                   />
                 </div>
               </div>
 
               {/* Excerpt */}
-              <div className="bg-white/40 dark:bg-slate-900/20 p-5 rounded-2xl border border-border/60 space-y-1.5">
-                <label className="uppercase tracking-wider">Short Summary Excerpt *</label>
+              <div className="bg-[#3A2519]/50 dark:bg-slate-900/20 p-5 rounded-2xl border border-border/60 space-y-1.5">
+                <label className=" ">Short Summary Excerpt *</label>
                 <textarea
                   rows={2}
                   required
                   placeholder="Provide a brief summary of the article contents for grids and SEO search descriptions."
                   value={excerpt}
                   onChange={(e) => setExcerpt(e.target.value)}
-                  className="w-full px-4 py-2 border border-border dark:border-white/5 bg-background/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent leading-relaxed text-foreground font-sans font-medium"
+                  className="w-full px-4 py-2 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent leading-relaxed text-foreground font-sans font-medium"
                 />
               </div>
 
               {/* Editor Textarea with custom toolbar */}
-              <div className="bg-white/50 dark:bg-slate-900/30 rounded-2xl border border-border/60 overflow-hidden space-y-0.5">
+              <div className="bg-[#3A2519]/60 dark:bg-slate-900/30 rounded-2xl border border-border/60 overflow-hidden space-y-0.5">
                 
                 {/* Custom Markdown Formatting Toolbar */}
-                <div className="bg-[#F8F3EB] dark:bg-[#2D2118]/50 px-4 py-2 border-b border-border/60 flex items-center gap-1.5 flex-wrap">
+                <div className="bg-[#3A2519] dark:bg-[#1D0F0A]/50 px-4 py-2 border-b border-border/60 flex items-center gap-1.5 flex-wrap">
                   <button
                     type="button"
                     onClick={() => insertFormatting('**', '**')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="Bold"
                   >
                     <Bold className="w-4 h-4" />
@@ -584,7 +585,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => insertFormatting('*', '*')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="Italic"
                   >
                     <Italic className="w-4 h-4" />
@@ -592,7 +593,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => insertFormatting('## ')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="Heading 2"
                   >
                     <Heading2 className="w-4 h-4" />
@@ -600,7 +601,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => insertFormatting('### ')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="Heading 3"
                   >
                     <Heading3 className="w-4 h-4" />
@@ -608,7 +609,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => insertFormatting('- ')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="List Item"
                   >
                     <List className="w-4 h-4" />
@@ -616,7 +617,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => insertFormatting('[', '](url)')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="Hyperlink"
                   >
                     <Link2 className="w-4 h-4" />
@@ -624,7 +625,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => insertFormatting('![Image description](', ')')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="Insert Image"
                   >
                     <ImageIcon className="w-4 h-4" />
@@ -632,7 +633,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => insertFormatting('> **IMPORTANT:** ')}
-                    className="p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
+                    className="inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 hover:bg-secondary/20 rounded text-foreground cursor-pointer"
                     title="Callout Box"
                   >
                     <AlertCircle className="w-4 h-4 text-accent" />
@@ -640,7 +641,7 @@ export default function CreateBlogPostPage() {
                   <button
                     type="button"
                     onClick={() => setShowEmojiRow(!showEmojiRow)}
-                    className={`p-1.5 rounded cursor-pointer transition-colors ${
+                    className={`inline-flex items-center justify-center min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 p-1.5 rounded cursor-pointer transition-colors ${
                       showEmojiRow ? 'bg-accent/20 text-accent font-bold' : 'hover:bg-secondary/20 text-foreground'
                     }`}
                     title="Insert Emoji"
@@ -651,8 +652,8 @@ export default function CreateBlogPostPage() {
 
                 {/* Emoji Row */}
                 {showEmojiRow && (
-                  <div className="bg-[#FFF8F0] dark:bg-[#1A120B] px-4 py-2 border-b border-border/60 flex items-center gap-2 flex-wrap border-t border-border/40">
-                    <span className="text-[10px] text-muted-foreground font-black uppercase tracking-wider mr-1">Emojis:</span>
+                  <div className="bg-[#2B170F] dark:bg-[#1A120B] px-4 py-2 border-b border-border/60 flex items-center gap-2 flex-wrap border-t border-border/40">
+                    <span className="text-[13px] text-muted-foreground font-semibold mr-1">Emojis:</span>
                     {['🦷', '🪥', '✨', '🩺', '👩‍⚕️', '👨‍⚕️', '🏥', '💡', '📝', '✅', '❌', '⚠️'].map(emoji => (
                       <button
                         key={emoji}
@@ -673,19 +674,19 @@ export default function CreateBlogPostPage() {
                   placeholder="Write the full body content here. Separate paragraphs with double line breaks. Use the toolbar buttons to format headings and links."
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-5 py-4 border-none bg-background/30 focus:outline-none text-xs leading-relaxed text-foreground font-sans font-medium resize-y"
+                  className="w-full px-5 py-4 border-none bg-white focus:outline-none text-xs leading-relaxed text-foreground font-sans font-medium resize-y"
                 />
               </div>
 
             </form>
           ) : (
             /* LIVE EDIT PREVIEW PANEL */
-            <div className="bg-[#FFF8F0] p-6 sm:p-8 rounded-[32px] border border-border shadow-md space-y-6 text-left">
+            <div className="bg-[#2B170F] p-6 sm:p-8 rounded-[32px] border border-border shadow-md space-y-6 text-left">
               
               <div className="space-y-3">
-                <span className="text-[10px] font-bold text-accent uppercase tracking-widest">{currentCategoryName}</span>
-                <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#4A3428] leading-tight">{title || 'Untitled Post'}</h2>
-                <div className="flex gap-4 text-[10px] text-muted-foreground uppercase font-semibold border-b border-border pb-3">
+                <span className="text-[13px] font-bold text-accent ">{currentCategoryName}</span>
+                <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#C9A15B] leading-tight">{title || 'Untitled Post'}</h2>
+                <div className="flex gap-4 text-[13px] text-muted-foreground font-semibold border-b border-border pb-3">
                   <span>Author: {author}</span>
                   <span>•</span>
                   <span>Date: {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
@@ -708,10 +709,10 @@ export default function CreateBlogPostPage() {
         </div>
 
         {/* RIGHT COLUMN: METADATA SETTINGS (4 COLS) */}
-        <div className="lg:col-span-4 bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 p-5 rounded-3xl border border-border dark:border-white/5 space-y-6">
+        <div className="lg:col-span-4 bg-[#3A2519]/70 dark:bg-[#1D0F0A]/35 p-5 rounded-3xl border border-border dark:border-white/5 space-y-6">
           <div className="space-y-1.5 border-b border-border/80 pb-3">
-            <h3 className="font-serif text-base font-bold text-[#4A3428] dark:text-[#E7D8C9]">Metadata Settings</h3>
-            <p className="text-[10px] text-muted-foreground">Classify and organize post attributes.</p>
+            <h3 className="font-serif text-base font-bold text-[#C9A15B] dark:text-[#CDBEAE]">Metadata Settings</h3>
+            <p className="text-[13px] text-muted-foreground">Classify and organize post attributes.</p>
           </div>
 
           <div className="space-y-5 text-xs text-foreground/80 font-semibold font-sans">
@@ -719,23 +720,23 @@ export default function CreateBlogPostPage() {
             {/* Category selection with dynamic DB loader & inline triggers */}
             <div className="space-y-1.5">
               <div className="flex justify-between items-center select-none">
-                <label className="uppercase tracking-wider">Treatment Category *</label>
+                <label className=" ">Treatment Category *</label>
                 <button
                   type="button"
                   onClick={() => setShowNewCatModal(true)}
-                  className="text-[9px] font-black text-accent hover:underline uppercase tracking-wider cursor-pointer flex items-center gap-0.5"
+                  className="text-xs font-semibold text-accent hover:underline cursor-pointer flex items-center gap-0.5"
                 >
                   <FolderPlus className="w-2.5 h-2.5" /> + New Category
                 </button>
               </div>
 
               {isCategoriesLoading ? (
-                <div className="py-2 text-center text-muted-foreground animate-pulse text-[10px]">Loading categories...</div>
+                <div className="py-2 text-center text-muted-foreground animate-pulse text-[13px]">Loading categories...</div>
               ) : (
                 <select
                   value={selectedCategoryId}
                   onChange={(e) => setSelectedCategoryId(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-border dark:border-white/5 bg-background/50 text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground"
+                  className="w-full px-3 py-2.5 rounded-xl border border-border dark:border-white/5 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground"
                 >
                   {categories.map(cat => (
                     <option key={cat.id} value={cat.id}>{cat.name}</option>
@@ -746,23 +747,23 @@ export default function CreateBlogPostPage() {
 
             {/* Author */}
             <div className="space-y-1.5">
-              <label className="uppercase tracking-wider">Author Name *</label>
+              <label className=" ">Author Name *</label>
               <input
                 type="text"
                 required
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
-                className="w-full px-4 py-2.5 border border-border dark:border-white/5 bg-background/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground"
+                className="w-full px-4 py-2.5 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground"
               />
             </div>
 
             {/* Status selection */}
             <div className="space-y-1.5">
-              <label className="uppercase tracking-wider">Publication Status *</label>
+              <label className=" ">Publication Status *</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-border dark:border-white/5 bg-background/50 text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground"
+                className="w-full px-3 py-2.5 rounded-xl border border-border dark:border-white/5 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground"
               >
                 <option value="Draft">Draft (Private)</option>
                 <option value="Published">Published (Public)</option>
@@ -773,8 +774,8 @@ export default function CreateBlogPostPage() {
 
             {/* Schedule Publish Date */}
             {(status === 'Scheduled' || status === 'Published') && (
-              <div className="space-y-1.5 p-3 bg-white/30 dark:bg-slate-900/10 rounded-xl border border-border/40">
-                <label className="uppercase tracking-wider flex items-center gap-1">
+              <div className="space-y-1.5 p-3 bg-[#3A2519]/40 dark:bg-slate-900/10 rounded-xl border border-border/40">
+                <label className=" flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-accent" />
                   <span>Configure Publish Date *</span>
                 </label>
@@ -783,9 +784,9 @@ export default function CreateBlogPostPage() {
                   required
                   value={publishedAt}
                   onChange={(e) => setPublishedAt(e.target.value)}
-                  className="w-full px-3 py-2 border border-border dark:border-white/5 bg-background/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground text-xs font-mono"
+                  className="w-full px-3 py-2 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground text-xs font-mono"
                 />
-                <p className="text-[9px] text-muted-foreground italic leading-tight">
+                <p className="text-xs text-muted-foreground italic leading-tight">
                   {status === 'Scheduled' 
                     ? 'Post will automatically become visible to public search only after this configured date/time.'
                     : 'Configure retro-active or specific publish timestamp.'
@@ -795,10 +796,10 @@ export default function CreateBlogPostPage() {
             )}
 
             {/* Featured Post Toggle */}
-            <div className="flex items-center justify-between p-3.5 bg-white/40 dark:bg-slate-900/10 border border-border/60 rounded-2xl">
+            <label className="flex items-center justify-between gap-4 cursor-pointer p-3.5 bg-[#3A2519]/50 dark:bg-slate-900/10 border border-border/60 rounded-2xl">
               <div className="space-y-0.5">
-                <span className="uppercase tracking-wider font-bold">Featured Post</span>
-                <p className="text-[9px] text-muted-foreground leading-normal">Place prominently in the top spotlight banner on public blog catalogue.</p>
+                <span className=" font-bold">Featured Post</span>
+                <p className="text-xs text-muted-foreground leading-normal">Place prominently in the top spotlight banner on public blog catalogue.</p>
               </div>
               <input
                 type="checkbox"
@@ -806,34 +807,34 @@ export default function CreateBlogPostPage() {
                 onChange={(e) => setFeatured(e.target.checked)}
                 className="w-4.5 h-4.5 rounded-lg border-border bg-background focus:ring-0 focus:ring-offset-0 text-accent cursor-pointer accent-accent shrink-0"
               />
-            </div>
+            </label>
 
             {/* SEO section */}
             <div className="space-y-3.5 border-t border-border/40 pt-4">
-              <label className="uppercase tracking-wider font-bold text-[10px] text-accent flex items-center gap-1">
+              <label className=" font-bold text-[13px] text-accent flex items-center gap-1">
                 <Globe className="w-3.5 h-3.5" />
                 <span>SEO Configurations</span>
               </label>
 
               <div className="space-y-1.5">
-                <label className="text-[9px] uppercase tracking-wider text-muted-foreground">SEO Title Override</label>
+                <label className="text-xs text-muted-foreground">SEO Title Override</label>
                 <input
                   type="text"
                   placeholder="e.g. Best Dental Veneers in Hosur | Fiji Dental Care"
                   value={seoTitle}
                   onChange={(e) => setSeoTitle(e.target.value)}
-                  className="w-full px-3 py-2 border border-border dark:border-white/5 bg-background/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground text-xs"
+                  className="w-full px-3 py-2 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[9px] uppercase tracking-wider text-muted-foreground">SEO Description Override</label>
+                <label className="text-xs text-muted-foreground">SEO Description Override</label>
                 <textarea
                   rows={2}
                   placeholder="e.g. Discover custom veneers, materials, and clinical processes under MDS specialists..."
                   value={seoDescription}
                   onChange={(e) => setSeoDescription(e.target.value)}
-                  className="w-full px-3 py-2 border border-border dark:border-white/5 bg-background/50 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground text-xs leading-relaxed"
+                  className="w-full px-3 py-2 border border-border dark:border-white/5 bg-white rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-foreground text-xs leading-relaxed"
                 />
               </div>
             </div>
@@ -846,10 +847,10 @@ export default function CreateBlogPostPage() {
       {/* MODAL: ADD NEW CATEGORY DIALOG */}
       {showNewCatModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in font-sans">
-          <div className="bg-[#FFF8F0] dark:bg-[#1A120B] border border-border dark:border-white/5 rounded-3xl p-6 max-w-sm w-full space-y-5 shadow-2xl animate-scale-in text-left">
+          <div className="bg-[#2B170F] dark:bg-[#1A120B] border border-border dark:border-white/5 rounded-3xl p-6 max-w-sm w-full space-y-5 shadow-2xl animate-scale-in text-left">
             
             <div className="flex justify-between items-center border-b border-border/60 pb-3">
-              <h3 className="text-lg font-bold font-serif text-[#4A3428] dark:text-[#E7D8C9] flex items-center gap-2">
+              <h3 className="text-lg font-bold font-serif text-[#C9A15B] dark:text-[#CDBEAE] flex items-center gap-2">
                 <FolderPlus className="w-5 h-5 text-accent" /> Create Category
               </h3>
               <button 
@@ -877,7 +878,7 @@ export default function CreateBlogPostPage() {
 
             <form onSubmit={handleCreateCategory} className="space-y-4 text-xs font-semibold text-foreground/80">
               <div className="space-y-1.5">
-                <label className="uppercase tracking-wider">Category Name *</label>
+                <label className=" ">Category Name *</label>
                 <input
                   type="text"
                   required
@@ -889,7 +890,7 @@ export default function CreateBlogPostPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="uppercase tracking-wider">Category Description (Optional)</label>
+                <label className=" ">Category Description (Optional)</label>
                 <textarea
                   rows={2}
                   placeholder="Provide general overview of the articles inside this category."
@@ -903,7 +904,7 @@ export default function CreateBlogPostPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="flex-1 border-border rounded-xl font-bold uppercase tracking-wider text-[10px] py-4"
+                  className="flex-1 border-border rounded-xl font-bold text-[13px] py-4"
                   onClick={() => { setShowNewCatModal(false); setCatError(null); }}
                   disabled={isSavingCat}
                 >
@@ -911,7 +912,7 @@ export default function CreateBlogPostPage() {
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-[#4A3428] hover:bg-[#6B4F3F] text-white border border-[#C9A66B]/25 rounded-xl font-bold uppercase tracking-wider text-[10px] py-4 cursor-pointer"
+                  className="flex-1 bg-[#C99B4E] hover:bg-[#D7AC62] text-[#2B1A12] border border-[#B8893D] rounded-xl font-bold text-[13px] py-4 cursor-pointer"
                   disabled={isSavingCat}
                 >
                   {isSavingCat ? 'Saving...' : 'Create Category'}

@@ -1,74 +1,63 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { isAuthenticated } from '@/lib/auth-server';
+import { parseOfferInput } from '@/lib/offer-input';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(request: Request, context: RouteContext) {
-  const isAuth = await isAuthenticated();
-  if (!isAuth) {
-    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-  }
+const unauthorized = () => NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+const notFound = () => NextResponse.json({ success: false, error: 'Offer not found' }, { status: 404 });
+
+export async function GET(_request: Request, context: RouteContext) {
+  if (!(await isAuthenticated())) return unauthorized();
   const { id } = await context.params;
   try {
     const offer = await prisma.offerPopup.findUnique({ where: { id } });
-    if (!offer) return NextResponse.json({ success: false, error: 'Not found' }, { status: 404 });
+    if (!offer) return notFound();
     return NextResponse.json({ success: true, offer });
   } catch (err) {
-    return NextResponse.json({ success: false, error: 'Failed' }, { status: 500 });
+    console.error('[Admin Offer API] GET error:', err);
+    return NextResponse.json({ success: false, error: 'Failed to load offer' }, { status: 500 });
   }
 }
 
+// Partial update: only the fields sent are changed.
 export async function PUT(request: Request, context: RouteContext) {
-  const isAuth = await isAuthenticated();
-  if (!isAuth) {
-    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-  }
+  if (!(await isAuthenticated())) return unauthorized();
   const { id } = await context.params;
   try {
-    const data = await request.json();
+    const existing = await prisma.offerPopup.findUnique({ where: { id } });
+    if (!existing) return notFound();
 
-    if (data.isActive) {
-      await prisma.offerPopup.updateMany({
-        where: { isActive: true, id: { not: id } },
-        data: { isActive: false }
-      });
-    }
+    const parsed = parseOfferInput(await request.json().catch(() => null), 'update', existing);
+    if ('error' in parsed) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 });
 
-    const offer = await prisma.offerPopup.update({
-      where: { id },
-      data: {
-        title: data.title,
-        description: data.description || null,
-        offerText: data.offerText || null,
-        imageUrl: data.imageUrl || null,
-        imageAlt: data.imageAlt || null,
-        buttonText: data.buttonText || null,
-        buttonUrl: data.buttonUrl || null,
-        isActive: data.isActive !== undefined ? data.isActive : false,
-        startDate: data.startDate ? new Date(data.startDate) : null,
-        endDate: data.endDate ? new Date(data.endDate) : null,
+    const offer = await prisma.$transaction(async (tx) => {
+      if (parsed.data.isActive) {
+        await tx.offerPopup.updateMany({ where: { isActive: true, id: { not: id } }, data: { isActive: false } });
       }
+      return tx.offerPopup.update({ where: { id }, data: parsed.data });
     });
 
     return NextResponse.json({ success: true, offer });
   } catch (err) {
-    return NextResponse.json({ success: false, error: 'Failed to update' }, { status: 500 });
+    console.error('[Admin Offer API] PUT error:', err);
+    return NextResponse.json({ success: false, error: 'Failed to update offer' }, { status: 500 });
   }
 }
 
-export async function DELETE(request: Request, context: RouteContext) {
-  const isAuth = await isAuthenticated();
-  if (!isAuth) {
-    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-  }
+export async function DELETE(_request: Request, context: RouteContext) {
+  if (!(await isAuthenticated())) return unauthorized();
   const { id } = await context.params;
   try {
+    const existing = await prisma.offerPopup.findUnique({ where: { id }, select: { id: true } });
+    if (!existing) return notFound();
     await prisma.offerPopup.delete({ where: { id } });
     return NextResponse.json({ success: true });
   } catch (err) {
-    return NextResponse.json({ success: false, error: 'Failed to delete' }, { status: 500 });
+    console.error('[Admin Offer API] DELETE error:', err);
+    return NextResponse.json({ success: false, error: 'Failed to delete offer' }, { status: 500 });
   }
 }

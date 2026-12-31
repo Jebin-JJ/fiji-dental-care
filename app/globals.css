@@ -31,7 +31,22 @@
   --color-beige: var(--beige);
   --color-cream: var(--cream);
   --color-sand: var(--sand);
-  
+
+  /* Brand palette — espresso & champagne (see brief) */
+  --color-deep: #2B1A12;       /* primary espresso — darkest band */
+  --color-espresso: #3A2519;   /* secondary brown — main ground */
+  --color-mocha: #4A3021;      /* cards and raised surfaces */
+  --color-ivory: #FFF8ED;      /* headings on dark */
+  --color-parchment: #F0E3D1;  /* body text on dark */
+  --color-sand: #DCC7AC;       /* secondary text on dark */
+  --color-champagne: #E0B96F;  /* CTA gold, highlights */
+  --color-gold-rich: #D6AD63;  /* rich champagne gold */
+  --color-gold-bright: #E8C77E;/* hover gold */
+  --color-gold-light: #F2D99B; /* highlight gold */
+  --color-bronze: #9A7545;     /* borders */
+  --color-porcelain: #FBF3E6;  /* warm ivory ground for light sections */
+  --color-linen: #F3E4CC;      /* champagne-tinted surface on light */
+
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-inter);
   
@@ -41,41 +56,48 @@
 }
 
 :root {
-  --background: #FFF8F0; /* Cream */
-  --foreground: #2D2118; /* Dark Coffee Text */
-  --card: #F8F3EB; /* Soft Beige */
-  --card-foreground: #2D2118;
-  --popover: #FFF8F0;
-  --popover-foreground: #2D2118;
-  
-  --primary: #4A3428; /* Dark Coffee Brown */
-  --primary-foreground: #FFF8F0;
-  
-  --secondary: #6B4F3F; /* Warm Brown */
-  --secondary-foreground: #FFF8F0;
-  
-  --muted: #E7D8C9; /* Light Sand */
-  --muted-foreground: #6B4F3F;
-  
-  --accent: #C9A66B; /* Accent Gold */
-  --accent-foreground: #FFF8F0;
-  
+  --background: #2B1A12; /* Primary espresso */
+  --foreground: #FFF8ED; /* Warm ivory headings */
+  --card: #4A3021;
+  --card-foreground: #FFF8ED;
+  --popover: #3A2519;
+  --popover-foreground: #FFF8ED;
+
+  --primary: #E0B96F;    /* CTA champagne */
+  --primary-foreground: #2B1A12;
+
+  --secondary: #3A2519;
+  --secondary-foreground: #FFF8ED;
+
+  --muted: #3A2519;
+  --muted-foreground: #DCC7AC;
+
+  --accent: #D6AD63;     /* Rich champagne gold */
+  --accent-foreground: #2B1A12;
+
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #E7D8C9;
-  --input: #E7D8C9;
-  --ring: #C9A66B;
+  --border: #9A7545;
+  --input: #3A2519;
+  --ring: #E8C77E;
   --radius: 1.25rem;
-  
-  --gold: #C9A66B;
-  --coffee: #4A3428;
-  --coffee-light: #6B4F3F;
-  --beige: #F8F3EB;
-  --cream: #FFF8F0;
-  --sand: #E7D8C9;
-  
-  --font-playfair: var(--font-playfair-display), Georgia, serif;
-  --font-inter: var(--font-inter-sans), system-ui, sans-serif;
+
+  --gold: #D6AD63;
+  --light-gold: #E8C77E;
+  --coffee: #2B1A12;
+  --coffee-light: #3A2519;
+  --beige: #4A3021;
+  --cream: #FFF8ED;
+  --sand: #9A7545;
+
+  --font-playfair: var(--font-display-face), Georgia, serif;
+  --font-inter: var(--font-body-face), system-ui, sans-serif;
+}
+
+/* The whole site is dark: make native controls (date picker icon and calendar,
+   select drop-downs, scrollbars) render in their dark style too. */
+:root {
+  color-scheme: dark;
 }
 
 body {
@@ -102,14 +124,17 @@ body {
 h1, h2, h3, h4, h5, h6, .font-serif {
   font-family: var(--font-playfair);
   text-wrap: balance;
+  /* Hold Fraunces at a mid optical size so big headings keep sturdy strokes */
+  font-variation-settings: "opsz" 36;
 }
 
 /* Glassmorphism Classes */
 .glass {
-  background: rgba(248, 243, 235, 0.75);
+  /* Dark mocha glass — the old light value hid ivory text on top of it */
+  background: rgba(58, 37, 25, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 166, 107, 0.18);
+  border: 1px solid rgba(216, 184, 117, 0.22);
 }
 
 /* Custom Scrollbar */
@@ -171,4 +196,356 @@ h1, h2, h3, h4, h5, h6, .font-serif {
 
 .animate-pulse-slow {
   animation: pulse-slow 10s ease-in-out infinite;
+}
+
+/* ───────────── Homepage luxury system ───────────── */
+
+/* Arch: the signature frame, borrowed from the clinic's round backlit logo wall.
+   Used only for the hero photo and the doctor's portrait. */
+.arch {
+  border-radius: 9999px 9999px 0.375rem 0.375rem;
+}
+.arch-outline {
+  position: relative;
+}
+.arch-outline::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px solid rgba(216, 184, 117, 0.45);
+  border-radius: 9999px 9999px 0.5rem 0.5rem;
+  pointer-events: none;
+}
+
+/* Display type tuning for Fraunces */
+.display-tight {
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+/* Visible keyboard focus everywhere on the homepage */
+.lux-focus:focus-visible,
+.lux-page a:focus-visible,
+.lux-page button:focus-visible {
+  outline: 2px solid #D8B875;
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+/* Gold hairline that grows when its card is hovered or focused */
+.rule-grow {
+  display: block;
+  height: 1px;
+  width: 2.5rem;
+  background: #D8B875;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .rule-grow,
+.group:focus-visible .rule-grow {
+  width: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-page *,
+  .lux-page *::before,
+  .lux-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ───────────── Auto-scrolling review ribbon ───────────── */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  /* Soft fade at both edges so cards glide in and out */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 55s linear infinite;
+}
+/* Pause while a visitor reads (hover), tabs into a card, or presses Pause */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+/* Reduced motion: no movement; the reviews become a swipeable row instead */
+@media (prefers-reduced-motion: reduce) {
+  .lux-page .marquee-track {
+    animation: none !important;
+  }
+  .marquee {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: 1.25rem;
+  }
+  .marquee li { scroll-snap-align: start; }
+  .marquee-dup { display: none !important; }
+}
+
+/* FAQ rows: a slim rounded focus box instead of the pill used for buttons */
+.lux-page .faq-trigger:focus-visible {
+  border-radius: 6px;
+  outline-offset: 2px;
+}
+
+/* ───────────── Light "porcelain" sections ─────────────
+   Warm-ivory bands that break up the espresso. Re-points the palette tokens
+   inside the section so token-based utilities (text-ivory, bg-mocha,
+   text-champagne, border-champagne/40 …) read correctly on a light ground. */
+.tone-light {
+  --color-deep: #FFF8ED;        /* text on gold buttons → ivory on dark-gold */
+  --color-espresso: #FBF3E6;
+  --color-mocha: #F3E4CC;       /* cards */
+  --color-ivory: #2B1A12;       /* headings */
+  --color-parchment: #4E3626;   /* body text */
+  --color-sand: #6B4A35;        /* secondary text */
+  --color-champagne: #8A6428;   /* gold that passes contrast on ivory */
+  --color-gold-rich: #8A6428;
+  --color-gold-bright: #74521E;
+  --color-bronze: #B8955E;
+  --background: #FBF3E6;
+  --foreground: #2B1A12;
+  --card: #FFFDF8;
+  --card-foreground: #2B1A12;
+  --muted: #F3E4CC;
+  --muted-foreground: #5C4331;
+  --accent: #8A6428;
+  --accent-foreground: #FFF8ED;
+  --border: #D9C3A0;
+  --color-background: #FBF3E6;
+  --color-foreground: #2B1A12;
+  --color-card: #FFFDF8;
+  --color-card-foreground: #2B1A12;
+  --color-muted: #F3E4CC;
+  --color-muted-foreground: #5C4331;
+  --color-accent: #8A6428;
+  --color-accent-foreground: #FFF8ED;
+  --color-primary: #8A6428;
+  --color-primary-foreground: #FFF8ED;
+  --color-border: #D9C3A0;
+  --color-gold: #8A6428;
+  background-color: #FBF3E6;
+  color: #2B1A12;
+}
+.tone-light .lux-focus:focus-visible,
+.tone-light a:focus-visible,
+.tone-light button:focus-visible {
+  outline-color: #8A6428;
+}
+
+/* Hard-coded dark surfaces / light text used across the inner pages.
+   Inside a light band they become ivory cards with espresso text.
+   Only apply .tone-light to sections without text laid over photos. */
+.tone-light [class*="bg-[#4A3021]"],
+.tone-light [class*="bg-[#3A2519]"],
+.tone-light [class*="bg-[#2B1A12]"] {
+  background-color: #FFFDF8;
+}
+.tone-light [class*="text-[#FFF8ED]"],
+.tone-light [class*="text-white"] {
+  color: #2B1A12;
+}
+.tone-light [class*="text-[#F0E3D1]"],
+.tone-light [class*="text-[#DCC7AC]"] {
+  color: #4E3626;
+}
+.tone-light [class*="text-[#D6AD63]"],
+.tone-light [class*="text-[#E0B96F]"] {
+  color: #8A6428;
+}
+/* gold buttons keep their dark label */
+.tone-light [class*="bg-[#D6AD63]"][class*="text-[#2B1A12]"],
+.tone-light [class*="bg-accent"][class*="text-[#2B1A12]"] {
+  color: #2B1A12;
+}
+.tone-light [class*="border-[#9A7545]"] {
+  border-color: #C9A97A;
+}
+
+/* Readable placeholders on both dark and light grounds */
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 0.85;
+}
+
+/* Focus ring that stays visible on warm-ivory sections */
+.on-ivory a:focus-visible,
+.on-ivory button:focus-visible {
+  outline-color: #765638;
+}
+
+/* Fraunces gets heavy above semibold — keep serif headings elegant site-wide */
+:is(h1, h2, h3, h4, h5, h6, .font-serif):is(.font-bold, .font-extrabold, .font-black) {
+  font-weight: 600;
+}
+
+/* ───────────── Admin CRM: light workspace ─────────────
+   The admin uses a dark-brown sidebar over a warm-ivory workspace with white
+   cards. This scope re-points the site's dark tokens so every token-based
+   utility (bg-card, text-foreground, border-border, text-accent …) reads
+   correctly on the light ground. Gold #C99B4E fails contrast as text on white,
+   so text "accent" is the deepened #8F6526; raw gold is used only for fills. */
+
+/* The body's pt-16 makes room for the public site's fixed navbar. The admin
+   has no such navbar, so without this it showed an empty dark band on top. */
+body:has(.admin-theme) {
+  padding-top: 0;
+}
+
+.admin-theme {
+  color-scheme: light;
+  --admin-sidebar: #24160F;
+  --admin-sidebar-raised: #3A2519;
+  --admin-bg: #F8F3EA;
+  --admin-card: #FFFFFF;
+  --admin-heading: #2B1A12;
+  --admin-body: #49372B;
+  --admin-muted: #76685C;
+  --admin-border: #E6D9C5;
+  --admin-gold: #C99B4E;
+  --admin-champagne: #E8C77E;
+  --admin-gold-text: #8F6526;
+  --admin-success: #21865A;
+  --admin-warning: #D18B28;
+  --admin-error: #C74747;
+
+  --background: #F8F3EA;
+  --foreground: #2B1A12;
+  --card: #FFFFFF;
+  --card-foreground: #2B1A12;
+  --popover: #FFFFFF;
+  --popover-foreground: #2B1A12;
+  --primary: #2B1A12;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1E7D6;
+  --secondary-foreground: #2B1A12;
+  --muted: #F4ECDF;
+  --muted-foreground: #76685C;
+  --accent: #8F6526;
+  --accent-foreground: #FFFFFF;
+  --destructive: #C74747;
+  --border: #E6D9C5;
+  --input: #FFFFFF;
+  --ring: #C99B4E;
+
+  --color-background: #F8F3EA;
+  --color-foreground: #2B1A12;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #2B1A12;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #2B1A12;
+  --color-primary: #2B1A12;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F1E7D6;
+  --color-secondary-foreground: #2B1A12;
+  --color-muted: #F4ECDF;
+  --color-muted-foreground: #76685C;
+  --color-accent: #8F6526;
+  --color-accent-foreground: #FFFFFF;
+  --color-border: #E6D9C5;
+  --color-input: #FFFFFF;
+  --color-ring: #C99B4E;
+  --color-gold: #C99B4E;
+
+  background-color: var(--admin-bg);
+  color: var(--admin-body);
+}
+
+.admin-theme :is(h1, h2, h3, h4) {
+  color: var(--admin-heading);
+}
+
+.admin-theme input,
+.admin-theme select,
+.admin-theme textarea {
+  color: var(--admin-heading);
+}
+.admin-theme option {
+  background: #FFFFFF;
+  color: #2B1A12;
+}
+
+.admin-theme :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--admin-gold);
+  outline-offset: 2px;
+}
+
+.admin-theme ::-webkit-scrollbar-track { background: transparent; }
+.admin-theme ::-webkit-scrollbar-thumb { background: #D9C8AE; }
+.admin-theme ::-webkit-scrollbar-thumb:hover { background: var(--admin-gold); }
+
+/* Sidebar keeps its own dark scope inside the light workspace */
+.admin-theme .admin-sidebar {
+  color-scheme: dark;
+  background: var(--admin-sidebar);
+  color: #E9DCC8;
+}
+.admin-theme .admin-sidebar :is(h1, h2, h3, h4) { color: #FFF8ED; }
+
+/* Safety net for screens that still carry the old dark hard-coded surfaces
+   (long editors kept as-is). Turns them into white cards with dark text. */
+.admin-theme main [class*="bg-[#3A2519]"],
+.admin-theme main [class*="bg-[#2B170F]"],
+.admin-theme main [class*="bg-[#1D0F0A]"],
+.admin-theme main [class*="bg-[#4A3021]"],
+.admin-theme main [class*="bg-[#1A120B]"],
+.admin-theme main [class*="bg-slate-900"] {
+  background-color: #FFFFFF;
+}
+.admin-theme main [class*="text-[#F5EBDD]"],
+.admin-theme main [class*="text-[#CDBEAE]"],
+.admin-theme main [class*="text-[#FFF8ED]"] {
+  color: #2B1A12;
+}
+.admin-theme main [class*="text-[#C9A15B]"] {
+  color: #2B1A12;
+}
+.admin-theme main [class*="dark:border-white"] {
+  border-color: var(--admin-border);
+}
+/* …but keep a light label on solid accent / dark buttons */
+.admin-theme main [class*="bg-accent"][class*="text-[#F5EBDD]"],
+.admin-theme main [class*="bg-accent"][class*="text-white"] {
+  color: #FFFFFF;
+}
+
+@keyframes admin-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes admin-drawer-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes admin-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes admin-pop {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.admin-drawer { animation: admin-drawer-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.admin-drawer-left { animation: admin-drawer-in-left 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.admin-fade { animation: admin-fade 0.15s ease-out; }
+.admin-pop { animation: admin-pop 0.16s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-theme *,
+  .admin-theme *::before,
+  .admin-theme *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

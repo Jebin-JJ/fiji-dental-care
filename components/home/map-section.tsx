@@ -13,7 +13,7 @@ export function MapSection() {
   const mapEmbedUrl = "https://maps.google.com/maps?q=12.723353,%2077.83024&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
   return (
-    <section className="py-20 md:py-28 bg-[#F8F3EB]/30 dark:bg-[#1A120B]/20 relative overflow-hidden border-t border-border">
+    <section className="py-20 md:py-28 bg-[#4A3021]/30 dark:bg-[#2B1A12]/20 relative overflow-hidden border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <SectionHeader
@@ -26,7 +26,7 @@ export function MapSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch mt-8">
           
           {/* Contact Details Card (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between p-6 md:p-8 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 relative overflow-hidden">
+          <div className="lg:col-span-5 flex flex-col justify-between p-6 md:p-8 rounded-3xl border border-border bg-[#4A3021]/70 dark:bg-[#2B1A12]/35 relative overflow-hidden">
             <div className="space-y-6">
               <div className="space-y-2">
                 <span className="text-[9px] font-bold tracking-widest text-accent uppercase font-sans">
@@ -99,7 +99,7 @@ export function MapSection() {
           {/* Embedded Google Map (7 cols) */}
           <div className="lg:col-span-7 h-[380px] md:h-auto rounded-3xl overflow-hidden border border-border shadow-md relative">
             {/* Overlay to style Map dynamically using CSS filters to blend in with warm theme */}
-            <div className="absolute inset-0 bg-[#4A3428]/5 pointer-events-none z-10 mix-blend-color" />
+            <div className="absolute inset-0 bg-[#4A3021]/5 pointer-events-none z-10 mix-blend-color" />
             <iframe
               src={mapEmbedUrl}
               width="100%"

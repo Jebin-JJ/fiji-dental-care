@@ -24,7 +24,7 @@ export function Welcome() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#FFF8F0] dark:bg-[#1A120B] relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-[#3A2519] dark:bg-[#2B1A12] relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -74,7 +74,7 @@ export function Welcome() {
             return (
               <Card 
                 key={idx} 
-                className="border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/45 hover:border-accent/30 transition-all duration-300 relative p-6 rounded-3xl"
+                className="border border-border bg-[#4A3021]/70 dark:bg-[#2B1A12]/45 hover:border-accent/30 transition-all duration-300 relative p-6 rounded-3xl"
               >
                 <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-5">
                   <Icon className="w-5.5 h-5.5" />

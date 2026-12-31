@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { motion } from 'framer-motion';
+import React, { useId, useState } from 'react';
+import { Plus } from 'lucide-react';
 
 interface FaqItem {
   question: string;
@@ -15,42 +14,59 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({ faqs }: FaqAccordionProps) {
   const [activeFaqIdx, setActiveFaqIdx] = useState<number | null>(null);
-
-  const fadeInVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { type: 'spring' as const, stiffness: 80, damping: 15 } 
-    }
-  };
+  const baseId = useId();
 
   return (
-    <div className="space-y-4">
+    <div className="border-t border-champagne/20">
       {faqs.map((faq, idx) => {
         const isOpen = activeFaqIdx === idx;
+        const panelId = `${baseId}-panel-${idx}`;
+        const buttonId = `${baseId}-button-${idx}`;
         return (
-          <motion.div 
-            key={idx} 
-            className="rounded-3xl border border-border bg-[#F8F3EB]/40 dark:bg-[#2D2118]/25 overflow-hidden transition-all duration-300"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeInVariants}
-          >
-            <button
-              onClick={() => setActiveFaqIdx(isOpen ? null : idx)}
-              className="w-full px-6 py-5 flex justify-between items-center text-left text-foreground hover:text-accent transition-colors font-serif font-bold text-sm md:text-base cursor-pointer"
+          <div key={idx} className="border-b border-champagne/20">
+            <h3>
+              <button
+                id={buttonId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setActiveFaqIdx(isOpen ? null : idx)}
+                className="faq-trigger group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
+              >
+                <span
+                  className={`font-serif text-[1.15rem] leading-snug transition-colors duration-300 sm:text-[1.3rem] ${
+                    isOpen ? 'text-champagne' : 'text-ivory group-hover:text-champagne'
+                  }`}
+                >
+                  {faq.question}
+                </span>
+                <span
+                  aria-hidden
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                    isOpen
+                      ? 'rotate-45 border-champagne bg-champagne text-deep'
+                      : 'border-champagne/40 bg-mocha text-champagne group-hover:border-champagne'
+                  }`}
+                >
+                  <Plus className="h-4 w-4" strokeWidth={1.75} />
+                </span>
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+              }`}
             >
-              <span>{faq.question}</span>
-              <ChevronDown className={`w-4.5 h-4.5 text-accent shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-            </button>
-            {isOpen && (
-              <div className="px-6 pb-5 text-xs text-muted-foreground leading-relaxed animate-fade-in font-sans">
-                {faq.answer}
+              <div className="overflow-hidden" inert={!isOpen}>
+                <p className="max-w-2xl pb-7 pr-14 text-base leading-[1.8] text-parchment">
+                  {faq.answer}
+                </p>
               </div>
-            )}
-          </motion.div>
+            </div>
+          </div>
         );
       })}
     </div>

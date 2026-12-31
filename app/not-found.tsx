@@ -7,7 +7,7 @@ import { Compass, ArrowLeft } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <section className="min-h-[75vh] flex items-center justify-center bg-[#FFF8F0] dark:bg-[#1A120B] py-16 px-4 font-sans">
+    <section className="min-h-[75vh] flex items-center justify-center bg-[#3A2519] dark:bg-[#2B1A12] py-16 px-4 font-sans">
       {/* Background glowing effects */}
       <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
       

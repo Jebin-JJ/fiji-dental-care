@@ -1,10 +1,17 @@
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: "Dental Services & Treatments | Fiji Dental Care",
-  description: "Explore advanced dental treatments in Hosur at Fiji Dental Care. Dental implants, prosthodontics, cosmetic dentistry, root canals, and family dental care.",
-  alternates: {
-    canonical: "https://fijidentalcare.in/services",
+  ...pageMetadata({
+    title: "Dental Services & Treatments in Hosur",
+    description:
+      "Explore advanced dental treatments in Hosur at Fiji Dental Care. Dental implants, prosthodontics, cosmetic dentistry, root canals, and family dental care.",
+    path: '/services',
+  }),
+  // A plain-string title here would drop the root template for /services/[slug]; restate it.
+  title: {
+    default: 'Dental Services & Treatments in Hosur',
+    template: '%s | Fiji Dental Care',
   },
 };
 

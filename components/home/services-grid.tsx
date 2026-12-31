@@ -10,7 +10,7 @@ import { TreatmentIcon } from '@/components/shared/treatment-icon';
 
 export function ServicesGrid() {
   return (
-    <section className="py-20 md:py-28 bg-[#FFF8F0] dark:bg-[#1A120B] relative overflow-hidden border-t border-border">
+    <section className="py-20 md:py-28 bg-[#3A2519] dark:bg-[#2B1A12] relative overflow-hidden border-t border-border">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -27,7 +27,7 @@ export function ServicesGrid() {
           {services.map((service) => {
             return (
               <Link key={service.id} href={`/services/${service.slug}`} className="group">
-                <Card className="h-full border border-border bg-[#F8F3EB]/40 dark:bg-[#2D2118]/25 hover:border-accent/30 transition-all duration-300 relative overflow-hidden flex flex-col p-6 rounded-3xl">
+                <Card className="h-full border border-border bg-[#2B1A12]/60 dark:bg-[#2B1A12]/35 hover:border-accent/30 transition-all duration-300 relative overflow-hidden flex flex-col p-6 rounded-3xl">
                   {/* Subtle top card glow */}
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent/0 via-accent/60 to-accent/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   

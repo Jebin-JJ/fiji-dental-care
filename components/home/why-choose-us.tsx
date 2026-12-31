@@ -32,7 +32,7 @@ export function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 relative overflow-hidden border-t border-border">
+    <section className="py-20 md:py-28 bg-[#2B1A12]/60 dark:bg-[#2B1A12]/20 relative overflow-hidden border-t border-border">
       {/* Abstract Grid background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(201,166,107,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(201,166,107,0.015)_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
 
@@ -58,7 +58,7 @@ export function WhyChooseUs() {
               {points.map((point, idx) => (
                 <div 
                   key={idx} 
-                  className="p-6 rounded-3xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 hover:border-accent/20 transition-all duration-300 shadow-sm"
+                  className="p-6 rounded-3xl border border-border bg-[#4A3021]/70 dark:bg-[#2B1A12]/35 hover:border-accent/20 transition-all duration-300 shadow-sm"
                 >
                   <div className="w-10 h-10 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-4">
                     <CheckCircle className="w-5 h-5" />

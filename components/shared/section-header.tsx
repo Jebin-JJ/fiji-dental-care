@@ -4,6 +4,8 @@ interface SectionHeaderProps {
   description?: string;
   align?: 'left' | 'center';
   className?: string;
+  /** Heading level: use "h1" when this is the page's main heading. */
+  as?: 'h1' | 'h2';
 }
 
 export function SectionHeader({
@@ -11,22 +13,25 @@ export function SectionHeader({
   subtitle,
   description,
   align = 'center',
-  className = ''
+  className = '',
+  as: Heading = 'h2',
 }: SectionHeaderProps) {
   const isCenter = align === 'center';
   
   return (
     <div className={`mb-10 md:mb-16 ${isCenter ? 'text-center max-w-3xl mx-auto' : 'text-left max-w-2xl'} ${className}`}>
       {subtitle && (
-        <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/10 px-3.5 py-1.5 rounded-full mb-3 w-fit inline-block font-sans">
+        <p className={`mb-5 flex items-center gap-3 text-sm font-medium text-[#E0B96F] font-sans ${isCenter ? 'justify-center' : ''}`}>
+          <span aria-hidden className="h-px w-8 bg-[#E0B96F]/70" />
           {subtitle}
-        </span>
+          {isCenter && <span aria-hidden className="h-px w-8 bg-[#E0B96F]/70" />}
+        </p>
       )}
-      <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mt-2 text-foreground font-serif leading-tight">
+      <Heading className="display-tight font-serif font-medium text-[#FFF8ED] text-[2.4rem] sm:text-5xl md:text-[3.6rem]">
         {title}
-      </h2>
+      </Heading>
       {description && (
-        <p className="text-sm md:text-base text-muted-foreground mt-4 leading-relaxed font-sans">
+        <p className={`text-base md:text-[1.05rem] text-[#F0E3D1] mt-6 leading-[1.8] font-sans ${isCenter ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
           {description}
         </p>
       )}

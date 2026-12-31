@@ -7,14 +7,14 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
 
 export function MembershipTeaser() {
   return (
-    <section className="py-20 md:py-28 bg-[#FFF8F0] dark:bg-[#1A120B] relative overflow-hidden border-t border-border">
+    <section className="py-20 md:py-28 bg-[#3A2519] dark:bg-[#2B1A12] relative overflow-hidden border-t border-border">
       {/* Glow shapes */}
       <div className="absolute top-1/2 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Luxury Glass Block */}
-        <div className="glass bg-[#F8F3EB]/50 dark:bg-[#2D2118]/30 rounded-3xl p-8 md:p-12 border border-accent/25 shadow-xl relative overflow-hidden text-center max-w-4xl mx-auto">
+        <div className="glass bg-[#4A3021]/50 dark:bg-[#2B1A12]/40 rounded-3xl p-8 md:p-12 border border-accent/25 shadow-xl relative overflow-hidden text-center max-w-4xl mx-auto">
           {/* Subtle decoration elements */}
           <div className="absolute top-0 right-0 w-24 h-24 bg-accent/10 rounded-full blur-xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-24 h-24 bg-accent/5 rounded-full blur-xl pointer-events-none" />
@@ -34,11 +34,11 @@ export function MembershipTeaser() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto pt-4 text-left font-sans">
-              <div className="flex gap-2 text-xs font-semibold text-foreground/80">
+              <div className="flex gap-2 text-xs font-semibold text-foreground">
                 <ShieldCheck className="w-5 h-5 text-accent shrink-0" />
                 <span>Zero interest payment plans</span>
               </div>
-              <div className="flex gap-2 text-xs font-semibold text-foreground/80">
+              <div className="flex gap-2 text-xs font-semibold text-foreground">
                 <ShieldCheck className="w-5 h-5 text-accent shrink-0" />
                 <span>Up to 20% off on standard cleanings</span>
               </div>

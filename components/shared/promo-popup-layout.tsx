@@ -37,12 +37,12 @@ export function PromoPopupLayout({ offer, onClose, isVisible }: PromoPopupLayout
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="relative w-full max-w-3xl bg-[#FFF8F0] dark:bg-[#1A120B] rounded-3xl shadow-2xl overflow-hidden border border-accent/20 flex flex-col md:flex-row text-left"
+            className="relative w-full max-w-3xl bg-[#3A2519] dark:bg-[#2B1A12] rounded-3xl shadow-2xl overflow-hidden border border-accent/20 flex flex-col md:flex-row text-left"
           >
             {/* Close Button */}
             <button 
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 text-[#2D2118] dark:text-[#E7D8C9] transition-colors"
+              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 text-[#FFF8ED] dark:text-[#DCC7AC] transition-colors"
               aria-label="Close offer popup"
             >
               <X className="w-5 h-5" />
@@ -63,7 +63,7 @@ export function PromoPopupLayout({ offer, onClose, isVisible }: PromoPopupLayout
             {/* Content Section */}
             <div className={`p-8 md:p-10 flex flex-col justify-center ${offer.imageUrl ? 'w-full md:w-1/2' : 'w-full text-center items-center'}`}>
               <div className="space-y-4">
-                <h3 className="text-2xl md:text-3xl font-extrabold text-[#2D2118] dark:text-[#E7D8C9] font-serif leading-tight">
+                <h3 className="text-2xl md:text-3xl font-extrabold text-[#FFF8ED] dark:text-[#DCC7AC] font-serif leading-tight">
                   {offer.title}
                 </h3>
                 
@@ -84,7 +84,7 @@ export function PromoPopupLayout({ offer, onClose, isVisible }: PromoPopupLayout
                 {offer.buttonText && (
                   <div className={`pt-2 ${offer.imageUrl ? '' : 'flex justify-center'}`}>
                     <Link href={offer.buttonUrl || '/appointment'} onClick={onClose} className="inline-block">
-                      <button className="bg-accent hover:bg-[#8c6b45] text-white px-8 py-3 rounded-full font-bold transition-colors shadow-lg shadow-accent/30 w-full md:w-auto">
+                      <button className="bg-accent hover:bg-[#9A7545] text-white px-8 py-3 rounded-full font-bold transition-colors shadow-lg shadow-accent/30 w-full md:w-auto">
                         {offer.buttonText}
                       </button>
                     </Link>

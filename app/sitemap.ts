@@ -1,10 +1,12 @@
 import { MetadataRoute } from 'next';
-import { services } from '@/lib/db';
+import { prisma, services } from '@/lib/db';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://fijidentalcare.in';
+const baseUrl = 'https://fijidentalcare.in';
 
-  // Core kept pages list
+// Rebuilt hourly so newly published (or newly due scheduled) posts appear.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const corePages = [
     '',
     '/about',
@@ -19,19 +21,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/terms',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1.0 : 0.8,
+    priority: route === '' ? 1.0 : route === '/privacy-policy' || route === '/terms' ? 0.3 : 0.8,
   }));
 
-  // Dynamic services pages
   const servicePages = services.map((svc) => ({
     url: `${baseUrl}/services/${svc.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
-  return [...corePages, ...servicePages];
+  // Same visibility rule as the public blog: Published, or Scheduled and due.
+  let blogPages: MetadataRoute.Sitemap = [];
+  try {
+    const now = new Date();
+    const posts = await prisma.blogPost.findMany({
+      where: { OR: [{ status: 'Published' }, { status: 'Scheduled', publishedAt: { lte: now } }] },
+      select: { slug: true, updatedAt: true },
+      orderBy: { publishedAt: 'desc' },
+    });
+    blogPages = posts.map((p) => ({
+      url: `${baseUrl}/blog/${p.slug}`,
+      lastModified: p.updatedAt,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }));
+  } catch (err) {
+    // Never fail the whole sitemap because the database is unavailable.
+    console.error('[sitemap] Could not load blog posts:', err);
+  }
+
+  return [...corePages, ...servicePages, ...blogPages];
 }
-export const dynamic = 'force-static';

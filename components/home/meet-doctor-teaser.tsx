@@ -8,19 +8,12 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { MouseTiltContainer } from '@/components/shared/three-d-decorations';
 import { useCmsContent } from '@/hooks/use-cms-content';
-
-const fallbackDoctor = {
-  doctorName: 'Dr. Ajila Theresita',
-  qualifications: 'MDS (Prosthodontics and Implantology)',
-  bio: 'Dr. Ajila Theresita, MDS, is a highly trained Prosthodontist and Implantologist dedicated to restoring smiles with precision and artistry. Specializing in dental implants, full-mouth rehabilitation, crowns, bridges, and smile makeovers, Dr. Ajila combines clinical excellence with a gentle, patient-centered approach. With a strong foundation in advanced prosthodontic techniques, she is passionate about helping patients regain not just their bite, but their confidence.',
-  specializations: 'Dental Implants, Full-Mouth Rehabilitation, Crowns & Bridges, Smile Makeovers & Aesthetics',
-  profileImage: '/images/dental_profile_aji.webp'
-};
+import { doctorFallback } from '@/lib/home-content';
 
 export function MeetDoctorTeaser() {
-  const content = useCmsContent('meet-the-doctor', fallbackDoctor);
+  const content = useCmsContent('meet-the-doctor', doctorFallback);
   return (
-    <section className="py-20 md:py-28 bg-[#F8F3EB]/30 dark:bg-[#1A120B]/20 relative overflow-hidden border-t border-border">
+    <section className="py-20 md:py-28 bg-[#4A3021]/30 dark:bg-[#2B1A12]/20 relative overflow-hidden border-t border-border">
       {/* Background decoration */}
       <div className="absolute top-1/4 right-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -29,8 +22,8 @@ export function MeetDoctorTeaser() {
           
           {/* Visual Column - Large Avatar Profile (5 cols) */}
           <div className="lg:col-span-5 relative">
-            <MouseTiltContainer className="relative w-full aspect-[4/5] max-w-[380px] lg:max-w-none mx-auto rounded-3xl overflow-hidden glass p-4 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/40 shadow-2xl">
-              <div className="w-full h-full rounded-2xl bg-gradient-to-br from-[#4A3428] via-[#2D2118] to-[#1A120B] relative overflow-hidden flex flex-col items-center justify-center p-6 text-center select-none">
+            <MouseTiltContainer className="relative w-full aspect-[4/5] max-w-[380px] lg:max-w-none mx-auto rounded-3xl overflow-hidden glass p-4 bg-[#2B1A12]/60 dark:bg-[#2B1A12]/40 shadow-2xl">
+              <div className="w-full h-full rounded-2xl bg-gradient-to-br from-[#4A3021] via-[#4A3021] to-[#2B1A12] relative overflow-hidden flex flex-col items-center justify-center p-6 text-center select-none">
                 <div className="absolute inset-0 bg-[radial-gradient(rgba(201,166,107,0.15)_1px,transparent_1px)] bg-[size:1.25rem_1.25rem] opacity-35" />
                 
                 {/* Large Monogram Logo */}
@@ -75,7 +68,7 @@ export function MeetDoctorTeaser() {
             </p>
 
             {/* Slogan Quote Block */}
-            <div className="p-6 rounded-3xl border-l-4 border-accent bg-[#F8F3EB]/65 dark:bg-[#2D2118]/45 relative overflow-hidden pl-8">
+            <div className="p-6 rounded-3xl border-l-4 border-accent bg-[#4A3021]/65 dark:bg-[#2B1A12]/45 relative overflow-hidden pl-8">
               <span className="absolute -top-6 -left-2 text-accent/15 text-7xl font-serif">“</span>
               <p className="text-sm font-medium text-foreground/90 italic font-serif leading-relaxed relative z-10">
                 "{content.bio.split('. ').slice(-1)[0] || 'My goal is to give every patient a smile that feels natural, functions perfectly, and lasts a lifetime.'}"

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/admin/ui';
 import { 
   ArrowLeft, 
   Calendar as CalendarIcon, 
@@ -77,20 +77,20 @@ export default function AppointmentAvailabilityPage() {
           </Button>
         </Link>
         <div>
-          <span className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">CLINIC CALENDAR</span>
-          <h1 className="text-3xl font-bold font-serif text-[#4A3428] dark:text-[#E7D8C9] pt-1">Appointment Availability</h1>
+          <span className="text-[13px] font-bold text-accent ">CLINIC CALENDAR</span>
+          <h1 className="text-3xl font-bold font-serif text-[#C9A15B] dark:text-[#CDBEAE] pt-1">Appointment Availability</h1>
         </div>
       </div>
 
       {/* Date Selector Tool */}
-      <div className="bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 border border-border dark:border-white/5 p-6 rounded-3xl max-w-md shadow-sm space-y-4">
+      <div className="bg-[#3A2519]/70 dark:bg-[#1D0F0A]/35 border border-border dark:border-white/5 p-6 rounded-3xl max-w-md shadow-sm space-y-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
+          <label className="text-[13px] font-bold text-muted-foreground flex items-center gap-1">
             <CalendarIcon className="w-3.5 h-3.5 text-accent" /> Select Target Date
           </label>
           <input 
             type="date"
-            className="w-full px-4 py-3 rounded-xl border border-border dark:border-white/5 bg-background/60 text-sm focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground font-semibold"
+            className="w-full px-4 py-3 rounded-xl border border-border dark:border-white/5 bg-white text-sm focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer text-foreground font-semibold"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
           />
@@ -98,9 +98,9 @@ export default function AppointmentAvailabilityPage() {
       </div>
 
       {/* Availability Status Matrix */}
-      <div className="bg-white/50 dark:bg-slate-900/40 p-6 md:p-8 rounded-3xl border border-border dark:border-white/5 shadow-sm space-y-6">
+      <div className="bg-[#3A2519]/60 dark:bg-slate-900/40 p-6 md:p-8 rounded-3xl border border-border dark:border-white/5 shadow-sm space-y-6">
         <div>
-          <h3 className="font-serif text-lg font-bold text-[#4A3428] dark:text-[#E7D8C9] flex items-center gap-2">
+          <h3 className="font-serif text-lg font-bold text-[#C9A15B] dark:text-[#CDBEAE] flex items-center gap-2">
             <Clock className="w-4.5 h-4.5 text-accent" /> Hourly Slots Roster
           </h3>
           <p className="text-xs text-muted-foreground pt-1">
@@ -114,7 +114,7 @@ export default function AppointmentAvailabilityPage() {
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <span className="text-xs font-semibold uppercase tracking-wider animate-pulse">Quering slot states...</span>
+            <span className="text-xs font-semibold animate-pulse">Quering slot states...</span>
           </div>
         ) : error ? (
           <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-500 text-xs rounded-2xl flex items-center gap-3">
@@ -145,7 +145,7 @@ export default function AppointmentAvailabilityPage() {
               >
                 <div className="space-y-1">
                   <span className="text-sm font-bold font-mono">{slot.time}</span>
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     {slot.available ? 'Ready for new reservation' : 'Occupied by patient'}
                   </p>
                 </div>
@@ -153,12 +153,12 @@ export default function AppointmentAvailabilityPage() {
                   {slot.available ? (
                     <>
                       <CheckCircle className="w-4 h-4 text-emerald-500" />
-                      <span className="text-xs font-bold uppercase tracking-wider">Available</span>
+                      <span className="text-xs font-bold ">Available</span>
                     </>
                   ) : (
                     <>
                       <XCircle className="w-4 h-4 text-red-500" />
-                      <span className="text-xs font-bold uppercase tracking-wider">Booked</span>
+                      <span className="text-xs font-bold ">Booked</span>
                     </>
                   )}
                 </div>

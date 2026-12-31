@@ -16,9 +16,15 @@ export interface Service {
   icon: string;
   image: string; // Legacy fallback
   heroImage: string;
+  /** Optional CSS object-position for the hero crop, e.g. "50% 20%". Defaults to centre. */
+  heroImagePosition?: string;
   bodyImage: string;
   whoItsForImage: string;
+  /** Optional CSS object-position for the Who It's For photo crop. Defaults to centre. */
+  whoItsForImagePosition?: string;
   whyChooseImage: string;
+  /** Optional CSS object-position for the Why Choose photo crop. Defaults to centre. */
+  whyChooseImagePosition?: string;
 }
 
 export interface Doctor {
@@ -54,4 +60,20 @@ export interface GalleryCase {
   beforeImage: string;
   afterImage: string;
   category: string;
+  /** Width / height of the (pre-aligned) before & after photos. */
+  aspectRatio?: number;
+  /** Short treatment facts shown with the case, each with an icon key. */
+  highlights?: { icon: GalleryIconKey; text: string }[];
 }
+
+export type GalleryIconKey =
+  | 'implant'
+  | 'crown'
+  | 'sparkle'
+  | 'tooth'
+  | 'smile'
+  | 'chew'
+  | 'shade'
+  | 'face'
+  | 'measure'
+  | 'shield';

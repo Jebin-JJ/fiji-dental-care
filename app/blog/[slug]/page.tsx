@@ -1,5 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { pageMetadata, SITE_URL } from '@/lib/seo';
+import { JsonLd } from '@/components/shared/json-ld';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -28,28 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
-  const metaTitle = post.seoTitle || `${post.title} | Fiji Dental Care`;
-  const metaDesc = post.seoDescription || post.excerpt;
+  // An SEO title that already names the clinic is used as-is; otherwise the brand template is added.
+  const seoTitle = post.seoTitle?.trim();
+  const hasBrand = !!seoTitle && /fiji dental/i.test(seoTitle);
 
-  return {
-    title: metaTitle,
-    description: metaDesc,
-    alternates: {
-      canonical: `https://fijidentalcare.in/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: metaTitle,
-      description: metaDesc,
-      type: 'article',
-      url: `https://fijidentalcare.in/blog/${post.slug}`,
-      images: [
-        {
-          url: post.featuredImage,
-          alt: post.imageAltText || post.title,
-        }
-      ]
-    }
-  };
+  return pageMetadata({
+    title: seoTitle || post.title,
+    absoluteTitle: hasBrand,
+    description: post.seoDescription || post.excerpt,
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    image: post.featuredImage ? { url: post.featuredImage, alt: post.imageAltText || post.title } : null,
+  });
 }
 
 export default async function BlogPostDetailPage({ params }: Props) {
@@ -115,10 +107,10 @@ export default async function BlogPostDetailPage({ params }: Props) {
 
       // Handle Markdown headers
       if (trimmed.startsWith('# ')) {
-        return <h2 key={index} className="text-2xl font-bold font-serif text-[#4A3428] dark:text-[#E7D8C9] mt-8 mb-4">{trimmed.replace('# ', '')}</h2>;
+        return <h2 key={index} className="text-2xl font-bold font-serif text-[#D6AD63] dark:text-[#DCC7AC] mt-8 mb-4">{trimmed.replace('# ', '')}</h2>;
       }
       if (trimmed.startsWith('## ')) {
-        return <h3 key={index} className="text-xl font-bold font-serif text-[#4A3428] dark:text-[#E7D8C9] mt-6 mb-3">{trimmed.replace('## ', '')}</h3>;
+        return <h3 key={index} className="text-xl font-bold font-serif text-[#D6AD63] dark:text-[#DCC7AC] mt-6 mb-3">{trimmed.replace('## ', '')}</h3>;
       }
 
       // Handle bullet lists
@@ -135,7 +127,7 @@ export default async function BlogPostDetailPage({ params }: Props) {
       if (trimmed.startsWith('> ')) {
         const quoteText = trimmed.split('\n').map(line => line.replace(/^>\s*/, '')).join('\n');
         return (
-          <div key={index} className="pl-4 border-l-4 border-accent bg-[#F8F3EB]/80 dark:bg-[#2D2118]/25 py-3 px-4 rounded-r-xl my-4 text-sm font-medium italic text-[#4A3428] dark:text-[#E7D8C9] whitespace-pre-line">
+          <div key={index} className="pl-4 border-l-4 border-accent bg-[#4A3021]/80 dark:bg-[#2B1A12]/35 py-3 px-4 rounded-r-xl my-4 text-sm font-medium italic text-[#D6AD63] dark:text-[#DCC7AC] whitespace-pre-line">
             {quoteText}
           </div>
         );
@@ -164,8 +156,31 @@ export default async function BlogPostDetailPage({ params }: Props) {
     });
   };
 
+  const postUrl = `${SITE_URL}/blog/${post.slug}`;
+  const absolute = (src: string) => (src.startsWith('http') ? src : `${SITE_URL}${encodeURI(src)}`);
+  const blogPostingData = {
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    image: absolute(post.featuredImage),
+    author: { '@type': 'Person', name: post.author },
+    publisher: { '@type': 'Organization', name: 'Fiji Dental Care', logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/fiji_logo.webp` } },
+    datePublished: (post.publishedAt ?? post.createdAt).toISOString(),
+    dateModified: post.updatedAt.toISOString(),
+    mainEntityOfPage: postUrl,
+  };
+  const breadcrumbData = {
+    items: [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Blog', url: `${SITE_URL}/blog` },
+      { name: post.title, url: postUrl },
+    ],
+  };
+
   return (
-    <article className="bg-[#FFF8F0] dark:bg-[#1A120B] min-h-screen py-16 md:py-24 font-sans text-foreground">
+    <article className="bg-[#3A2519] dark:bg-[#2B1A12] min-h-screen py-16 md:py-24 font-sans text-foreground">
+      <JsonLd type="BlogPosting" data={blogPostingData} />
+      <JsonLd type="BreadcrumbList" data={breadcrumbData} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Navigation Back */}
@@ -187,11 +202,11 @@ export default async function BlogPostDetailPage({ params }: Props) {
               <span className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">
                 {post.category?.name || post.categoryName || 'General Dentistry'}
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-serif text-[#4A3428] dark:text-[#E7D8C9] leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-serif text-[#D6AD63] dark:text-[#DCC7AC] leading-tight">
                 {post.title}
               </h1>
               
-              <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground/80 font-semibold pt-2 border-b border-border/80 pb-4 uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground font-semibold pt-2 border-b border-border/80 pb-4 uppercase tracking-wider">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-4 h-4 text-accent" /> {formatDate(post.publishedAt)}
                 </span>
@@ -210,8 +225,8 @@ export default async function BlogPostDetailPage({ params }: Props) {
                 src={post.featuredImage}
                 alt={post.imageAltText || post.title}
                 fill
-                sizes="(max-w-768px) 100vw, 100vw"
-                className="object-cover"
+                sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 100vw"
+                className="object-cover object-[50%_68%]"
                 priority
               />
             </div>
@@ -226,10 +241,10 @@ export default async function BlogPostDetailPage({ params }: Props) {
           {/* Right Rail: Latest Guides Column */}
           <div className="lg:col-span-4 space-y-8 lg:sticky lg:top-24">
             
-            <div className="bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 p-6 rounded-3xl border border-border dark:border-white/5 space-y-6">
+            <div className="bg-[#4A3021]/70 dark:bg-[#2B1A12]/35 p-6 rounded-3xl border border-border dark:border-white/5 space-y-6">
               
               <div className="space-y-1 border-b border-border/80 pb-3">
-                <h3 className="font-serif text-lg font-bold text-[#4A3428] dark:text-[#E7D8C9] flex items-center gap-2">
+                <h3 className="font-serif text-lg font-bold text-[#D6AD63] dark:text-[#DCC7AC] flex items-center gap-2">
                   <BookOpen className="w-4.5 h-4.5 text-accent" /> Latest Guides
                 </h3>
                 <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Other clinical publications</p>

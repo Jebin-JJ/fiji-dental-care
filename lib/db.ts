@@ -40,10 +40,11 @@ export const services: Service[] = [
     ],
     icon: 'Shield',
     image: '/images/implants after.jpg.jpeg',
-    heroImage: '/images/implants after.jpg.jpeg',
-    bodyImage: '/images/implant supported overdenture after.jpg.jpeg',
-    whoItsForImage: '/images/implants 2 after.jpg.jpeg',
-    whyChooseImage: '/images/implants 3 after.jpg.jpeg'
+    heroImage: '/images/IMPLANT 4.png',        // crown, abutment and post — the implant explained at a glance
+    heroImagePosition: '50% 10%',              // keep the whole crown in the 4:3 frame
+    bodyImage: '/images/IMPLANT 2.png',        // cross-section: implant seated in the jawbone (procedure details)
+    whoItsForImage: '/images/IMPLANT 3.png',   // restored crown sitting naturally in the gum (the result)
+    whyChooseImage: '/images/IMPLANT 1.png'    // implants and instruments on marble (specialist clinic)
   },
   {
     id: 's2',
@@ -84,10 +85,11 @@ export const services: Service[] = [
     ],
     icon: 'Smile',
     image: '/images/veneers after.jpg.jpeg',
-    heroImage: '/images/veneers after.jpg.jpeg',
-    bodyImage: '/images/smile makeover after.jpg.jpeg',
-    whoItsForImage: '/images/discolored tooth management after.jpg.jpeg',
-    whyChooseImage: '/images/veneers before.jpg.jpeg'
+    heroImage: '/images/warm-smile.png',                                 // a confident, natural smile — what cosmetic care aims for
+    heroImagePosition: '58% 30%',                                        // keep the face centred in the arch
+    bodyImage: '/images/discolored tooth management after.jpg.jpeg',     // brightened, evenly shaped front teeth (treatment detail)
+    whoItsForImage: '/images/veneers after.jpg.jpeg',                    // a real patient's improved smile
+    whyChooseImage: '/images/IMG-20260718-WA0019.jpg.jpeg'               // Dr. Ajila at work in the clinic — the specialist's eye
   },
   {
     id: 's3',
@@ -127,11 +129,13 @@ export const services: Service[] = [
       }
     ],
     icon: 'Award',
-    image: '/images/full mouth rehab after.jpg.jpeg',
-    heroImage: '/images/full mouth rehab after.jpg.jpeg',
-    bodyImage: '/images/complete denture after.jpg.jpeg',
-    whoItsForImage: '/images/tooth supported overdenture after.jpg.jpeg',
-    whyChooseImage: '/images/fmr 2 after.jpg.jpeg'
+    image: '/images/gallery/full-mouth-rehab-after.jpg',                // listing card: same patient, sharper copy
+    heroImage: '/images/IMPLANT 3.png',                                  // porcelain crowns seated in the gum
+    heroImagePosition: '50% 50%',
+    bodyImage: '/images/fmr 2 after.jpg.jpeg',                           // full-arch crown restoration (procedure detail)
+    whoItsForImage: '/images/gallery/full-mouth-rehab-after.jpg',       // a full-mouth rehabilitation patient's smile
+    whoItsForImagePosition: '50% 58%',                                   // keep both eyes and smile in frame
+    whyChooseImage: '/images/maxillofacial rehabilitation 1 after.jpg.jpeg' // complex reconstruction case — specialist work
   },
   {
     id: 's4',
@@ -172,11 +176,13 @@ export const services: Service[] = [
       }
     ],
     icon: 'Activity',
-    image: '/images/IMG-20260718-WA0017.jpg.jpeg',
-    heroImage: '/images/IMG-20260718-WA0017.jpg.jpeg',
-    bodyImage: '/images/IMG-20260718-WA0012.jpg.jpeg',
-    whoItsForImage: '/images/IMG-20260718-WA0024.jpg.jpeg',
-    whyChooseImage: '/images/IMG-20260718-WA0019.jpg.jpeg'
+    image: '/images/IMG-20260718-WA0021.jpg.jpeg',                    // listing card matches the hero
+    heroImage: '/images/IMG-20260718-WA0021.jpg.jpeg',                // the treatment chair — where check-ups happen
+    heroImagePosition: '42% 50%',                                     // centre the chair in the arch
+    bodyImage: '/images/gallery/discoloured-tooth-after.jpg',         // natural, tooth-coloured restorations
+    whoItsForImage: '/images/gallery/missing-tooth-after.jpg',        // a smiling patient — care for everyone
+    whoItsForImagePosition: '50% 58%',                                // keep eyes and smile in frame
+    whyChooseImage: '/images/IMG-20260718-WA0019.jpg.jpeg'            // Dr. Ajila reviewing a case — thorough, honest advice
   },
   {
     id: 's5',
@@ -260,11 +266,13 @@ export const services: Service[] = [
       }
     ],
     icon: 'Zap',
-    image: '/images/cad designing after.jpg.jpeg',
-    heroImage: '/images/cad designing after.jpg.jpeg',
-    bodyImage: '/images/broken tooth management after.jpg.jpeg',
-    whoItsForImage: '/images/cad designing before.jpg.jpeg',
-    whyChooseImage: '/images/fractured tooth before.jpg.jpeg'
+    image: '/images/gallery/discoloured-tooth-after.jpg',              // listing card matches the hero
+    heroImage: '/images/gallery/discoloured-tooth-after.jpg',          // a darkened (non-vital) tooth, saved and restored
+    heroImagePosition: '50% 50%',
+    bodyImage: '/images/broken tooth management after.jpg.jpeg',       // natural front teeth preserved and restored
+    whoItsForImage: '/images/fractured tooth before.jpg.jpeg',         // the damaged tooth patients arrive with
+    whyChooseImage: '/images/dr-ajila-theresita.png',                  // Dr. Ajila — gentle, precise care
+    whyChooseImagePosition: '50% 30%'
   }
 ];
 
@@ -325,27 +333,87 @@ export const testimonials: Testimonial[] = [
 export const galleryCases: GalleryCase[] = [
   {
     id: 'g1',
-    title: 'Cosmetic Veneers Makeover',
-    description: 'Correction of teeth spacing, chipped edges, and discoloration using six ultra-thin porcelain veneers, achieving natural light reflection and shape.',
-    beforeImage: '/images/veneers before.jpg.jpeg',
-    afterImage: '/images/veneers after.jpg.jpeg',
-    category: 'Cosmetic Dentistry'
+    title: 'Full-Arch Implant Restoration',
+    description: 'A completely toothless patient given a full set of fixed, implant-supported teeth — restoring chewing, speech, lip support and a confident smile.',
+    beforeImage: '/images/gallery/implants-before.jpg',
+    afterImage: '/images/gallery/implants-after.jpg',
+    category: 'Dental Implants',
+    aspectRatio: 4 / 5,
+    highlights: [
+      { icon: 'implant', text: 'Fixed implant-supported teeth' },
+      { icon: 'chew', text: 'Confident chewing & clear speech' },
+      { icon: 'face', text: 'Restored lip & facial support' },
+    ]
   },
   {
     id: 'g2',
-    title: 'Dental Implant Restoration',
-    description: 'Replacement of a missing molar using a computer-guided titanium implant and a custom-fitted CAD/CAM zirconia crown.',
-    beforeImage: '/images/implants before.jpg.jpeg',
-    afterImage: '/images/implants after.jpg.jpeg',
-    category: 'Dental Implants'
+    title: 'Veneers for Gaps & Uneven Teeth',
+    description: 'Spaced, small and uneven front teeth reshaped with veneers to close the gaps and create a uniform, natural-looking smile.',
+    beforeImage: '/images/gallery/veneers-before.jpg',
+    afterImage: '/images/gallery/veneers-after.jpg',
+    category: 'Cosmetic Dentistry',
+    aspectRatio: 4 / 5,
+    highlights: [
+      { icon: 'sparkle', text: 'Gaps closed with veneers' },
+      { icon: 'measure', text: 'Even tooth size & proportion' },
+      { icon: 'smile', text: 'Natural, uniform smile line' },
+    ]
   },
   {
     id: 'g3',
     title: 'Full Mouth Rehabilitation',
-    description: 'Restoration of bite functionality and facial cosmetics for a senior patient with severely worn and missing teeth.',
-    beforeImage: '/images/full mouth rehab 2 before.jpg.jpeg',
-    afterImage: '/images/full mouth rehab 2 after.jpg.jpeg',
-    category: 'Prosthodontics'
+    description: 'Worn, broken and missing teeth rebuilt across both arches, restoring a comfortable bite and a bright, even smile.',
+    beforeImage: '/images/gallery/full-mouth-rehab-before.jpg',
+    afterImage: '/images/gallery/full-mouth-rehab-after.jpg',
+    category: 'Prosthodontics',
+    aspectRatio: 4 / 5,
+    highlights: [
+      { icon: 'crown', text: 'Both arches rebuilt' },
+      { icon: 'chew', text: 'Comfortable, balanced bite' },
+      { icon: 'shade', text: 'Bright, even tooth shade' },
+    ]
+  },
+  {
+    id: 'g4',
+    title: 'Discoloured Front Tooth Correction',
+    description: 'A dark, grey-stained upper front tooth and its neighbour restored with natural-shade ceramic crowns that blend with the surrounding teeth.',
+    beforeImage: '/images/gallery/discoloured-tooth-before.jpg',
+    afterImage: '/images/gallery/discoloured-tooth-after.jpg',
+    category: 'Cosmetic Dentistry',
+    aspectRatio: 3 / 2,
+    highlights: [
+      { icon: 'crown', text: 'Ceramic crowns on front teeth' },
+      { icon: 'shade', text: 'Shade-matched to natural teeth' },
+      { icon: 'measure', text: 'Gap and shape corrected' },
+    ]
+  },
+  {
+    id: 'g5',
+    title: 'Missing Front Tooth Replacement',
+    description: 'A missing upper front tooth replaced with a fixed, tooth-coloured restoration matched in shape and shade to the natural smile.',
+    beforeImage: '/images/gallery/missing-tooth-before.jpg',
+    afterImage: '/images/gallery/missing-tooth-after.jpg',
+    category: 'Prosthodontics',
+    aspectRatio: 4 / 5,
+    highlights: [
+      { icon: 'tooth', text: 'Fixed replacement tooth' },
+      { icon: 'shade', text: 'Matched shape & shade' },
+      { icon: 'smile', text: 'Complete, confident smile' },
+    ]
+  },
+  {
+    id: 'g6',
+    title: 'Complete Denture Smile',
+    description: 'Custom complete dentures for a patient with very few remaining teeth, giving back a full smile, facial support and everyday chewing.',
+    beforeImage: '/images/gallery/complete-denture-before.jpg',
+    afterImage: '/images/gallery/complete-denture-after.jpg',
+    category: 'Prosthodontics',
+    aspectRatio: 4 / 5,
+    highlights: [
+      { icon: 'crown', text: 'Custom complete dentures' },
+      { icon: 'chew', text: 'Everyday chewing restored' },
+      { icon: 'face', text: 'Natural facial support' },
+    ]
   }
 ];
 

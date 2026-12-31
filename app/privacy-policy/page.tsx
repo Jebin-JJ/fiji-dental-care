@@ -1,21 +1,23 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { SectionHeader } from '@/components/shared/section-header';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Fiji Dental Care',
-  description: 'Fiji Dental Care Privacy Policy. Learn how we collect, store and process patient diagnostic records and appointment queries securely.',
-  alternates: {
-    canonical: 'https://fijidentalcare.in/privacy-policy',
-  },
+  ...pageMetadata({
+    title: "Privacy Policy",
+    description:
+      "Fiji Dental Care Privacy Policy. Learn how we collect, store and process patient diagnostic records and appointment queries securely.",
+    path: '/privacy-policy',
+  }),
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="py-16 md:py-24 bg-[#FFF8F0] dark:bg-[#1A120B] font-sans">
+    <section className="py-16 md:py-24 bg-[#3A2519] dark:bg-[#2B1A12] font-sans">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <SectionHeader
+        <SectionHeader as="h1"
           title="Privacy Policy"
           subtitle="Legal"
           description="Last updated: July 18, 2026. This privacy policy describes our policies on the collection, use and disclosure of your clinical records."

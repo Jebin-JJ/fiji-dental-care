@@ -9,8 +9,11 @@ import * as Icons from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, useScroll } from 'framer-motion';
 import { TreatmentIcon } from '@/components/shared/treatment-icon';
+import { useCmsContent } from '@/hooks/use-cms-content';
+import { servicesDefaults } from '@/lib/cms-schema';
 
 export default function ServicesPage() {
+  const content = useCmsContent('services', servicesDefaults);
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -44,14 +47,14 @@ export default function ServicesPage() {
         style={{ scaleX: scrollYProgress }}
       />
 
-      <article ref={containerRef} className="bg-[#FFF8F0] dark:bg-[#1A120B] min-h-screen py-20 md:py-32 font-sans text-foreground relative overflow-hidden">
+      <article ref={containerRef} className="bg-[#3A2519] dark:bg-[#2B1A12] min-h-screen pt-20 md:pt-32 font-sans text-foreground relative overflow-hidden">
         
         {/* Soft Background Gradients */}
         <div className="absolute top-[-10%] left-[-20%] w-[60%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,166,107,0.08),transparent_60%)] pointer-events-none" />
         <div className="absolute bottom-[20%] right-[-25%] w-[70%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(74,52,40,0.06),transparent_65%)] pointer-events-none" />
 
         {/* Hero Banner Section */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-20 md:mb-28 relative z-10">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 md:mb-24 relative z-10">
           <motion.div 
             className="space-y-8 max-w-5xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
@@ -59,17 +62,17 @@ export default function ServicesPage() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <span className="text-[10px] font-bold tracking-[0.25em] text-accent uppercase bg-accent/15 px-4 py-1.5 rounded-full border border-accent/20 inline-block font-sans">
-              Services Portfolio
+              {content.subtitle}
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground font-serif leading-tight">
-              Comprehensive, Specialist-Led <br /> Dental Care for Every Age and Need
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground font-serif leading-tight whitespace-pre-line">
+              {content.title}
             </h1>
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto font-sans">
-              At Fiji Dental Care, we offer a complete range of dental treatments — from routine check-ups to advanced implant and prosthodontic procedures — all delivered with the precision of specialist care and the comfort of a patient-first approach. Explore our services below, or book a consultation to discuss what's right for you.
+              {content.description}
             </p>
             <div className="pt-4">
               <Link href="/appointment">
-                <Button variant="premium" className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] border border-[#C9A66B]/30 hover:bg-[#6B4F3F] hover:text-white font-bold shadow-xl shadow-black/10 px-10 py-7 rounded-2xl btn-magnetic transition-all duration-300">
+                <Button variant="premium" className="bg-[#D6AD63] text-[#2B1A12] dark:bg-[#3A2519] dark:text-[#D6AD63] border border-[#D6AD63]/30 hover:bg-[#E8C77E] hover:text-[#2B1A12] font-bold shadow-xl shadow-black/10 px-10 py-7 rounded-2xl btn-magnetic transition-all duration-300">
                   Book a Consultation
                 </Button>
               </Link>
@@ -78,6 +81,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Alternating Editorial Catalog List */}
+        <div className="tone-light relative z-10 border-t border-border/40 py-20 md:py-28">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24 md:space-y-32">
           {services.map((service, idx) => {
             const isEven = idx % 2 === 0;
@@ -114,7 +118,7 @@ export default function ServicesPage() {
 
                   {/* Highlights Bullet List */}
                   <div className="space-y-3 pt-2">
-                    <span className="text-[10px] font-bold tracking-[0.1em] text-foreground/50 uppercase font-sans">
+                    <span className="text-[10px] font-bold tracking-[0.1em] text-foreground uppercase font-sans">
                       What We Offer
                     </span>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs text-muted-foreground font-sans">
@@ -130,7 +134,7 @@ export default function ServicesPage() {
                   {/* Program CTA Button */}
                   <div className="pt-6">
                     <Link href={`/services/${service.slug}`}>
-                      <Button variant="premium" className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] border border-[#C9A66B]/30 hover:bg-[#6B4F3F] hover:text-white font-bold rounded-2xl px-8 py-5 text-xs tracking-wider uppercase flex items-center gap-2 btn-magnetic">
+                      <Button variant="premium" className="bg-[#D6AD63] text-[#2B1A12] dark:bg-[#3A2519] dark:text-[#D6AD63] border border-[#D6AD63]/30 hover:bg-[#E8C77E] hover:text-[#2B1A12] font-bold rounded-2xl px-8 py-5 text-xs tracking-wider uppercase flex items-center gap-2 btn-magnetic">
                         View Program Details <Icons.ArrowRight className="w-4 h-4" />
                       </Button>
                     </Link>
@@ -140,22 +144,22 @@ export default function ServicesPage() {
 
                 {/* Asymmetric Image Box Column */}
                 <div className={`lg:col-span-7 order-1 ${isEven ? 'lg:order-2 lg:col-start-6' : 'lg:order-1'}`}>
-                  <div className="group relative h-[300px] sm:h-[380px] md:h-[430px] rounded-[48px] rounded-br-none overflow-hidden shadow-2xl border border-border/40 bg-gradient-to-br from-[#4A3428]/5 to-[#6B4F3F]/15">
+                  <div className="group relative h-[300px] sm:h-[380px] md:h-[430px] rounded-[48px] rounded-br-none overflow-hidden shadow-2xl border border-border/40 bg-gradient-to-br from-[#4A3021]/5 to-[#6B4F3F]/15">
                     
                     {/* SVG Frame Overlay Corner Glow */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#4A3428]/35 via-transparent to-transparent opacity-60 z-10 transition-opacity group-hover:opacity-40 duration-500" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#4A3021]/35 via-transparent to-transparent opacity-60 z-10 transition-opacity group-hover:opacity-40 duration-500" />
                     
                     <Image 
                       src={service.image} 
                       alt={service.title}
                       fill
-                      sizes="(max-w-1024px) 100vw, 700px"
-                      className="object-cover object-bottom transition-transform duration-1000 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 700px"
+                      className="object-cover object-bottom scale-[1.06] transition-transform duration-1000 group-hover:scale-110"
                       priority={idx === 0}
                     />
 
                     {/* Floating Lucide Badge */}
-                    <div className="absolute bottom-6 left-6 w-12 h-12 rounded-2xl bg-[#FFF8F0]/95 dark:bg-[#1A120B]/95 border border-accent/25 flex items-center justify-center text-accent shadow-xl z-20">
+                    <div className="absolute bottom-6 left-6 w-12 h-12 rounded-2xl bg-[#3A2519]/95 dark:bg-[#2B1A12]/95 border border-accent/25 flex items-center justify-center text-accent shadow-xl z-20">
                       <TreatmentIcon slug={service.slug} className="w-5.5 h-5.5" />
                     </div>
 
@@ -169,6 +173,7 @@ export default function ServicesPage() {
             );
           })}
         </section>
+        </div>
 
       </article>
     </>

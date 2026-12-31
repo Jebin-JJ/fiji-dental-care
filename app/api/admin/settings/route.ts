@@ -1,43 +1,52 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
 import { prisma } from '@/lib/db';
-import { verifySessionToken } from '@/lib/auth-server';
+import { getSessionEmail, setSessionCookie } from '@/lib/auth-server';
 import { verifyPassword, hashPassword } from '@/lib/hash';
 
-async function getAuthenticatedAdminEmail(): Promise<string | null> {
-  const cookieStore = await cookies();
-  const tokenCookie = cookieStore.get('admin_session');
-  if (!tokenCookie || !tokenCookie.value) return null;
-  const payload = verifySessionToken(tokenCookie.value);
-  return payload ? payload.email : null;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// The signed-in admin's profile (never includes the password hash)
+export async function GET() {
+  const adminEmail = await getSessionEmail();
+  if (!adminEmail) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  try {
+    const user = await prisma.adminUser.findUnique({
+      where: { email: adminEmail },
+      select: { name: true, email: true, updatedAt: true },
+    });
+    if (!user) return NextResponse.json({ error: 'Admin user not found' }, { status: 404 });
+    return NextResponse.json({ success: true, user });
+  } catch (error) {
+    console.error('[Admin Settings API] GET error:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
 }
 
 // Update admin profile details (name, email)
 export async function PATCH(request: Request) {
   try {
-    const adminEmail = await getAuthenticatedAdminEmail();
+    const adminEmail = await getSessionEmail();
     if (!adminEmail) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const data = await request.json();
-    const { name, email } = data;
+    const data = await request.json().catch(() => null);
+    const name = typeof data?.name === 'string' ? data.name.trim() : '';
+    const email = typeof data?.email === 'string' ? data.email.trim().toLowerCase() : '';
 
     if (!name || !email) {
       return NextResponse.json({ error: 'Name and email are required' }, { status: 400 });
     }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (name.length > 80) {
+      return NextResponse.json({ error: 'Name must be 80 characters or fewer' }, { status: 400 });
+    }
+    if (!EMAIL_RE.test(email)) {
       return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 });
     }
 
-    // Check unique email clash if changed
-    if (email.toLowerCase() !== adminEmail.toLowerCase()) {
-      const clash = await prisma.adminUser.findUnique({
-        where: { email: email.toLowerCase() },
-      });
+    const emailChanged = email !== adminEmail.toLowerCase();
+    if (emailChanged) {
+      const clash = await prisma.adminUser.findUnique({ where: { email } });
       if (clash) {
         return NextResponse.json({ error: 'Email address is already in use' }, { status: 400 });
       }
@@ -45,35 +54,11 @@ export async function PATCH(request: Request) {
 
     const updatedUser = await prisma.adminUser.update({
       where: { email: adminEmail },
-      data: {
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-      },
+      data: { name, email },
     });
 
-    // Reset cookie session if email changed to match new email
-    if (email.toLowerCase() !== adminEmail.toLowerCase()) {
-      // Import cookie setting from auth-server is complex inside route directly
-      // Let's return a flag indicating email was changed so client can handle redirection/re-auth if necessary, 
-      // or we can generate a new token here.
-      // Generating new session token is safer to prevent immediate logout!
-      const crypto = await import('crypto');
-      const secret = process.env.AUTH_SECRET || 'fijidentalcare-crm-cms-session-secret-token-key-32-chars-long';
-      const expiresAt = Date.now() + 24 * 60 * 60 * 1000;
-      const payload = JSON.stringify({ email: updatedUser.email, expires: expiresAt });
-      const payloadBase64 = Buffer.from(payload).toString('base64');
-      const signature = crypto.createHmac('sha256', secret).update(payloadBase64).digest('hex');
-      const token = `${payloadBase64}.${signature}`;
-      
-      const cookieStore = await cookies();
-      cookieStore.set('admin_session', token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: 24 * 60 * 60,
-        path: '/',
-      });
-    }
+    // Re-issue the session for the new email so the admin stays signed in.
+    if (emailChanged) await setSessionCookie(updatedUser.email);
 
     return NextResponse.json({
       success: true,
@@ -89,44 +74,38 @@ export async function PATCH(request: Request) {
 // Change admin password (requires old password check)
 export async function PUT(request: Request) {
   try {
-    const adminEmail = await getAuthenticatedAdminEmail();
+    const adminEmail = await getSessionEmail();
     if (!adminEmail) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const data = await request.json();
-    const { currentPassword, newPassword } = data;
+    const data = await request.json().catch(() => null);
+    const currentPassword = typeof data?.currentPassword === 'string' ? data.currentPassword : '';
+    const newPassword = typeof data?.newPassword === 'string' ? data.newPassword : '';
 
     if (!currentPassword || !newPassword) {
       return NextResponse.json({ error: 'Current password and new password are required' }, { status: 400 });
     }
 
-    // Fetch user from DB to verify old password
-    const adminUser = await prisma.adminUser.findUnique({
-      where: { email: adminEmail },
-    });
-
+    const adminUser = await prisma.adminUser.findUnique({ where: { email: adminEmail } });
     if (!adminUser) {
       return NextResponse.json({ error: 'Admin user not found' }, { status: 404 });
     }
 
-    const isValidOld = verifyPassword(currentPassword, adminUser.passwordHash);
-    if (!isValidOld) {
-      return NextResponse.json({ error: 'Incorrect current password' }, { status: 400 });
+    if (!verifyPassword(currentPassword, adminUser.passwordHash)) {
+      return NextResponse.json({ error: 'Your current password is incorrect' }, { status: 400 });
     }
 
-    // Password strength check (at least 6 chars)
-    if (newPassword.length < 6) {
-      return NextResponse.json({ error: 'New password must be at least 6 characters long' }, { status: 400 });
+    if (newPassword.length < 8) {
+      return NextResponse.json({ error: 'New password must be at least 8 characters long' }, { status: 400 });
+    }
+    if (newPassword === currentPassword) {
+      return NextResponse.json({ error: 'Choose a password different from your current one' }, { status: 400 });
     }
 
-    // Hash and update
-    const newPasswordHash = hashPassword(newPassword);
     await prisma.adminUser.update({
       where: { email: adminEmail },
-      data: {
-        passwordHash: newPasswordHash,
-      },
+      data: { passwordHash: hashPassword(newPassword) },
     });
 
     return NextResponse.json({ success: true, message: 'Password changed successfully' });

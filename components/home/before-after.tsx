@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { SectionHeader } from '@/components/shared/section-header';
 import { BeforeAfterSlider } from '@/components/shared/before-after-slider';
-import { Layers, Award, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { CategoryIcon, galleryIcons } from '@/components/shared/gallery-icons';
 import Link from 'next/link';
 import { galleryCases } from '@/lib/db';
 
@@ -12,7 +13,7 @@ export function BeforeAfter() {
   const activeCase = galleryCases[activeCaseIdx] || galleryCases[0];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 border-t border-border relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-[#2B1A12]/60 dark:bg-[#2B1A12]/20 border-t border-border relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -29,7 +30,7 @@ export function BeforeAfter() {
           
           {/* Case Picker & Details */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {galleryCases.map((c, idx) => (
                 <button
                   key={c.id}
@@ -46,7 +47,8 @@ export function BeforeAfter() {
             </div>
 
             <div className="space-y-4">
-              <span className="text-[10px] font-bold tracking-widest text-accent uppercase font-sans bg-accent/10 px-2 py-0.5 rounded border border-accent/25 w-fit block">
+              <span className="text-[10px] font-bold tracking-widest text-accent uppercase font-sans bg-accent/10 px-2 py-0.5 rounded border border-accent/25 w-fit inline-flex items-center gap-1.5">
+                <CategoryIcon category={activeCase.category} className="w-3.5 h-3.5" />
                 {activeCase.category}
               </span>
               
@@ -59,14 +61,15 @@ export function BeforeAfter() {
               </p>
 
               <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-foreground/80 font-sans">
-                  <Layers className="w-4 h-4 text-accent shrink-0" />
-                  <span>Custom CAD/CAM Restoration</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-foreground/80 font-sans">
-                  <Award className="w-4 h-4 text-accent shrink-0" />
-                  <span>Completed by Dr. Ajila Theresita</span>
-                </div>
+                {activeCase.highlights?.map(({ icon, text }) => {
+                  const Icon = galleryIcons[icon];
+                  return (
+                    <div key={text} className="flex items-center gap-2.5 text-xs font-semibold text-foreground font-sans">
+                      <Icon className="w-4 h-4 text-accent shrink-0" />
+                      <span>{text}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -86,8 +89,9 @@ export function BeforeAfter() {
               key={activeCase.id}
               beforeImage={activeCase.beforeImage}
               afterImage={activeCase.afterImage}
-              beforeLabel="Before Treatment"
-              afterLabel="Beautiful Restoration"
+              aspectRatio={activeCase.aspectRatio}
+              beforeLabel="Before"
+              afterLabel="After"
             />
           </div>
 

@@ -1,13 +1,14 @@
 import { prisma } from './db';
+import { mergeCmsContent } from './cms-merge';
 
-export async function getPageContent(slug: string, fallback: Record<string, string>) {
+/** Server-side: saved CMS copy for a page, with blanks filled from the fallback. */
+export async function getPageContent<T extends Record<string, string>>(slug: string, fallback: T): Promise<T> {
   try {
     const record = await prisma.pageContent.findUnique({
       where: { pageSlug: slug }
     });
     if (!record) return fallback;
-    const content = JSON.parse(record.content);
-    return { ...fallback, ...content };
+    return mergeCmsContent(JSON.parse(record.content), fallback);
   } catch (error) {
     console.error(`Error loading page content for ${slug}:`, error);
     return fallback;

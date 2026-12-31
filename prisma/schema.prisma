@@ -20,6 +20,13 @@ model Appointment {
   notes           String?
   status          String   @default("Pending")
   activeSlotKey   String?  @unique
+  // Email notification tracking. Status: "Pending" | "Sent" | "Failed" | "NotConfigured"
+  dentistEmailStatus String    @default("Pending")
+  dentistEmailError  String?
+  dentistEmailSentAt DateTime?
+  emailAttempts      Int       @default(0)
+  // Acknowledgement to the patient. Status: "Pending" | "Sent" | "Failed" | "Skipped"
+  patientEmailStatus String    @default("Pending")
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
@@ -139,4 +146,22 @@ model GlobalSettings {
   instagramUrl       String?
   appointmentBtnText String   @default("Book Appointment")
   updatedAt          DateTime @updatedAt
+}
+
+/// SMTP + email notification settings, edited in Admin → Settings → Email Notifications.
+/// A single row. The SMTP password is stored encrypted (AES-256-GCM, key derived
+/// from AUTH_SECRET) and is never sent back to the browser.
+model EmailSettings {
+  id              String   @id @default(uuid())
+  enabled         Boolean  @default(false)
+  smtpHost        String   @default("")
+  smtpPort        Int      @default(587)
+  smtpSecure      Boolean  @default(false) // true for port 465 (implicit TLS)
+  smtpUser        String   @default("")
+  smtpPasswordEnc String?
+  fromEmail       String   @default("")
+  fromName        String   @default("Fiji Dental Care")
+  notifyEmail     String   @default("") // dentist / clinic inbox that receives new requests
+  sendPatientAck  Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
 }

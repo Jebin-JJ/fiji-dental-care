@@ -20,6 +20,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off CommonJS maintenance scripts run directly with node, not app code
+    "fix_type.js",
+    "update_image.js",
   ]),
 ]);
 

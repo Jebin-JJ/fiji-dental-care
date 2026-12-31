@@ -1,21 +1,23 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { SectionHeader } from '@/components/shared/section-header';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Fiji Dental Care',
-  description: 'Fiji Dental Care Terms and Conditions. Review details on dental appointment bookings, cancellations, clinical consultations, and estimates.',
-  alternates: {
-    canonical: 'https://fijidentalcare.in/terms',
-  },
+  ...pageMetadata({
+    title: "Terms of Service",
+    description:
+      "Fiji Dental Care Terms and Conditions. Review details on dental appointment bookings, cancellations, clinical consultations, and estimates.",
+    path: '/terms',
+  }),
 };
 
 export default function TermsPage() {
   return (
-    <section className="py-16 md:py-24 bg-[#FFF8F0] dark:bg-[#1A120B] font-sans">
+    <section className="py-16 md:py-24 bg-[#3A2519] dark:bg-[#2B1A12] font-sans">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <SectionHeader
+        <SectionHeader as="h1"
           title="Terms of Service"
           subtitle="Legal"
           description="Last updated: July 18, 2026. Please review our terms of booking and treatment estimates before scheduling clinic appointments."

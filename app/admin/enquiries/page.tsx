@@ -1,384 +1,346 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { 
-  Search, 
-  Trash2, 
-  Eye, 
-  Check, 
-  Clock,
-  AlertTriangle,
-  AlertCircle
-} from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { Download, Trash2, ExternalLink, Phone, Mail, Hash, CalendarPlus, FilterX, MessageSquare } from 'lucide-react';
+import {
+  Button,
+  ButtonLink,
+  Card,
+  PageHeader,
+  SegmentedTabs,
+  SearchInput,
+  FilterSelect,
+  DataTable,
+  Th,
+  Td,
+  StatusBadge,
+  Pagination,
+  EmptyState,
+  ErrorState,
+  LoadingRows,
+  Drawer,
+  DetailRow,
+  ConfirmDialog,
+} from '@/components/admin/ui';
+import { type Enquiry, useEnquiryStatus, EnquiryStatusPicker, ReplyButton } from '@/components/admin/enquiry-parts';
+import { ContactActions } from '@/components/admin/appointment-parts';
+import { adminFetch, formatDateTime, phoneDigits, timeAgo } from '@/lib/admin-client';
 
-interface Enquiry {
-  id: string;
-  enquiryId: string;
-  name: string;
-  phone: string;
-  email: string;
-  subject: string;
-  message: string;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
-}
+type StatusFilter = 'ALL' | 'New' | 'In Progress' | 'Resolved';
+const PAGE_SIZE = 15;
 
 export default function EnquiriesAdminPage() {
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Filters
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('ALL');
-  const [sortBy, setSortBy] = useState<'NEWEST' | 'OLDEST'>('NEWEST');
+  const [status, setStatus] = useState<StatusFilter>('ALL');
+  const [search, setSearch] = useState('');
+  const [period, setPeriod] = useState('ALL');
+  const [sort, setSort] = useState<'NEWEST' | 'OLDEST'>('NEWEST');
+  const [page, setPage] = useState(1);
 
-  // Deletion Modal
-  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const fetchEnquiries = async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const response = await fetch('/api/admin/enquiries');
-      if (response.ok) {
-        const result = await response.json();
-        if (result.success) {
-          setEnquiries(result.enquiries);
-        } else {
-          setError(result.error || 'Failed to load enquiries.');
-        }
-      } else {
-        if (response.status === 401) {
-          setError('Unauthorized. Redirecting to login...');
-          window.location.href = '/admin/login';
-        } else {
-          setError('Failed to fetch contact enquiries.');
-        }
-      }
-    } catch (err) {
-      console.error(err);
-      setError('A connection error occurred while loading data.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Enquiry | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    fetchEnquiries();
+    const s = new URLSearchParams(window.location.search).get('status');
+    if (s === 'New' || s === 'In Progress' || s === 'Resolved') setStatus(s);
   }, []);
 
-  const updateStatus = async (id: string, newStatus: string) => {
-    try {
-      const response = await fetch(`/api/admin/enquiries/${id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ status: newStatus }),
-      });
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    const res = await adminFetch<{ enquiries: Enquiry[] }>('/api/admin/enquiries');
+    if (res.ok && res.data) setEnquiries(res.data.enquiries);
+    else setError(res.error);
+    setLoading(false);
+  }, []);
 
-      if (response.ok) {
-        const result = await response.json();
-        if (result.success) {
-          setEnquiries(prev => 
-            prev.map(enq => enq.id === id ? { ...enq, status: newStatus } : enq)
-          );
-        }
-      } else {
-        alert('Failed to update enquiry status.');
-      }
-    } catch (err) {
-      console.error(err);
-      alert('Error saving status.');
-    }
-  };
+  useEffect(() => {
+    load();
+  }, [load]);
+  useEffect(() => setPage(1), [status, search, period, sort]);
+
+  const baseFiltered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const qDigits = q.replace(/\D/g, '');
+    const days = period === '7' ? 7 : period === '30' ? 30 : period === '90' ? 90 : 0;
+    const cutoff = days ? Date.now() - days * 86400000 : 0;
+    return enquiries.filter((e) => {
+      if (cutoff && new Date(e.createdAt).getTime() < cutoff) return false;
+      if (!q) return true;
+      return (
+        e.name.toLowerCase().includes(q) ||
+        e.enquiryId.toLowerCase().includes(q) ||
+        e.email.toLowerCase().includes(q) ||
+        e.subject.toLowerCase().includes(q) ||
+        e.message.toLowerCase().includes(q) ||
+        (qDigits.length >= 3 && e.phone.replace(/\D/g, '').includes(qDigits))
+      );
+    });
+  }, [enquiries, search, period]);
+
+  const filtered = useMemo(() => {
+    const list = status === 'ALL' ? baseFiltered : baseFiltered.filter((e) => e.status === status);
+    return [...list].sort((a, b) => (sort === 'NEWEST' ? b.createdAt.localeCompare(a.createdAt) : a.createdAt.localeCompare(b.createdAt)));
+  }, [baseFiltered, status, sort]);
+
+  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const selected = enquiries.find((e) => e.id === selectedId) ?? null;
+  const replace = (u: Enquiry) => setEnquiries((prev) => prev.map((e) => (e.id === u.id ? u : e)));
+  const { busy, setStatus: changeStatus } = useEnquiryStatus(replace);
+  const filtersActive = !!(search || period !== 'ALL');
 
   const handleDelete = async () => {
-    if (!deleteConfirmId) return;
-    setIsDeleting(true);
-    try {
-      const response = await fetch(`/api/admin/enquiries/${deleteConfirmId}`, {
-        method: 'DELETE'
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-        if (result.success) {
-          setEnquiries(prev => prev.filter(enq => enq.id !== deleteConfirmId));
-          setDeleteConfirmId(null);
-        }
-      } else {
-        alert('Failed to delete enquiry.');
-      }
-    } catch (err) {
-      console.error(err);
-      alert('Connection error. Delete failed.');
-    } finally {
-      setIsDeleting(false);
-    }
-  };
-
-  const filteredEnquiries = enquiries
-    .filter(enq => {
-      const matchesSearch = 
-        enq.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-        enq.subject.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        enq.enquiryId.toLowerCase().includes(searchTerm.toLowerCase());
-      
-      const matchesStatus = statusFilter === 'ALL' || enq.status === statusFilter;
-
-      return matchesSearch && matchesStatus;
-    })
-    .sort((a, b) => {
-      const dateA = new Date(a.createdAt).getTime();
-      const dateB = new Date(b.createdAt).getTime();
-      return sortBy === 'NEWEST' ? dateB - dateA : dateA - dateB;
-    });
-
-  const formatDate = (dateStr: string) => {
-    try {
-      const date = new Date(dateStr);
-      if (isNaN(date.getTime())) return dateStr;
-      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    } catch {
-      return dateStr;
+    if (!deleteTarget) return;
+    setDeleting(true);
+    const res = await adminFetch(`/api/admin/enquiries/${deleteTarget.id}`, { method: 'DELETE' });
+    setDeleting(false);
+    if (res.ok) {
+      setEnquiries((prev) => prev.filter((e) => e.id !== deleteTarget.id));
+      if (selectedId === deleteTarget.id) setSelectedId(null);
+      toast.success(`Enquiry ${deleteTarget.enquiryId} deleted`);
+      setDeleteTarget(null);
+    } else {
+      toast.error(res.error);
     }
   };
 
   return (
-    <div className="space-y-8 font-sans pb-12">
-      
-      {/* Page Header */}
-      <div>
-        <span className="text-[10px] font-bold tracking-[0.2em] text-accent uppercase">VISITOR FEEDBACK</span>
-        <h1 className="text-3xl font-bold font-serif text-[#4A3428] dark:text-[#E7D8C9] pt-1">Contact Enquiries</h1>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Enquiries"
+        description="Messages sent through the website’s contact form. Open one to read it in full, reply and set its status."
+        actions={
+          <Button variant="secondary" onClick={() => window.open('/api/admin/export/enquiries', '_blank')}>
+            <Download className="w-4 h-4" /> Export CSV
+          </Button>
+        }
+      />
 
-      {/* Error Banner */}
-      {error && (
-        <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-500 text-xs rounded-2xl flex items-center gap-3 font-semibold">
-          <AlertCircle className="w-5 h-5 shrink-0" />
-          <span>{error}</span>
+      {error && <ErrorState message={error} onRetry={load} />}
+
+      <SegmentedTabs
+        label="Filter by status"
+        value={status}
+        onChange={setStatus}
+        options={[
+          { value: 'ALL', label: 'All', count: baseFiltered.length },
+          { value: 'New', label: 'New', count: baseFiltered.filter((e) => e.status === 'New').length },
+          { value: 'In Progress', label: 'In progress', count: baseFiltered.filter((e) => e.status === 'In Progress').length },
+          { value: 'Resolved', label: 'Resolved', count: baseFiltered.filter((e) => e.status === 'Resolved').length },
+        ]}
+      />
+
+      <Card className="p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+          <SearchInput
+            className="sm:col-span-2 lg:col-span-6"
+            value={search}
+            onChange={setSearch}
+            placeholder="Name, enquiry ID, phone, email, subject or message"
+          />
+          <FilterSelect
+            className="lg:col-span-3"
+            label="Received"
+            value={period}
+            onChange={setPeriod}
+            options={[
+              { value: 'ALL', label: 'Any time' },
+              { value: '7', label: 'Last 7 days' },
+              { value: '30', label: 'Last 30 days' },
+              { value: '90', label: 'Last 90 days' },
+            ]}
+          />
+          <FilterSelect
+            className="lg:col-span-3"
+            label="Sort by"
+            value={sort}
+            onChange={(v) => setSort(v as 'NEWEST' | 'OLDEST')}
+            options={[
+              { value: 'NEWEST', label: 'Newest first' },
+              { value: 'OLDEST', label: 'Oldest first' },
+            ]}
+          />
         </div>
-      )}
-
-      {/* Toolbar Filter Card */}
-      <div className="bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 border border-border dark:border-white/5 p-6 rounded-3xl space-y-4 shadow-sm">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-4 items-end">
-          
-          {/* Search Box */}
-          <div className="lg:col-span-6 space-y-1.5">
-            <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Search Name / Subject / Inquiry ID</label>
-            <div className="relative">
-              <Search className="w-4.5 h-4.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground/80" />
-              <input 
-                type="text"
-                placeholder="Search..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border dark:border-white/5 bg-background/60 text-xs focus:outline-none focus:ring-1 focus:ring-accent"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
+        {filtersActive && (
+          <div className="mt-3 flex justify-end">
+            <Button variant="ghost" size="sm" onClick={() => { setSearch(''); setPeriod('ALL'); }}>
+              <FilterX className="w-4 h-4" /> Clear filters
+            </Button>
           </div>
+        )}
+      </Card>
 
-          {/* Status Dropdown */}
-          <div className="lg:col-span-3 space-y-1.5">
-            <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Status</label>
-            <select
-              className="w-full px-3 py-2.5 rounded-xl border border-border dark:border-white/5 bg-background/60 text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-            >
-              <option value="ALL">All Enquiries</option>
-              <option value="New">New</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Resolved">Resolved</option>
-            </select>
-          </div>
-
-          {/* Sorting */}
-          <div className="lg:col-span-3 space-y-1.5">
-            <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Sort Order</label>
-            <select
-              className="w-full px-3 py-2.5 rounded-xl border border-border dark:border-white/5 bg-background/60 text-xs focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer font-semibold text-accent"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
-            >
-              <option value="NEWEST">Newest First</option>
-              <option value="OLDEST">Oldest First</option>
-            </select>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Enquiries list */}
-      {isLoading ? (
-        <div className="space-y-4">
-          {[1, 2, 3].map(idx => (
-            <div key={idx} className="h-16 w-full rounded-2xl bg-secondary/10 dark:bg-white/5 animate-pulse" />
-          ))}
-        </div>
-      ) : (
-        <div className="bg-white/50 dark:bg-slate-900/40 p-6 rounded-3xl border border-border dark:border-white/5 shadow-sm space-y-4">
-          
-          <div className="text-xs text-muted-foreground font-semibold">
-            <span>Showing {filteredEnquiries.length} of {enquiries.length} enquiries</span>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-border dark:border-white/5">
-            <table className="w-full text-left border-collapse text-xs">
+      <Card className="overflow-hidden">
+        {loading ? (
+          <LoadingRows rows={6} />
+        ) : filtered.length === 0 ? (
+          enquiries.length === 0 ? (
+            <EmptyState icon={MessageSquare} title="No enquiries yet" description="Messages sent from the contact page will appear here." />
+          ) : (
+            <EmptyState
+              title="No enquiries match these filters"
+              description="Try another status, time range or search term."
+              action={
+                <Button variant="secondary" onClick={() => { setSearch(''); setPeriod('ALL'); setStatus('ALL'); }}>
+                  Show all enquiries
+                </Button>
+              }
+            />
+          )
+        ) : (
+          <>
+            <DataTable className="hidden md:block">
               <thead>
-                <tr className="bg-[#F8F3EB] dark:bg-[#2D2118]/50 border-b border-border dark:border-white/5 text-[10px] font-bold uppercase tracking-wider text-foreground/80">
-                  <th className="p-4">Enquiry ID</th>
-                  <th className="p-4">Visitor</th>
-                  <th className="p-4">Phone</th>
-                  <th className="p-4">Subject</th>
-                  <th className="p-4 text-center">Status</th>
-                  <th className="p-4 text-center">Update Status</th>
-                  <th className="p-4">Created</th>
-                  <th className="p-4 text-center">Actions</th>
+                <tr>
+                  <Th>From</Th>
+                  <Th>Subject and message</Th>
+                  <Th sortable sorted={sort === 'NEWEST' ? 'desc' : 'asc'} onSort={() => setSort(sort === 'NEWEST' ? 'OLDEST' : 'NEWEST')}>
+                    Received
+                  </Th>
+                  <Th>Status</Th>
+                  <Th className="text-right">Actions</Th>
                 </tr>
               </thead>
               <tbody>
-                {filteredEnquiries.length === 0 ? (
-                  <tr>
-                    <td colSpan={8} className="p-12 text-center text-muted-foreground/60 italic font-semibold">
-                      No enquiries found.
-                    </td>
+                {pageItems.map((e) => (
+                  <tr key={e.id} className={`hover:bg-[#FDFBF7] cursor-pointer ${e.status === 'New' ? 'bg-[#FFFCF6]' : ''}`} onClick={() => setSelectedId(e.id)}>
+                    <Td className="whitespace-nowrap">
+                      <p className={`text-[#2B1A12] ${e.status === 'New' ? 'font-semibold' : 'font-medium'}`}>{e.name}</p>
+                      <p className="text-[13px] text-[#76685C] tabular-nums">{e.enquiryId}</p>
+                      <p className="text-[13px] text-[#76685C]">{e.phone}</p>
+                    </Td>
+                    <Td className="max-w-[28rem]">
+                      <p className="font-medium text-[#2B1A12] truncate">{e.subject}</p>
+                      <p className="text-[13px] text-[#76685C] line-clamp-2">{e.message}</p>
+                    </Td>
+                    <Td className="whitespace-nowrap">
+                      <p className="text-[#2B1A12]">{timeAgo(e.createdAt)}</p>
+                      <p className="text-[13px] text-[#76685C]">{formatDateTime(e.createdAt)}</p>
+                    </Td>
+                    <Td>
+                      <StatusBadge status={e.status} label={e.status === 'In Progress' ? 'In progress' : undefined} />
+                    </Td>
+                    <Td className="text-right whitespace-nowrap" onClick={(ev) => ev.stopPropagation()}>
+                      <div className="inline-flex items-center gap-1.5">
+                        <Button size="sm" variant="secondary" onClick={() => setSelectedId(e.id)}>
+                          View
+                        </Button>
+                        <Button size="sm" variant="danger-outline" aria-label={`Delete enquiry from ${e.name}`} title="Delete enquiry" onClick={() => setDeleteTarget(e)}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </Td>
                   </tr>
-                ) : (
-                  filteredEnquiries.map((enq) => {
-                    let statusColor = 'bg-blue-500/10 text-blue-600 border-blue-500/25';
-                    if (enq.status === 'In Progress') statusColor = 'bg-amber-500/10 text-amber-600 border-amber-500/25';
-                    if (enq.status === 'Resolved') statusColor = 'bg-emerald-500/10 text-emerald-600 border-emerald-500/25';
-
-                    return (
-                      <tr 
-                        key={enq.id} 
-                        className="border-b border-border/60 dark:border-white/5 hover:bg-secondary/5 transition-colors font-sans"
-                      >
-                        {/* Enquiry ID */}
-                        <td className="p-4 font-bold font-mono text-accent">{enq.enquiryId}</td>
-                        
-                        {/* Visitor */}
-                        <td className="p-4 font-bold text-foreground font-serif">{enq.name}</td>
-                        
-                        {/* Phone */}
-                        <td className="p-4 text-muted-foreground font-mono">{enq.phone}</td>
-                        
-                        {/* Subject */}
-                        <td className="p-4 text-muted-foreground font-semibold max-w-xs truncate">{enq.subject}</td>
-                        
-                        {/* Status */}
-                        <td className="p-4 text-center">
-                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black border uppercase tracking-wider ${statusColor}`}>
-                            {enq.status}
-                          </span>
-                        </td>
-                        
-                        {/* Update buttons */}
-                        <td className="p-4 text-center">
-                          <div className="inline-flex rounded-lg border border-border bg-background p-0.5 gap-0.5">
-                            <button
-                              onClick={() => updateStatus(enq.id, 'In Progress')}
-                              disabled={enq.status === 'In Progress'}
-                              className={`p-1.5 rounded-md hover:bg-secondary/15 transition-all text-amber-500 cursor-pointer ${
-                                enq.status === 'In Progress' ? 'opacity-30 cursor-not-allowed' : ''
-                              }`}
-                              title="Mark In Progress"
-                            >
-                              <Clock className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={() => updateStatus(enq.id, 'Resolved')}
-                              disabled={enq.status === 'Resolved'}
-                              className={`p-1.5 rounded-md hover:bg-secondary/15 transition-all text-emerald-600 cursor-pointer ${
-                                enq.status === 'Resolved' ? 'opacity-30 cursor-not-allowed' : ''
-                              }`}
-                              title="Mark Resolved"
-                            >
-                              <Check className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </td>
-
-                        {/* Created Date */}
-                        <td className="p-4 text-muted-foreground/60">{formatDate(enq.createdAt)}</td>
-
-                        {/* View Details / Delete */}
-                        <td className="p-4 text-center">
-                          <div className="flex items-center justify-center gap-1.5">
-                            <Link href={`/admin/enquiries/${enq.id}`}>
-                              <Button variant="outline" className="h-8 w-8 p-0 border-border hover:bg-secondary/15 rounded-lg text-accent" title="Read Message Details">
-                                <Eye className="w-3.5 h-3.5" />
-                              </Button>
-                            </Link>
-                            <Button 
-                              variant="outline"
-                              onClick={() => setDeleteConfirmId(enq.id)}
-                              className="h-8 w-8 p-0 border-border hover:bg-red-500/10 rounded-lg text-red-500 cursor-pointer"
-                              title="Delete Enquiry"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </Button>
-                          </div>
-                        </td>
-
-                      </tr>
-                    );
-                  })
-                )}
+                ))}
               </tbody>
-            </table>
-          </div>
+            </DataTable>
 
-        </div>
+            <ul className="md:hidden divide-y divide-[#F0E7DA]">
+              {pageItems.map((e) => (
+                <li key={e.id}>
+                  <button type="button" onClick={() => setSelectedId(e.id)} className="w-full text-left px-4 py-3.5 hover:bg-[#FDFBF7]">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className={`text-[#2B1A12] truncate ${e.status === 'New' ? 'font-semibold' : 'font-medium'}`}>{e.name}</p>
+                      <StatusBadge status={e.status} label={e.status === 'In Progress' ? 'In progress' : undefined} />
+                    </div>
+                    <p className="text-sm text-[#2B1A12] truncate mt-0.5">{e.subject}</p>
+                    <p className="text-[13px] text-[#76685C] line-clamp-2">{e.message}</p>
+                    <p className="text-xs text-[#9C8E80] mt-1">
+                      {e.enquiryId} · {timeAgo(e.createdAt)}
+                    </p>
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <div className="border-t border-[#F0E7DA]">
+              <Pagination page={page} pageSize={PAGE_SIZE} total={filtered.length} onPage={setPage} />
+            </div>
+          </>
+        )}
+      </Card>
+
+      {selected && (
+        <Drawer
+          open
+          onClose={() => setSelectedId(null)}
+          title={selected.subject}
+          subtitle={
+            <span className="inline-flex items-center gap-2">
+              <StatusBadge status={selected.status} label={selected.status === 'In Progress' ? 'In progress' : undefined} />
+              <span className="tabular-nums">{selected.enquiryId}</span>
+            </span>
+          }
+          footer={
+            <>
+              <ButtonLink href={`/admin/enquiries/${selected.id}`} variant="secondary" size="sm">
+                <ExternalLink className="w-4 h-4" /> Open full page
+              </ButtonLink>
+              <Button variant="danger-outline" size="sm" className="ml-auto" onClick={() => setDeleteTarget(selected)}>
+                <Trash2 className="w-4 h-4" /> Delete
+              </Button>
+            </>
+          }
+        >
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-sm font-semibold font-sans mb-2">Message</h3>
+              <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-[#2B1A12] bg-[#FBF7F0] border border-[#F0E7DA] rounded-lg p-4">{selected.message}</p>
+            </section>
+            <section>
+              <h3 className="text-sm font-semibold font-sans mb-2">Status</h3>
+              <EnquiryStatusPicker enquiry={selected} busy={busy} onChange={(s) => changeStatus(selected, s)} />
+            </section>
+            <section>
+              <h3 className="text-sm font-semibold font-sans mb-1">From</h3>
+              <dl className="mb-3">
+                <DetailRow label="Name">{selected.name}</DetailRow>
+                <DetailRow label="Phone" icon={Phone}>
+                  <a href={`tel:${phoneDigits(selected.phone)}`} className="hover:underline tabular-nums">{selected.phone}</a>
+                </DetailRow>
+                <DetailRow label="Email" icon={Mail}>
+                  <a href={`mailto:${selected.email}`} className="hover:underline">{selected.email}</a>
+                </DetailRow>
+              </dl>
+              <div className="flex flex-wrap gap-2">
+                <ReplyButton enquiry={selected} onReplied={() => selected.status === 'New' && changeStatus(selected, 'In Progress')} />
+                <ContactActions name={selected.name} phone={selected.phone} email={selected.email} subject={`Re: ${selected.subject}`} />
+              </div>
+              {selected.status === 'New' && (
+                <p className="text-[13px] text-[#76685C] mt-2">Replying by email moves this enquiry to In progress.</p>
+              )}
+            </section>
+            <dl className="text-[13px] text-[#76685C] space-y-1">
+              <div className="flex gap-2"><Hash className="w-3.5 h-3.5 mt-0.5" aria-hidden /><dt>Received</dt><dd className="text-[#49372B]">{formatDateTime(selected.createdAt)}</dd></div>
+              <div className="flex gap-2"><CalendarPlus className="w-3.5 h-3.5 mt-0.5" aria-hidden /><dt>Last updated</dt><dd className="text-[#49372B]">{formatDateTime(selected.updatedAt)}</dd></div>
+            </dl>
+          </div>
+        </Drawer>
       )}
 
-      {/* Delete Confirmation Modal */}
-      {deleteConfirmId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in font-sans">
-          <div className="bg-[#FFF8F0] dark:bg-[#1A120B] border border-border dark:border-white/5 rounded-3xl p-6 max-w-sm w-full space-y-6 shadow-2xl animate-scale-in text-center">
-            
-            <div className="w-12 h-12 bg-red-500/10 border border-red-500/20 text-red-500 rounded-full flex items-center justify-center mx-auto">
-              <AlertTriangle className="w-6 h-6" />
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-lg font-bold font-serif text-foreground">Delete Contact Enquiry</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Are you sure you want to delete this enquiry from the logs? This database record cannot be restored.
+      <ConfirmDialog
+        open={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleDelete}
+        loading={deleting}
+        title="Delete this enquiry?"
+        confirmLabel="Delete enquiry"
+        description={
+          deleteTarget && (
+            <>
+              <p>
+                The message from <strong>{deleteTarget.name}</strong> (“{deleteTarget.subject}”) will be permanently removed.
               </p>
-            </div>
-
-            <div className="flex gap-3">
-              <Button
-                variant="outline"
-                className="flex-1 border-border rounded-xl font-bold uppercase tracking-wider text-xs py-5"
-                onClick={() => setDeleteConfirmId(null)}
-                disabled={isDeleting}
-              >
-                No, Cancel
-              </Button>
-              <Button
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold uppercase tracking-wider text-xs py-5 cursor-pointer"
-                onClick={handleDelete}
-                disabled={isDeleting}
-              >
-                {isDeleting ? 'Deleting...' : 'Yes, Delete'}
-              </Button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
+              <p className="mt-2 text-[#76685C]">This can’t be undone. To keep it, mark it as resolved instead.</p>
+            </>
+          )
+        }
+      />
     </div>
   );
 }

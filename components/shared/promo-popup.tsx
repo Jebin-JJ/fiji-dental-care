@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { PromoPopupLayout } from './promo-popup-layout';
 
 interface Offer {
@@ -15,11 +16,14 @@ interface Offer {
 }
 
 export function PromoPopup() {
+  // Patient promotions never open over the admin CRM.
+  const isAdmin = (usePathname() || '').startsWith('/admin');
   const [offer, setOffer] = useState<Offer | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
+    if (isAdmin) return;
     async function checkOffer() {
       try {
         const response = await fetch('/api/offers/active');
@@ -46,7 +50,7 @@ export function PromoPopup() {
     }
     
     checkOffer();
-  }, []);
+  }, [isAdmin]);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -56,7 +60,7 @@ export function PromoPopup() {
     }
   };
 
-  if (!isLoaded || !offer) return null;
+  if (isAdmin || !isLoaded || !offer) return null;
 
   return (
     <PromoPopupLayout 

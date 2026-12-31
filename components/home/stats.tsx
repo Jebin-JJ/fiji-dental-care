@@ -11,7 +11,7 @@ export function Stats() {
   ];
 
   return (
-    <section className="py-16 bg-[#2D2118] border-y border-[#4A3428] relative overflow-hidden">
+    <section className="py-16 bg-[#2B1A12] border-y border-[#9A7545] relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-full bg-[radial-gradient(rgba(201,166,107,0.06)_1px,transparent_1px)] bg-[size:2rem_2rem] pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -24,7 +24,7 @@ export function Stats() {
               <h4 className="text-sm font-bold text-white tracking-wide font-sans">
                 {stat.label}
               </h4>
-              <p className="text-[9px] sm:text-xs text-[#E7D8C9]/40 uppercase tracking-wider font-sans font-semibold">
+              <p className="text-[9px] sm:text-xs text-[#DCC7AC] uppercase tracking-wider font-sans font-semibold">
                 {stat.desc}
               </p>
             </div>

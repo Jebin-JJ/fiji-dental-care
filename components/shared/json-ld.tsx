@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
-import Script from 'next/script';
 
 interface JsonLdProps {
   type: 'Dentist' | 'LocalBusiness' | 'Organization' | 'FAQPage' | 'BreadcrumbList' | 'BlogPosting';
@@ -17,7 +16,8 @@ export function JsonLd({ type, data }: JsonLdProps) {
       ...schema,
       '@type': 'Dentist',
       name: data.name || 'Fiji Dental Care',
-      image: data.image || 'https://fijidentalcare.in/images/logo.png',
+      image: data.image || 'https://fijidentalcare.in/images/og-default.jpg',
+      logo: data.logo || 'https://fijidentalcare.in/images/fiji_logo.webp',
       '@id': 'https://fijidentalcare.in/#dentist',
       url: 'https://fijidentalcare.in',
       telephone: '+91 94421 57174',
@@ -85,12 +85,12 @@ export function JsonLd({ type, data }: JsonLdProps) {
     };
   }
 
+  // A plain script tag puts the data in the server HTML, as the Next.js JSON-LD guide recommends.
+  // "<" is escaped so CMS text cannot close the tag early.
   return (
-    <Script
-      id={`schema-${type.toLowerCase()}`}
+    <script
       type="application/ld+json"
-      strategy="afterInteractive"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
     />
   );
 }

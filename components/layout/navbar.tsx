@@ -34,7 +34,7 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       {/* 1. Theme Color Top Ribbon */}
-      <div className="bg-[#2D2118] text-[#E7D8C9] border-b border-[#4A3428]/60 py-1.5 sm:py-2 text-[11px] sm:text-xs font-sans tracking-wide">
+      <div className="bg-[#2B1A12] text-[#DCC7AC] border-b border-[#9A7545]/40 py-1.5 sm:py-2 text-[11px] sm:text-xs font-sans tracking-wide">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           
           {/* Location */}
@@ -52,7 +52,7 @@ export function Navbar() {
           </div>
 
           {/* Clinical Timings */}
-          <div className="hidden lg:flex items-center gap-1.5 text-[#E7D8C9]/90 shrink-0">
+          <div className="hidden lg:flex items-center gap-1.5 text-[#DCC7AC]/90 shrink-0">
             <Clock className="w-3.5 h-3.5 text-accent shrink-0" />
             <span>Mon–Sun: 11:00 AM – 8:00 PM (Tue: 4 PM–8 PM)</span>
           </div>
@@ -72,15 +72,15 @@ export function Navbar() {
       <div
         className={`transition-all duration-300 ${
           scrolled
-            ? 'py-2.5 sm:py-3 bg-[#FFF8F0]/95 border-b border-border/80 shadow-sm backdrop-blur-xl'
-            : 'py-3 sm:py-4 bg-[#FFF8F0]/90 border-b border-border/40 backdrop-blur-md'
+            ? 'py-2.5 sm:py-3 bg-[#2B1A12]/95 border-b border-[#9A7545]/40 shadow-xl backdrop-blur-xl'
+            : 'py-3 sm:py-4 bg-[#2B1A12]/90 border-b border-[#9A7545]/30 backdrop-blur-md'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-2">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0 bg-white border border-[#E7D8C9]/80 flex items-center justify-center p-1">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0 bg-[#3A2519] border border-[#9A7545]/60 flex items-center justify-center p-1">
               <Image 
                 src="/images/fiji_logo.webp" 
                 alt="Fiji Dental Care" 
@@ -107,10 +107,11 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 hover:text-accent whitespace-nowrap ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative px-3 py-2 text-[0.84rem] font-medium tracking-wide transition-colors duration-200 whitespace-nowrap after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#E0B96F] after:transition-transform after:duration-300 ${
                     isActive
-                      ? 'text-accent bg-accent/10 font-bold'
-                      : 'text-muted-foreground hover:bg-secondary/10'
+                      ? 'text-[#E8C77E] after:scale-x-100'
+                      : 'text-[#F0E3D1] hover:text-[#FFF8ED] after:scale-x-0 hover:after:scale-x-100'
                   }`}
                 >
                   {link.name}
@@ -137,7 +138,7 @@ export function Navbar() {
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl border border-border bg-background/80 text-muted-foreground hover:text-foreground active:scale-95 transition-all cursor-pointer"
+              className="p-2 rounded-xl border border-border bg-background/80 text-[#F0E3D1] hover:text-[#FFF8ED] active:scale-95 transition-all cursor-pointer"
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -150,7 +151,7 @@ export function Navbar() {
 
       {/* Mobile & Tablet Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden absolute top-full left-0 right-0 border-b border-border bg-[#FFF8F0]/98 backdrop-blur-2xl animate-fade-in shadow-2xl max-h-[calc(100vh-80px)] overflow-y-auto">
+        <div className="xl:hidden absolute top-full left-0 right-0 border-b border-border bg-[#2B1A12]/98 backdrop-blur-2xl animate-fade-in shadow-2xl max-h-[calc(100vh-80px)] overflow-y-auto">
           <nav className="flex flex-col gap-1 p-4 sm:p-6 max-w-lg mx-auto">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -159,10 +160,11 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-between ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`px-4 py-3.5 rounded-xl font-serif text-lg transition-colors flex items-center justify-between border-b border-[#9A7545]/25 ${
                     isActive
-                      ? 'text-accent bg-accent/10 font-bold'
-                      : 'text-muted-foreground hover:bg-secondary/10 hover:text-foreground'
+                      ? 'text-[#E8C77E] bg-[#4A3021]/60'
+                      : 'text-[#FFF8ED] hover:bg-[#4A3021]/40 hover:text-[#E8C77E]'
                   }`}
                 >
                   <span>{link.name}</span>

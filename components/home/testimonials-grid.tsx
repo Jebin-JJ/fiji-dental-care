@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { Star, MessageSquare, ChevronLeft, ChevronRight } from 'lucide-react';
-import { SectionHeader } from '@/components/shared/section-header';
+import React, { useState } from 'react';
+import { Star, Quote, Pause, Play } from 'lucide-react';
 
 interface Testimonial {
   id: string;
@@ -57,123 +56,89 @@ const patientReviews: Testimonial[] = [
 ];
 
 export function TestimonialsGrid() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAutoplay, setIsAutoplay] = useState(true);
+  const [paused, setPaused] = useState(false);
 
-  const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % patientReviews.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + patientReviews.length) % patientReviews.length);
-  }, []);
-
-  // Autoplay effect
-  useEffect(() => {
-    if (!isAutoplay) return;
-    const timer = setInterval(nextSlide, 5000);
-    return () => clearInterval(timer);
-  }, [isAutoplay, nextSlide]);
+  // Two identical copies of the list make the loop seamless: the track slides
+  // left by exactly one copy's width, then restarts invisibly.
+  const copies = [0, 1];
 
   return (
-    <section className="py-20 md:py-28 bg-[#FFF8F0] dark:bg-[#1A120B] relative overflow-hidden border-t border-border">
-      {/* Background visual glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <SectionHeader
-          title="What Our Patients Say"
-          subtitle="Google Reviews"
-          description="Read real patient reviews and clinical feedback for Dr. Ajila Theresita MDS, reflecting our standard of dental care."
-          align="center"
-        />
-
-        {/* Carousel Container */}
-        <div 
-          className="relative mt-8 sm:mt-12 bg-white/70 dark:bg-slate-900/60 border border-border dark:border-white/5 rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 md:p-12 shadow-xl backdrop-blur-md"
-          onMouseEnter={() => setIsAutoplay(false)}
-          onMouseLeave={() => setIsAutoplay(true)}
-        >
-          {/* Quote mark decorator */}
-          <div className="absolute top-6 left-6 sm:top-8 sm:left-8 text-accent/10 select-none pointer-events-none">
-            <MessageSquare className="w-12 h-12 sm:w-16 sm:h-16 rotate-180 fill-current" />
+    <section
+      className="tone-light relative overflow-hidden border-t border-champagne/15 bg-espresso py-20 text-ivory sm:py-28 lg:py-32"
+      aria-label="Patient reviews"
+    >
+      {/* Heading */}
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12">
+        <div>
+          <div className="flex gap-1 text-champagne" role="img" aria-label="5 out of 5 stars">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} aria-hidden className="h-4 w-4 fill-current" />
+            ))}
           </div>
-
-          {/* Testimonial Active Slide */}
-          <div className="min-h-[160px] sm:min-h-[180px] flex flex-col justify-between space-y-5 sm:space-y-6 relative z-10 transition-all duration-500 ease-in-out">
-            <div className="space-y-3 sm:space-y-4">
-              
-              {/* Stars & Reviews badge */}
-              <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-                <div className="flex text-amber-500 gap-0.5">
-                  {Array.from({ length: patientReviews[currentIndex].rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current" />
-                  ))}
-                </div>
-                <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-black text-accent bg-[#F8F3EB] dark:bg-[#2D2118] px-2.5 py-0.5 rounded-full border border-accent/20">
-                  {patientReviews[currentIndex].reviewsCount}
-                </span>
-              </div>
-
-              {/* Review Text */}
-              <p className="text-sm sm:text-base md:text-lg leading-relaxed text-foreground font-serif italic font-medium pt-1 select-text">
-                "{patientReviews[currentIndex].text}"
-              </p>
-            </div>
-
-            {/* Author info footer row */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-4 sm:pt-6 border-t border-border/50 font-sans">
-              <div className="flex items-center gap-3">
-                {/* Initial Avatar */}
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#4A3428] text-accent font-black text-xs sm:text-sm flex items-center justify-center font-serif shadow-sm shrink-0">
-                  {patientReviews[currentIndex].name.charAt(0)}
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-black text-foreground">{patientReviews[currentIndex].name}</h4>
-                  <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase font-semibold tracking-wider mt-0.5">Verified Google Reviewer</p>
-                </div>
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-semibold text-accent uppercase tracking-wider">{patientReviews[currentIndex].date}</span>
-            </div>
-
-          </div>
-
-          {/* Slider Arrow Buttons (inside on mobile, translated out on desktop) */}
-          <button
-            onClick={prevSlide}
-            className="absolute left-2 sm:left-4 md:-left-6 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-border bg-background/90 hover:bg-secondary/15 flex items-center justify-center text-foreground hover:text-accent shadow-md transition-all cursor-pointer z-20 active:scale-95"
-            title="Previous Review"
-            aria-label="Previous Review"
-          >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="absolute right-2 sm:right-4 md:-right-6 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-border bg-background/90 hover:bg-secondary/15 flex items-center justify-center text-foreground hover:text-accent shadow-md transition-all cursor-pointer z-20 active:scale-95"
-            title="Next Review"
-            aria-label="Next Review"
-          >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
-
+          <h2 className="display-tight mt-5 font-serif text-[2.25rem] font-medium text-ivory sm:text-[2.75rem] lg:text-[3.4rem]">
+            What our patients say
+          </h2>
+          <p className="mt-5 max-w-[30rem] text-base leading-[1.75] text-parchment">
+            Reviews left by patients of Dr. Ajila Theresita on Google.
+          </p>
         </div>
 
-        {/* Carousel Slide Indicators / Dots */}
-        <div className="flex justify-center items-center gap-2 mt-6 sm:mt-8">
-          {patientReviews.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                index === currentIndex ? 'w-6 bg-accent' : 'w-2 bg-[#4A3428]/35 dark:bg-white/20 hover:bg-[#4A3428]/60'
-              }`}
-              title={`Jump to review ${index + 1}`}
-              aria-label={`Jump to review ${index + 1}`}
-            />
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-pressed={paused}
+          className="inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-full border border-champagne/50 px-5 py-3 text-sm font-medium text-ivory transition-colors hover:border-champagne hover:bg-champagne/10"
+        >
+          {paused ? <Play aria-hidden className="h-4 w-4 text-champagne" /> : <Pause aria-hidden className="h-4 w-4 text-champagne" />}
+          {paused ? 'Play reviews' : 'Pause reviews'}
+        </button>
+      </div>
+
+      {/* Auto-scrolling ribbon */}
+      <div className="marquee mt-14 sm:mt-16" data-paused={paused}>
+        <div className="marquee-track">
+          {copies.map((copy) => (
+            <ul
+              key={copy}
+              className={`flex shrink-0 gap-5 pr-5 sm:gap-6 sm:pr-6 ${copy === 1 ? 'marquee-dup' : ''}`}
+              aria-hidden={copy === 1 ? true : undefined}
+            >
+              {patientReviews.map((review) => (
+                <li key={`${copy}-${review.id}`} className="flex">
+                  <figure className="flex w-[19rem] flex-col justify-between rounded-[6px] border border-champagne/20 bg-mocha p-7 transition-colors duration-300 hover:border-champagne/50 sm:w-[24rem] sm:p-8">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex gap-1 text-champagne" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                          {Array.from({ length: review.rating }).map((_, i) => (
+                            <Star key={i} aria-hidden className="h-3.5 w-3.5 fill-current" />
+                          ))}
+                        </div>
+                        <Quote aria-hidden className="h-7 w-7 text-champagne/30" />
+                      </div>
+                      <blockquote className="mt-5">
+                        <p className="font-serif text-[1.15rem] leading-[1.6] text-ivory sm:text-[1.25rem]">
+                          {review.text}
+                        </p>
+                      </blockquote>
+                    </div>
+                    <figcaption className="mt-7 flex items-center gap-3.5 border-t border-champagne/20 pt-5">
+                      <span
+                        aria-hidden
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-champagne/40 bg-espresso font-serif text-base text-champagne"
+                      >
+                        {review.name.charAt(0)}
+                      </span>
+                      <span>
+                        <span className="block text-[0.95rem] font-medium text-ivory">{review.name}</span>
+                        <span className="block text-[0.8rem] text-parchment">Google review, {review.date}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           ))}
         </div>
-
       </div>
     </section>
   );

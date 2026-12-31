@@ -1,103 +1,110 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { rateLimit, clientIp } from '@/lib/rate-limit';
+
+// Remove control characters (keeps newlines in the message) and trim.
+const clean = (v: unknown, keepNewlines = false) => {
+  if (typeof v !== 'string') return '';
+  const pattern = keepNewlines ? /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g;
+  return v.replace(pattern, keepNewlines ? '' : ' ').trim();
+};
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
   try {
-    const data = await request.json();
+    // Abuse protection: at most 5 enquiries per IP every 10 minutes.
+    const limit = rateLimit(`enquiry:${clientIp(request)}`, 5, 10 * 60 * 1000);
+    if (!limit.ok) {
+      return NextResponse.json(
+        { error: 'Too many messages sent. Please wait a few minutes, or call the clinic.' },
+        { status: 429, headers: { 'Retry-After': String(limit.retryAfterSec) } },
+      );
+    }
 
-    // Server-side validation
+    const raw = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
+    }
+
+    // Honeypot: bots that fill the hidden field get a normal-looking reply, nothing is saved.
+    if (clean(raw.website)) {
+      return NextResponse.json({ success: true, message: 'Enquiry submitted successfully', enquiryId: '' }, { status: 201 });
+    }
+
+    const data = {
+      name: clean(raw.name).replace(/\s+/g, ' '),
+      phone: clean(raw.phone),
+      email: clean(raw.email).toLowerCase(),
+      subject: clean(raw.subject).replace(/\s+/g, ' '),
+      message: clean(raw.message, true),
+    };
+
     if (!data.name || !data.phone || !data.email || !data.subject || !data.message) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Please fill in all required fields.' }, { status: 400 });
     }
-
-    // Phone format validation (simple 10-digit check)
-    const phoneClean = data.phone.replace(/\D/g, '');
-    if (phoneClean.length < 10) {
-      return NextResponse.json(
-        { error: 'Please enter a valid 10-digit mobile number' },
-        { status: 400 }
-      );
+    if (data.name.length > 100 || data.name.length < 2 || !/\p{L}/u.test(data.name) || /[<>{}]/.test(data.name)) {
+      return NextResponse.json({ error: 'Please enter your full name.' }, { status: 400 });
     }
-
-    // Email format validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(data.email)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid email address' },
-        { status: 400 }
-      );
+    const phoneDigits = data.phone.replace(/\D/g, '');
+    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+      return NextResponse.json({ error: 'Please enter a valid 10-digit mobile number.' }, { status: 400 });
+    }
+    if (data.email.length > 200 || !EMAIL_RE.test(data.email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    }
+    if (data.subject.length > 150) {
+      return NextResponse.json({ error: 'Subject is too long (max 150 characters).' }, { status: 400 });
+    }
+    if (data.message.length > 3000) {
+      return NextResponse.json({ error: 'Message is too long (max 3000 characters).' }, { status: 400 });
     }
 
     const currentYear = new Date().getFullYear();
+    const prefix = `ENQ-${currentYear}-`;
     let enquiryId = '';
     let enquiry = null;
-    let retries = 0;
-    const maxRetries = 10;
 
-    // Concurrency handling for sequential enquiry IDs
-    while (retries < maxRetries) {
+    // Sequential IDs from the highest existing number (not the row count, which
+    // drops after deletions and would collide). Retries cover concurrent submits.
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const last = await prisma.enquiry.findFirst({
+        where: { enquiryId: { startsWith: prefix } },
+        orderBy: { enquiryId: 'desc' },
+        select: { enquiryId: true },
+      });
+      const lastNum = last ? Number(last.enquiryId.slice(prefix.length)) || 0 : 0;
+      enquiryId = `${prefix}${String(lastNum + 1 + attempt).padStart(4, '0')}`;
       try {
-        const count = await prisma.enquiry.count({
-          where: {
-            enquiryId: {
-              startsWith: `ENQ-${currentYear}-`,
-            },
-          },
-        });
-        
-        enquiryId = `ENQ-${currentYear}-${String(count + 1 + retries).padStart(4, '0')}`;
-
-        // Attempt to write to database
         enquiry = await prisma.enquiry.create({
-          data: {
-            enquiryId,
-            name: data.name.trim(),
-            phone: data.phone.trim(),
-            email: data.email.trim().toLowerCase(),
-            subject: data.subject.trim(),
-            message: data.message.trim(),
-            status: 'New',
-          },
+          data: { enquiryId, ...data, status: 'New' },
         });
-        // Dispatch admin notification
-        await prisma.notification.create({
-          data: {
-            type: 'ENQUIRY_NEW',
-            description: `New contact enquiry received from ${enquiry.name}`,
-            referenceId: enquiry.id,
-            referenceType: 'ENQUIRY',
-          },
-        });
-        break; // Success, exit retry loop
-      } catch (err: any) {
-        // P2002 is Prisma's unique constraint violation error code
-        if (err.code === 'P2002' && retries < maxRetries - 1) {
-          retries++;
-          continue;
-        }
-        throw err; // Re-throw if other error or retries exhausted
+        break;
+      } catch (err: unknown) {
+        if ((err as { code?: string }).code === 'P2002' && attempt < 9) continue;
+        throw err;
       }
     }
+    if (!enquiry) throw new Error('Could not allocate an enquiry ID');
 
-    console.log('[Fiji Dental API] Contact enquiry successfully persisted:', enquiryId);
+    // Admin bell notification. A failure here must not tell the visitor their
+    // message was lost: it is already saved.
+    try {
+      await prisma.notification.create({
+        data: {
+          type: 'ENQUIRY_NEW',
+          description: `New contact enquiry received from ${enquiry.name}`,
+          referenceId: enquiry.id,
+          referenceType: 'ENQUIRY',
+        },
+      });
+    } catch (err) {
+      console.error('[Enquiry API] Notification create failed:', err);
+    }
 
-    return NextResponse.json(
-      { 
-        success: true, 
-        message: 'Enquiry submitted successfully', 
-        enquiryId,
-        enquiry
-      },
-      { status: 201 }
-    );
+    return NextResponse.json({ success: true, message: 'Enquiry submitted successfully', enquiryId }, { status: 201 });
   } catch (error) {
-    console.error('[Fiji Dental API] Error processing contact enquiry:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    console.error('[Enquiry API] Error processing contact enquiry:', error);
+    return NextResponse.json({ error: 'Something went wrong. Please try again or call the clinic.' }, { status: 500 });
   }
 }

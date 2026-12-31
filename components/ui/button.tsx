@@ -15,13 +15,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           "inline-flex items-center justify-center rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer duration-200",
           {
-            "bg-[#4A3428] text-[#FFF8F0] hover:bg-[#36241a] shadow-md shadow-[#4A3428]/15 hover:shadow-lg hover:shadow-[#4A3428]/25": variant === 'default',
+            "bg-[#D6AD63] text-[#2B1A12] hover:bg-[#E8C77E] font-bold shadow-md shadow-[#D6AD63]/20 hover:shadow-lg hover:shadow-[#D6AD63]/30": variant === 'default',
             "bg-destructive text-destructive-foreground hover:bg-destructive/90": variant === 'destructive',
-            "border-2 border-[#E7D8C9] bg-white/90 text-[#2D2118] hover:bg-[#F8F3EB] hover:border-[#C9A66B] hover:text-[#2D2118] shadow-xs": variant === 'outline',
-            "bg-[#F8F3EB] text-[#2D2118] border border-[#E7D8C9] hover:bg-[#E7D8C9] hover:text-[#2D2118]": variant === 'secondary',
-            "hover:bg-[#F8F3EB] hover:text-[#2D2118]": variant === 'ghost',
-            "text-[#C9A66B] underline-offset-4 hover:underline p-0 h-auto": variant === 'link',
-            "bg-gradient-to-br from-[#4A3428] via-[#5C4335] to-[#6B4F3F] text-[#FFF8F0] border border-[#C9A66B]/25 hover:from-[#36241a] hover:to-[#4e3629] shadow-lg shadow-black/10 hover:shadow-xl": variant === 'premium',
+            "border-2 border-[#9A7545] bg-transparent text-[#FFF8ED] hover:bg-[#D6AD63] hover:border-[#D6AD63] hover:text-[#2B1A12] shadow-xs": variant === 'outline',
+            "bg-[#4A3021] text-[#FFF8ED] border border-[#9A7545] hover:bg-[#4A3021] hover:text-[#FFF8ED]": variant === 'secondary',
+            "hover:bg-[#4A3021] hover:text-[#D6AD63] text-[#FFF8ED]": variant === 'ghost',
+            "text-[#D6AD63] underline-offset-4 hover:underline p-0 h-auto": variant === 'link',
+            "bg-gradient-to-br from-[#D6AD63] via-[#E8C77E] to-[#D6AD63] text-[#2B1A12] font-bold border border-[#D6AD63]/40 hover:brightness-105 shadow-lg shadow-[#D6AD63]/20 hover:shadow-xl": variant === 'premium',
           },
           {
             "h-10 px-5 py-2": size === 'default',

@@ -1,13 +1,13 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { CalendarCheck2, Check } from 'lucide-react';
 import { services } from '@/lib/db';
-import { Button } from '@/components/ui/button';
 import { JsonLd } from '@/components/shared/json-ld';
 import { FaqAccordion } from '@/components/shared/faq-accordion';
-import * as Icons from 'lucide-react';
 import { TreatmentIcon } from '@/components/shared/treatment-icon';
 
 interface Props {
@@ -25,13 +25,60 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
 
-  return {
-    title: `${service.title} | Fiji Dental Care Hosur`,
+  return pageMetadata({
+    title: `${service.title} in Hosur`,
     description: service.overview,
-    alternates: {
-      canonical: `https://fijidentalcare.in/services/${service.slug}`,
-    }
-  };
+    path: `/services/${service.slug}`,
+  });
+}
+
+/* Shared recipes — same system as the homepage */
+const container = 'mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12';
+const sectionY = 'py-20 sm:py-24 lg:py-28';
+const h2 = 'display-tight font-serif font-medium text-ivory text-[2.1rem] sm:text-[2.6rem] lg:text-[3rem]';
+const body = 'text-base leading-[1.8] text-parchment';
+const btnGold =
+  'inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne px-8 py-4 text-[0.95rem] font-semibold tracking-wide text-deep shadow-[0_10px_30px_-12px_rgba(216,184,117,0.55)] transition-colors duration-300 hover:bg-[#E8C77E]';
+
+/** Small section label: a gold hairline and sentence-case champagne text. */
+function Label({ children, center = false }: { children: React.ReactNode; center?: boolean }) {
+  return (
+    <p className={`flex items-center gap-3 text-sm font-medium text-champagne ${center ? 'justify-center' : ''}`}>
+      <span aria-hidden className="h-px w-8 bg-champagne/70" />
+      {children}
+      {center && <span aria-hidden className="h-px w-8 bg-champagne/70" />}
+    </p>
+  );
+}
+
+/** Photo with an offset gold frame behind it. */
+function FramedImage({
+  src,
+  alt,
+  sizes,
+  offset = 'right',
+  position,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  offset?: 'left' | 'right';
+  position?: string;
+}) {
+  return (
+    <div className="relative">
+      <div
+        aria-hidden
+        className={`absolute top-4 h-full w-full rounded-[6px] border border-champagne/40 sm:top-5 ${
+          offset === 'right' ? 'left-4 sm:left-5' : '-left-4 sm:-left-5'
+        }`}
+      />
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-mocha shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+        {/* slight scale trims the thin borders baked into some clinical photos */}
+        <Image src={src} alt={alt} fill sizes={sizes} className="scale-[1.05] object-cover" style={{ objectPosition: position }} />
+      </div>
+    </div>
+  );
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
@@ -59,245 +106,180 @@ export default async function ServiceDetailPage({ params }: Props) {
       <JsonLd type="BreadcrumbList" data={breadcrumbData} />
       <JsonLd type="FAQPage" data={faqSchemaData} />
 
-      <article className="bg-[#FFF8F0] dark:bg-[#1A120B] min-h-screen font-sans text-foreground relative overflow-hidden">
-        
-        {/* Soft Background Gradients */}
-        <div className="absolute top-0 right-0 w-[50%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,166,107,0.06),transparent_60%)] pointer-events-none" />
-        <div className="absolute top-[40%] left-[-20%] w-[60%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(74,52,40,0.05),transparent_60%)] pointer-events-none" />
+      <article className="lux-page relative overflow-x-clip bg-espresso font-sans text-ivory">
 
-        {/* 1. Hero Banner */}
-        <section className="py-20 md:py-32 bg-[#F8F3EB]/50 dark:bg-[#2D2118]/15 border-b border-border relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-              
-              {/* Hero Left Column */}
-              <div className="lg:col-span-7 space-y-6 text-left">
-                <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/15 px-3.5 py-1.5 rounded-full border border-accent/20 inline-block font-sans">
-                  Specialist Treatment
+        {/* 1. Hero */}
+        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#2B1A12_0%,#3A2519_55%,#2F1D14_100%)]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-40 top-0 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(216,184,117,0.10),transparent_65%)]"
+          />
+          <div className={`${container} relative grid items-center gap-16 pb-20 pt-16 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-12 lg:pb-28 lg:pt-24`}>
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-champagne/40 bg-mocha text-champagne">
+                  <TreatmentIcon slug={service.slug} className="h-6 w-6" />
                 </span>
-                
-                <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
-                  <TreatmentIcon slug={service.slug} className="w-6 h-6" />
-                </div>
-
-                <h1 className="text-4xl md:text-6xl font-extrabold text-foreground font-serif leading-tight tracking-tight">
-                  {service.title}
-                </h1>
-
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-xl">
-                  {service.overview}
-                </p>
-
-                <div className="pt-2">
-                  <Link href="/appointment">
-                    <Button variant="premium" className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] border border-[#C9A66B]/30 hover:bg-[#6B4F3F] hover:text-white font-bold shadow-xl shadow-black/10 px-8 py-6 rounded-2xl btn-magnetic transition-all duration-300">
-                      Book a Consultation
-                    </Button>
-                  </Link>
-                </div>
+                <span className="text-sm font-medium text-champagne">Specialist Treatment</span>
               </div>
 
-              {/* Hero Right Column (Main Hero Image) */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-md aspect-[4/3] rounded-3xl overflow-hidden relative shadow-2xl border border-accent/25 bg-[#F8F3EB] dark:bg-[#2D2118] p-[1px] group">
-                  <div className="absolute inset-0 w-full h-full rounded-[23px] overflow-hidden">
-                    <Image 
-                      src={service.heroImage} 
-                      alt={service.title} 
-                      fill
-                      sizes="(max-w-768px) 100vw, 450px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-103"
-                      priority
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
-                  </div>
+              <h1 className="display-tight mt-8 font-serif text-[2.9rem] font-medium text-ivory sm:text-[4rem] lg:text-[4.8rem]">
+                {service.title}
+              </h1>
+
+              <span aria-hidden className="mt-8 block h-px w-24 bg-champagne" />
+
+              <p className={`${body} mt-8 max-w-xl sm:text-[1.05rem]`}>
+                {service.overview}
+              </p>
+
+              <div className="mt-10">
+                <Link href="/appointment" className={btnGold}>
+                  <CalendarCheck2 className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                  Book a Consultation
+                </Link>
+              </div>
+            </div>
+
+            <div className="mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:col-span-5 lg:max-w-none">
+              <div className="arch-outline">
+                <div className="arch relative aspect-[4/5] overflow-hidden bg-mocha shadow-[0_40px_80px_-30px_rgba(0,0,0,0.85)]">
+                  <Image
+                    src={service.heroImage}
+                    alt={service.title}
+                    fill
+                    style={{ objectPosition: service.heroImagePosition }}
+                    sizes="(max-width: 1024px) 26rem, 40vw"
+                    className="object-cover"
+                    priority
+                  />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#2B1A12]/40 via-transparent to-transparent" />
                 </div>
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* 2. Overview Section */}
-        <section className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center border-b border-border/40">
-          <div className="space-y-4">
-            <span className="text-[10px] font-bold tracking-widest text-accent uppercase">
-              Overview
-            </span>
-            <blockquote className="text-lg md:text-2xl font-serif text-[#6B4F3F] dark:text-[#E7D8C9] leading-relaxed italic max-w-3xl mx-auto">
-              "{service.overview}"
+        {/* 2. Overview */}
+        <section className={`${sectionY} border-y border-champagne/15 tone-light bg-espresso`}>
+          <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+            <Label center>Overview</Label>
+            <blockquote className="mt-10 font-serif text-[1.5rem] italic leading-[1.5] text-ivory sm:text-[1.9rem] lg:text-[2.15rem]">
+              <span aria-hidden className="mr-1 font-serif text-champagne">&ldquo;</span>
+              {service.overview}
+              <span aria-hidden className="ml-1 font-serif text-champagne">&rdquo;</span>
             </blockquote>
           </div>
         </section>
 
-        {/* 3. Body Content (Treatment Details) */}
-        <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/40">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
-            {/* Body Text */}
-            <div className="lg:col-span-7 space-y-6">
-              <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/10 px-3 py-1 rounded-full inline-block font-sans">
-                Body Content
-              </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-foreground font-serif">
-                Procedural & Clinical Details
-              </h2>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-sans">
-                {service.bodyCopy}
-              </p>
+        {/* 3. Procedural & clinical details */}
+        <section className={sectionY}>
+          <div className={`${container} grid items-center gap-16 lg:grid-cols-12 lg:gap-20`}>
+            <div className="lg:col-span-6 lg:pr-4">
+              <FramedImage
+                src={service.bodyImage}
+                alt="Procedure detail"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                offset="right"
+              />
             </div>
-
-            {/* Body Image */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-md aspect-[4/3] rounded-3xl overflow-hidden relative shadow-xl border border-border bg-[#F8F3EB] dark:bg-[#2D2118] p-[1px] group">
-                <div className="absolute inset-0 w-full h-full rounded-[23px] overflow-hidden">
-                  <Image 
-                    src={service.bodyImage} 
-                    alt="Procedure detail" 
-                    fill
-                    sizes="(max-w-768px) 100vw, 400px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-103"
-                  />
-                </div>
-              </div>
+            <div className="lg:col-span-6">
+              <Label>Body Content</Label>
+              <h2 className={`${h2} mt-6`}>Procedural &amp; Clinical Details</h2>
+              <p className={`${body} mt-8 max-w-xl`}>{service.bodyCopy}</p>
             </div>
-
           </div>
         </section>
 
-        {/* 4. What We Offer */}
-        <section className="py-20 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 border-b border-border/40 relative">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16 space-y-3">
-              <span className="text-[10px] font-bold tracking-widest text-accent uppercase">
-                What We Offer
-              </span>
-              <h2 className="text-3xl font-extrabold text-foreground font-serif">
-                Specific Inclusions
-              </h2>
+        {/* 4. What we offer */}
+        <section className={`${sectionY} border-y border-champagne/15 tone-light bg-espresso`}>
+          <div className={`${container} grid gap-12 lg:grid-cols-12 lg:gap-20`}>
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-36">
+                <Label>What We Offer</Label>
+                <h2 className={`${h2} mt-6`}>Specific Inclusions</h2>
+              </div>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto font-sans">
-              {service.whatWeOffer.map((offer, idx) => (
-                <div 
-                  key={idx}
-                  className="p-5 rounded-2xl border border-border bg-[#FFF8F0]/90 dark:bg-[#2D2118]/25 flex items-start gap-4 hover:border-accent/30 transition-all duration-300 shadow-sm"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent shrink-0">
-                    <Icons.Check className="w-4 h-4" />
-                  </div>
-                  <p className="text-xs md:text-sm font-bold text-foreground leading-relaxed pt-1">{offer}</p>
-                </div>
+            <ul className="border-t border-champagne/20 lg:col-span-7">
+              {service.whatWeOffer.map((offer) => (
+                <li key={offer} className="flex items-start gap-5 border-b border-champagne/20 py-6">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-champagne/40 bg-mocha text-champagne">
+                    <Check className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <span className="font-serif text-[1.2rem] leading-snug text-ivory sm:text-[1.35rem]">{offer}</span>
+                </li>
               ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 5–6. Who it's for · Why choose Fiji Dental Care */}
+        <section className={sectionY}>
+          <div className={`${container} grid gap-14 md:grid-cols-2 md:gap-8 lg:gap-12`}>
+            <div className="flex flex-col">
+              <FramedImage
+                src={service.whoItsForImage}
+                position={service.whoItsForImagePosition}
+                alt="Treatment candidates"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                offset="right"
+              />
+              <div className="mt-12">
+                <h2 className="display-tight font-serif text-[1.9rem] font-medium text-ivory sm:text-[2.3rem]">Who It&apos;s For</h2>
+                <span aria-hidden className="mt-5 block h-px w-12 bg-champagne" />
+                <p className={`${body} mt-5 max-w-lg`}>{service.whoItsFor}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col md:mt-24">
+              <FramedImage
+                src={service.whyChooseImage}
+                position={service.whyChooseImagePosition}
+                alt="Our clinical standard"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                offset="left"
+              />
+              <div className="mt-12">
+                <h2 className="display-tight font-serif text-[1.9rem] font-medium text-champagne sm:text-[2.3rem]">Why Choose Fiji Dental Care</h2>
+                <span aria-hidden className="mt-5 block h-px w-12 bg-champagne" />
+                <p className={`${body} mt-5 max-w-lg`}>{service.whyChooseUs}</p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 5. Who It's For */}
-        <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/40">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
-            {/* Who Image (Left Side) */}
-            <div className="lg:col-span-5 flex justify-center order-last lg:order-first">
-              <div className="w-full max-w-md aspect-[4/3] rounded-3xl overflow-hidden relative shadow-xl border border-border bg-[#F8F3EB] dark:bg-[#2D2118] p-[1px] group">
-                <div className="absolute inset-0 w-full h-full rounded-[23px] overflow-hidden">
-                  <Image 
-                    src={service.whoItsForImage} 
-                    alt="Treatment candidates" 
-                    fill
-                    sizes="(max-w-768px) 100vw, 400px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-103"
-                  />
-                </div>
+        {/* 7. FAQ */}
+        <section className={`${sectionY} border-t border-champagne/15 tone-light bg-espresso`}>
+          <div className={`${container} grid gap-12 lg:grid-cols-12 lg:gap-20`}>
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-36">
+                <Label>FAQ Accordion</Label>
+                <h2 className={`${h2} mt-6`}>Frequently Asked Questions</h2>
               </div>
             </div>
-
-            {/* Who Text (Right Side) */}
-            <div className="lg:col-span-7 p-8 md:p-10 rounded-[32px] border border-border bg-[#F8F3EB]/50 dark:bg-[#2D2118]/25 space-y-4 relative overflow-hidden shadow-sm">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl pointer-events-none" />
-              
-              <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/10 px-3 py-1 rounded-full inline-block font-sans">
-                Who It's For
-              </span>
-              <h3 className="text-2xl font-bold text-foreground font-serif">Who It's For</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed font-sans">
-                {service.whoItsFor}
-              </p>
-            </div>
-
-          </div>
-        </section>
-
-        {/* 6. Why Choose Fiji Dental Care */}
-        <section className="py-20 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 border-b border-border/40">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-              
-              {/* Why Text */}
-              <div className="lg:col-span-7 p-8 md:p-10 rounded-[32px] border border-accent/25 bg-[#F8F3EB]/70 dark:bg-[#2D2118]/20 space-y-4 relative overflow-hidden shadow-sm">
-                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-accent/50 via-accent to-accent/50" />
-                
-                <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/10 px-3 py-1 rounded-full inline-block font-sans">
-                  Why Choose Fiji Dental Care
-                </span>
-                <h3 className="text-2xl font-bold text-foreground font-serif flex items-center gap-2">
-                  <Icons.Award className="w-5 h-5 text-accent" />
-                  <span>Why Choose Fiji Dental Care</span>
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-sans">
-                  {service.whyChooseUs}
-                </p>
-              </div>
-
-              {/* Why Image */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-md aspect-[4/3] rounded-3xl overflow-hidden relative shadow-xl border border-border bg-[#F8F3EB] dark:bg-[#2D2118] p-[1px] group">
-                  <div className="absolute inset-0 w-full h-full rounded-[23px] overflow-hidden">
-                    <Image 
-                      src={service.whyChooseImage} 
-                      alt="Our clinical standard" 
-                      fill
-                      sizes="(max-w-768px) 100vw, 400px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-103"
-                    />
-                  </div>
-                </div>
-              </div>
-
+            <div className="lg:col-span-8">
+              <FaqAccordion faqs={service.faqs} />
             </div>
           </div>
-        </section>
-
-        {/* 7. FAQ Accordion */}
-        <section className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 space-y-3">
-            <span className="text-[10px] font-bold tracking-widest text-accent uppercase">
-              FAQ Accordion
-            </span>
-            <h2 className="text-3xl font-extrabold text-foreground font-serif">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <FaqAccordion faqs={service.faqs} />
         </section>
 
         {/* 8. Closing CTA */}
-        <section className="py-20 bg-[#2D2118] text-white border-t border-[#4A3428] relative overflow-hidden text-center">
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(201,166,107,0.06)_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] pointer-events-none" />
-          
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
-            <h2 className="text-3xl md:text-5xl font-extrabold font-serif leading-tight">
+        <section className="relative overflow-hidden border-t border-champagne/25 bg-espresso">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(216,184,117,0.14),transparent_65%)]"
+          />
+          <div className="relative mx-auto max-w-3xl px-5 py-24 text-center sm:px-8 sm:py-28">
+            <h2 className="display-tight font-serif text-[2.3rem] font-medium text-champagne sm:text-[3.2rem]">
               Not Sure Which Treatment You Need?
             </h2>
-            <p className="text-sm md:text-base text-[#E7D8C9]/70 max-w-xl mx-auto font-sans leading-relaxed">
-              Book a consultation with Dr. Ajila Theresita, and we'll help you find the right treatment plan for your smile.
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-parchment sm:text-lg">
+              Book a consultation with Dr. Ajila Theresita, and we&apos;ll help you find the right treatment plan for your smile.
             </p>
-            <div className="pt-4 font-sans">
-              <Link href="/appointment">
-                <Button className="bg-accent hover:bg-accent/90 text-primary-foreground font-bold btn-magnetic shadow-lg shadow-accent/20 px-8 py-6 rounded-2xl transition-all duration-300">
-                  Book a Consultation
-                </Button>
+            <div className="mt-10 flex justify-center">
+              <Link href="/appointment" className={btnGold}>
+                <CalendarCheck2 className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                Book a Consultation
               </Link>
             </div>
           </div>

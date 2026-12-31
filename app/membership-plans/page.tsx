@@ -8,15 +8,10 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, ChevronDown, Award, DollarSign, Users, FileText, PhoneCall, Info, User, Heart, Crown, Check, Minus, Star, ArrowRight, X, Loader2, Sparkles } from 'lucide-react';
 import { useCmsContent } from '@/hooks/use-cms-content';
-
-const fallbackMembership = {
-  title: 'Quality Dental Care, Made Affordable and Predictable',
-  subtitle: 'Membership Plans',
-  description: 'At Fiji Dental Care, we believe consistent dental care shouldn\'t come with financial surprises. Our membership plans are designed to make routine and advanced treatments more affordable — with transparent, tiered benefits for individuals, families, and seniors.'
-};
+import { membershipDefaults } from '@/lib/cms-schema';
 
 export default function MembershipPlansPage() {
-  const content = useCmsContent('membership', fallbackMembership);
+  const content = useCmsContent('membership', membershipDefaults);
   const [activeFaqIdx, setActiveFaqIdx] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<'individual' | 'family' | 'senior'>('individual');
   const [isRecommendModalOpen, setIsRecommendModalOpen] = useState(false);
@@ -288,14 +283,14 @@ export default function MembershipPlansPage() {
     <>
       <JsonLd type="BreadcrumbList" data={breadcrumbData} />
 
-      <article className="bg-[#FFF8F0] dark:bg-[#1A120B] min-h-screen font-sans text-foreground overflow-hidden relative">
+      <article className="bg-[#3A2519] dark:bg-[#2B1A12] min-h-screen font-sans text-foreground overflow-hidden relative">
         
         {/* Soft Background Gradients */}
         <div className="absolute top-[5%] left-[-15%] w-[50%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,166,107,0.06),transparent_60%)] pointer-events-none" />
         <div className="absolute top-[45%] right-[-20%] w-[60%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(74,52,40,0.05),transparent_60%)] pointer-events-none" />
 
         {/* 1. Page Header / Banner */}
-        <section className="py-20 md:py-32 bg-[#F8F3EB]/55 dark:bg-[#2D2118]/15 border-b border-border relative text-center">
+        <section className="py-20 md:py-32 bg-[#4A3021]/55 dark:bg-[#2B1A12]/15 border-b border-border relative text-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <span className="text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/15 px-4 py-1.5 rounded-full border border-accent/20 inline-block">
               {content.subtitle}
@@ -308,7 +303,7 @@ export default function MembershipPlansPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-4">
               <a href="#compare-plans-section">
-                <Button variant="premium" className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] border border-[#C9A66B]/30 hover:bg-[#6B4F3F] hover:text-white font-bold shadow-xl shadow-black/10 px-8 py-6 rounded-2xl btn-magnetic transition-all duration-300">
+                <Button variant="premium" className="bg-[#D6AD63] text-[#2B1A12] dark:bg-[#3A2519] dark:text-[#D6AD63] border border-[#D6AD63]/30 hover:bg-[#E8C77E] hover:text-[#2B1A12] font-bold shadow-xl shadow-black/10 px-8 py-6 rounded-2xl btn-magnetic transition-all duration-300">
                   Compare Plans
                 </Button>
               </a>
@@ -322,6 +317,7 @@ export default function MembershipPlansPage() {
         </section>
 
         {/* 2. Why Become a Member? */}
+        <div className="tone-light">
         <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/40">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
@@ -350,7 +346,7 @@ export default function MembershipPlansPage() {
                   return (
                     <motion.div 
                       key={i}
-                      className="p-6 rounded-[28px] border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 shadow-sm hover:border-accent/30 transition-all duration-300 flex flex-col justify-between gap-4"
+                      className="p-6 rounded-[28px] border border-border bg-[#4A3021]/70 dark:bg-[#2B1A12]/35 shadow-sm hover:border-accent/30 transition-all duration-300 flex flex-col justify-between gap-4"
                       initial="hidden"
                       whileInView="visible"
                       viewport={{ once: true, margin: "-100px" }}
@@ -371,6 +367,7 @@ export default function MembershipPlansPage() {
 
           </div>
         </section>
+        </div>
 
         {/* 3. Our Membership Categories */}
         <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/40">
@@ -397,7 +394,7 @@ export default function MembershipPlansPage() {
                     setActiveTab(tabMap[i]);
                     document.getElementById('compare-plans-section')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="p-8 rounded-[32px] border border-border bg-[#F8F3EB]/40 dark:bg-[#2D2118]/25 flex flex-col justify-between hover:border-accent/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative shadow-sm cursor-pointer"
+                  className="p-8 rounded-[32px] border border-border bg-[#2B1A12]/60 dark:bg-[#2B1A12]/35 flex flex-col justify-between hover:border-accent/30 hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative shadow-sm cursor-pointer"
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: "-100px" }}
@@ -419,7 +416,7 @@ export default function MembershipPlansPage() {
         </section>
 
         {/* 4. Membership Tiers */}
-        <section className="py-20 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 border-b border-border/40 relative">
+        <section className="py-20 tone-light border-b border-border/40 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div className="text-center mb-16 space-y-3">
@@ -443,14 +440,14 @@ export default function MembershipPlansPage() {
                     onClick={() => {
                       document.getElementById('compare-plans-section')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`p-6 sm:p-8 rounded-[28px] sm:rounded-[32px] border bg-[#FFF8F0]/90 dark:bg-[#2D2118]/30 text-center space-y-5 sm:space-y-6 transition-all duration-300 relative shadow-md cursor-pointer hover:shadow-lg hover:-translate-y-1 ${t.popular ? 'border-accent ring-2 ring-accent/20 md:scale-[1.02]' : 'border-border'}`}
+                    className={`p-6 sm:p-8 rounded-[28px] sm:rounded-[32px] border bg-[#3A2519]/90 dark:bg-[#2B1A12]/40 text-center space-y-5 sm:space-y-6 transition-all duration-300 relative shadow-md cursor-pointer hover:shadow-lg hover:-translate-y-1 ${t.popular ? 'border-accent ring-2 ring-accent/20 md:scale-[1.02]' : 'border-border'}`}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
                     variants={fadeInVariants}
                   >
                     {t.popular && (
-                      <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[9px] font-bold tracking-widest text-accent uppercase bg-[#FFF8F0] dark:bg-[#2D2118] px-3.5 py-1 rounded-full border border-accent">
+                      <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[9px] font-bold tracking-widest text-accent uppercase bg-[#3A2519] dark:bg-[#2B1A12] px-3.5 py-1 rounded-full border border-accent">
                         Popular Choice
                       </span>
                     )}
@@ -478,7 +475,7 @@ export default function MembershipPlansPage() {
             </div>
 
             {/* Inclusions note exactly as requested */}
-            <div className="mt-8 sm:mt-10 p-4 sm:p-5 bg-[#FFF8F0] dark:bg-[#2D2118]/35 border border-accent/20 rounded-2xl max-w-2xl mx-auto flex items-start gap-3.5 shadow-sm">
+            <div className="mt-8 sm:mt-10 p-4 sm:p-5 bg-[#3A2519] dark:bg-[#2B1A12]/35 border border-accent/20 rounded-2xl max-w-2xl mx-auto flex items-start gap-3.5 shadow-sm">
               <Info className="w-5 h-5 text-accent shrink-0 mt-0.5" />
               <p className="text-[10px] sm:text-[11px] text-muted-foreground italic leading-relaxed">
                 (Note: Complimentary check-ups and cleanings are included in active membership plans. Speak with our reception team for personalized plan recommendations.)
@@ -489,7 +486,7 @@ export default function MembershipPlansPage() {
               <Link href="/contact" className="hover:underline flex items-center gap-2">
                 <FileText className="w-4 h-4" /> Download Plan Guide (PDF)
               </Link>
-              <span className="text-muted-foreground/40 hidden sm:inline">|</span>
+              <span className="text-muted-foreground hidden sm:inline">|</span>
               <Link href="/contact" className="hover:underline">
                 Ask Us Which Plan Is Right for You
               </Link>
@@ -514,7 +511,7 @@ export default function MembershipPlansPage() {
 
           {/* Tab Navigation */}
           <div className="flex justify-center mb-10 sm:mb-14">
-            <div className="inline-flex rounded-2xl bg-[#F8F3EB]/80 dark:bg-[#2D2118]/50 border border-border p-1.5 gap-1 shadow-inner">
+            <div className="inline-flex rounded-2xl bg-[#4A3021]/80 dark:bg-[#2B1A12]/50 border border-border p-1.5 gap-1 shadow-inner">
               {([
                 { key: 'individual', label: 'Individual', icon: User },
                 { key: 'family',     label: 'Family',     icon: Users },
@@ -525,8 +522,8 @@ export default function MembershipPlansPage() {
                   onClick={() => setActiveTab(key)}
                   className={`flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
                     activeTab === key
-                      ? 'bg-[#4A3428] text-[#FFF8F0] shadow-lg shadow-black/10'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-[#F8F3EB] dark:hover:bg-[#2D2118]'
+                      ? 'bg-[#D6AD63] text-[#2B1A12] shadow-lg shadow-black/10'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-[#4A3021] dark:hover:bg-[#2B1A12]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -555,7 +552,7 @@ export default function MembershipPlansPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
                   {/* Basic */}
-                  <div className="relative rounded-[28px] border border-border bg-[#FFF8F0] dark:bg-[#2D2118]/40 overflow-hidden shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300 flex flex-col">
+                  <div className="relative rounded-[28px] border border-border bg-[#3A2519] dark:bg-[#2B1A12]/40 overflow-hidden shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300 flex flex-col">
                     <div className="px-6 pt-8 pb-5 border-b border-border/50 text-center space-y-2">
                       <div className="w-10 h-10 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mx-auto">
                         <ShieldCheck className="w-5 h-5" />
@@ -571,7 +568,7 @@ export default function MembershipPlansPage() {
                         { text: 'Priority Scheduling', included: false },
                         { text: 'Complimentary Digital X-ray', included: false },
                       ].map((f, i) => (
-                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground' : 'text-muted-foreground/50'}`}>
+                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground' : 'text-muted-foreground'}`}>
                           {f.included
                             ? <Check className="w-4 h-4 text-accent shrink-0" />
                             : <Minus className="w-4 h-4 text-border shrink-0" />
@@ -583,8 +580,8 @@ export default function MembershipPlansPage() {
                   </div>
 
                   {/* Standard — Popular */}
-                  <div className="relative rounded-[28px] border-2 border-accent bg-[#FFF8F0] dark:bg-[#2D2118]/40 overflow-hidden shadow-lg shadow-accent/10 ring-4 ring-accent/10 flex flex-col">
-                    <div className="absolute top-0 left-0 right-0 bg-accent text-[#FFF8F0] text-[9px] font-bold tracking-widest uppercase text-center py-1.5 flex items-center justify-center gap-1.5">
+                  <div className="relative rounded-[28px] border-2 border-accent bg-[#3A2519] dark:bg-[#2B1A12]/40 overflow-hidden shadow-lg shadow-accent/10 ring-4 ring-accent/10 flex flex-col">
+                    <div className="absolute top-0 left-0 right-0 bg-accent text-[#FFF8ED] text-[9px] font-bold tracking-widest uppercase text-center py-1.5 flex items-center justify-center gap-1.5">
                       <Star className="w-3 h-3" /> Most Popular
                     </div>
                     <div className="px-6 pt-11 pb-5 border-b border-accent/30 text-center space-y-2">
@@ -602,7 +599,7 @@ export default function MembershipPlansPage() {
                         { text: 'Priority Scheduling', included: true },
                         { text: 'Complimentary Digital X-ray', included: false },
                       ].map((f, i) => (
-                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground font-medium' : 'text-muted-foreground/50'}`}>
+                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
                           {f.included
                             ? <Check className="w-4 h-4 text-accent shrink-0" />
                             : <Minus className="w-4 h-4 text-border shrink-0" />
@@ -614,13 +611,13 @@ export default function MembershipPlansPage() {
                   </div>
 
                   {/* Premium */}
-                  <div className="relative rounded-[28px] border border-border bg-gradient-to-br from-[#2D2118] to-[#4A3428] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                  <div className="relative rounded-[28px] border border-border bg-gradient-to-br from-[#4A3021] to-[#4A3021] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                     <div className="px-6 pt-8 pb-5 border-b border-white/10 text-center space-y-2">
                       <div className="w-10 h-10 rounded-2xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent mx-auto">
                         <Crown className="w-5 h-5" />
                       </div>
                       <span className="block text-[10px] font-bold tracking-widest text-accent/80 uppercase mt-3">Premium</span>
-                      <div className="text-3xl font-black text-[#FFF8F0] font-serif">₹7,999<span className="text-xs font-medium text-[#E7D8C9]/70">/yr</span></div>
+                      <div className="text-3xl font-black text-[#FFF8ED] font-serif">₹7,999<span className="text-xs font-medium text-[#DCC7AC]">/yr</span></div>
                       <span className="inline-block text-[10px] font-bold text-accent bg-accent/20 px-3 py-1 rounded-full border border-accent/30">20% Off Treatments</span>
                     </div>
                     <ul className="px-6 py-5 space-y-3 flex-grow text-xs font-sans">
@@ -630,7 +627,7 @@ export default function MembershipPlansPage() {
                         { text: 'Priority Scheduling', included: true },
                         { text: 'Complimentary Digital X-ray', included: true },
                       ].map((f, i) => (
-                        <li key={i} className="flex items-center gap-2.5 text-[#E7D8C9] font-medium">
+                        <li key={i} className="flex items-center gap-2.5 text-[#DCC7AC] font-medium">
                           <Check className="w-4 h-4 text-accent shrink-0" />
                           {f.text}
                         </li>
@@ -661,7 +658,7 @@ export default function MembershipPlansPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
                   {/* Basic */}
-                  <div className="relative rounded-[28px] border border-border bg-[#FFF8F0] dark:bg-[#2D2118]/40 overflow-hidden shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300 flex flex-col">
+                  <div className="relative rounded-[28px] border border-border bg-[#3A2519] dark:bg-[#2B1A12]/40 overflow-hidden shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300 flex flex-col">
                     <div className="px-6 pt-8 pb-5 border-b border-border/50 text-center space-y-2">
                       <div className="w-10 h-10 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mx-auto">
                         <ShieldCheck className="w-5 h-5" />
@@ -678,7 +675,7 @@ export default function MembershipPlansPage() {
                         { text: 'Priority Scheduling', included: false },
                         { text: 'Digital X-ray (per member)', included: false },
                       ].map((f, i) => (
-                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground' : 'text-muted-foreground/50'}`}>
+                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground' : 'text-muted-foreground'}`}>
                           {f.included
                             ? <Check className="w-4 h-4 text-accent shrink-0" />
                             : <Minus className="w-4 h-4 text-border shrink-0" />
@@ -690,8 +687,8 @@ export default function MembershipPlansPage() {
                   </div>
 
                   {/* Standard — Popular */}
-                  <div className="relative rounded-[28px] border-2 border-accent bg-[#FFF8F0] dark:bg-[#2D2118]/40 overflow-hidden shadow-lg shadow-accent/10 ring-4 ring-accent/10 flex flex-col">
-                    <div className="absolute top-0 left-0 right-0 bg-accent text-[#FFF8F0] text-[9px] font-bold tracking-widest uppercase text-center py-1.5 flex items-center justify-center gap-1.5">
+                  <div className="relative rounded-[28px] border-2 border-accent bg-[#3A2519] dark:bg-[#2B1A12]/40 overflow-hidden shadow-lg shadow-accent/10 ring-4 ring-accent/10 flex flex-col">
+                    <div className="absolute top-0 left-0 right-0 bg-accent text-[#FFF8ED] text-[9px] font-bold tracking-widest uppercase text-center py-1.5 flex items-center justify-center gap-1.5">
                       <Star className="w-3 h-3" /> Most Popular
                     </div>
                     <div className="px-6 pt-11 pb-5 border-b border-accent/30 text-center space-y-2">
@@ -710,7 +707,7 @@ export default function MembershipPlansPage() {
                         { text: 'Priority Scheduling', included: true },
                         { text: 'Digital X-ray (per member)', included: false },
                       ].map((f, i) => (
-                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground font-medium' : 'text-muted-foreground/50'}`}>
+                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
                           {f.included
                             ? <Check className="w-4 h-4 text-accent shrink-0" />
                             : <Minus className="w-4 h-4 text-border shrink-0" />
@@ -722,13 +719,13 @@ export default function MembershipPlansPage() {
                   </div>
 
                   {/* Premium */}
-                  <div className="relative rounded-[28px] border border-border bg-gradient-to-br from-[#2D2118] to-[#4A3428] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                  <div className="relative rounded-[28px] border border-border bg-gradient-to-br from-[#4A3021] to-[#4A3021] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                     <div className="px-6 pt-8 pb-5 border-b border-white/10 text-center space-y-2">
                       <div className="w-10 h-10 rounded-2xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent mx-auto">
                         <Crown className="w-5 h-5" />
                       </div>
                       <span className="block text-[10px] font-bold tracking-widest text-accent/80 uppercase mt-3">Premium</span>
-                      <div className="text-3xl font-black text-[#FFF8F0] font-serif">₹19,999<span className="text-xs font-medium text-[#E7D8C9]/70">/yr</span></div>
+                      <div className="text-3xl font-black text-[#FFF8ED] font-serif">₹19,999<span className="text-xs font-medium text-[#DCC7AC]">/yr</span></div>
                       <span className="inline-block text-[10px] font-bold text-accent bg-accent/20 px-3 py-1 rounded-full border border-accent/30">20% Off Treatments</span>
                     </div>
                     <ul className="px-6 py-5 space-y-3 flex-grow text-xs font-sans">
@@ -739,7 +736,7 @@ export default function MembershipPlansPage() {
                         { text: 'Priority Scheduling' },
                         { text: 'Digital X-ray (per member)' },
                       ].map((f, i) => (
-                        <li key={i} className="flex items-center gap-2.5 text-[#E7D8C9] font-medium">
+                        <li key={i} className="flex items-center gap-2.5 text-[#DCC7AC] font-medium">
                           <Check className="w-4 h-4 text-accent shrink-0" />
                           {f.text}
                         </li>
@@ -770,7 +767,7 @@ export default function MembershipPlansPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
                   {/* Basic */}
-                  <div className="relative rounded-[28px] border border-border bg-[#FFF8F0] dark:bg-[#2D2118]/40 overflow-hidden shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300 flex flex-col">
+                  <div className="relative rounded-[28px] border border-border bg-[#3A2519] dark:bg-[#2B1A12]/40 overflow-hidden shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300 flex flex-col">
                     <div className="px-6 pt-8 pb-5 border-b border-border/50 text-center space-y-2">
                       <div className="w-10 h-10 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mx-auto">
                         <ShieldCheck className="w-5 h-5" />
@@ -788,7 +785,7 @@ export default function MembershipPlansPage() {
                         { text: 'Covers Implants', included: false },
                         { text: 'Covers Cosmetic Treatments', included: false },
                       ].map((f, i) => (
-                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground' : 'text-muted-foreground/50'}`}>
+                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground' : 'text-muted-foreground'}`}>
                           {f.included
                             ? <Check className="w-4 h-4 text-accent shrink-0" />
                             : <Minus className="w-4 h-4 text-border shrink-0" />
@@ -798,15 +795,15 @@ export default function MembershipPlansPage() {
                       ))}
                     </ul>
                     <div className="px-6 pb-5">
-                      <p className="text-[10px] text-muted-foreground bg-[#F8F3EB] dark:bg-[#2D2118]/60 rounded-xl px-3 py-2 leading-relaxed border border-border/50">
+                      <p className="text-[10px] text-muted-foreground bg-[#4A3021] dark:bg-[#2B1A12]/60 rounded-xl px-3 py-2 leading-relaxed border border-border/50">
                         Discount covers dentures, crowns, gum treatments & general care
                       </p>
                     </div>
                   </div>
 
                   {/* Standard — Popular */}
-                  <div className="relative rounded-[28px] border-2 border-accent bg-[#FFF8F0] dark:bg-[#2D2118]/40 overflow-hidden shadow-lg shadow-accent/10 ring-4 ring-accent/10 flex flex-col">
-                    <div className="absolute top-0 left-0 right-0 bg-accent text-[#FFF8F0] text-[9px] font-bold tracking-widest uppercase text-center py-1.5 flex items-center justify-center gap-1.5">
+                  <div className="relative rounded-[28px] border-2 border-accent bg-[#3A2519] dark:bg-[#2B1A12]/40 overflow-hidden shadow-lg shadow-accent/10 ring-4 ring-accent/10 flex flex-col">
+                    <div className="absolute top-0 left-0 right-0 bg-accent text-[#FFF8ED] text-[9px] font-bold tracking-widest uppercase text-center py-1.5 flex items-center justify-center gap-1.5">
                       <Star className="w-3 h-3" /> Most Popular
                     </div>
                     <div className="px-6 pt-11 pb-5 border-b border-accent/30 text-center space-y-2">
@@ -826,7 +823,7 @@ export default function MembershipPlansPage() {
                         { text: 'Covers Implants', included: true },
                         { text: 'Covers Cosmetic Treatments', included: false },
                       ].map((f, i) => (
-                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground font-medium' : 'text-muted-foreground/50'}`}>
+                        <li key={i} className={`flex items-center gap-2.5 ${f.included ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
                           {f.included
                             ? <Check className="w-4 h-4 text-accent shrink-0" />
                             : <Minus className="w-4 h-4 text-border shrink-0" />
@@ -843,13 +840,13 @@ export default function MembershipPlansPage() {
                   </div>
 
                   {/* Premium */}
-                  <div className="relative rounded-[28px] border border-border bg-gradient-to-br from-[#2D2118] to-[#4A3428] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                  <div className="relative rounded-[28px] border border-border bg-gradient-to-br from-[#4A3021] to-[#4A3021] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                     <div className="px-6 pt-8 pb-5 border-b border-white/10 text-center space-y-2">
                       <div className="w-10 h-10 rounded-2xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent mx-auto">
                         <Crown className="w-5 h-5" />
                       </div>
                       <span className="block text-[10px] font-bold tracking-widest text-accent/80 uppercase mt-3">Premium</span>
-                      <div className="text-3xl font-black text-[#FFF8F0] font-serif">₹8,499<span className="text-xs font-medium text-[#E7D8C9]/70">/yr</span></div>
+                      <div className="text-3xl font-black text-[#FFF8ED] font-serif">₹8,499<span className="text-xs font-medium text-[#DCC7AC]">/yr</span></div>
                       <span className="inline-block text-[10px] font-bold text-accent bg-accent/20 px-3 py-1 rounded-full border border-accent/30">20% Off Treatments</span>
                     </div>
                     <ul className="px-6 py-5 space-y-3 flex-grow text-xs font-sans">
@@ -861,14 +858,14 @@ export default function MembershipPlansPage() {
                         { text: 'Covers Implants' },
                         { text: 'Covers Cosmetic Treatments' },
                       ].map((f, i) => (
-                        <li key={i} className="flex items-center gap-2.5 text-[#E7D8C9] font-medium">
+                        <li key={i} className="flex items-center gap-2.5 text-[#DCC7AC] font-medium">
                           <Check className="w-4 h-4 text-accent shrink-0" />
                           {f.text}
                         </li>
                       ))}
                     </ul>
                     <div className="px-6 pb-5">
-                      <p className="text-[10px] text-[#E7D8C9]/80 bg-accent/15 rounded-xl px-3 py-2 leading-relaxed border border-accent/20">
+                      <p className="text-[10px] text-[#DCC7AC] bg-accent/15 rounded-xl px-3 py-2 leading-relaxed border border-accent/20">
                         Same as Standard, plus implants & cosmetic treatments
                       </p>
                     </div>
@@ -885,7 +882,7 @@ export default function MembershipPlansPage() {
                 setRecommendStep('form');
                 setIsRecommendModalOpen(true);
               }}
-              className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] font-bold rounded-2xl px-7 py-5 btn-magnetic shadow-md cursor-pointer hover:bg-accent hover:text-white dark:hover:bg-[#4A3428] dark:hover:text-[#FFF8F0]"
+              className="bg-[#D6AD63] text-[#2B1A12] dark:bg-[#3A2519] dark:text-[#D6AD63] font-bold rounded-2xl px-7 py-5 btn-magnetic shadow-md cursor-pointer hover:bg-accent hover:text-white dark:hover:bg-[#4A3021] dark:hover:text-[#FFF8ED]"
             >
               Ask Us to Recommend a Plan
             </Button>
@@ -896,6 +893,7 @@ export default function MembershipPlansPage() {
         </section>
 
         {/* 5. How to Join Timeline */}
+        <div className="tone-light">
         <section className="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/40 relative">
           <div className="text-center mb-12 sm:mb-20 space-y-3">
             <span className="text-[10px] font-bold tracking-widest text-accent uppercase">
@@ -920,10 +918,10 @@ export default function MembershipPlansPage() {
                 viewport={{ once: true, margin: "-100px" }}
                 variants={fadeInVariants}
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-accent text-[#FFF8F0] dark:text-[#1A120B] font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 border-4 border-[#FFF8F0] dark:border-[#1A120B] shadow-lg relative z-10 font-serif">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-accent text-[#FFF8ED] dark:text-[#2B1A12] font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 border-4 border-[#FFF8ED] dark:border-[#2B1A12] shadow-lg relative z-10 font-serif">
                   {step.num}
                 </div>
-                <div className="bg-[#F8F3EB]/40 dark:bg-[#2D2118]/25 border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex-grow space-y-1.5 sm:space-y-2 shadow-sm hover:border-accent/20 transition-colors duration-300">
+                <div className="bg-[#2B1A12]/60 dark:bg-[#2B1A12]/35 border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex-grow space-y-1.5 sm:space-y-2 shadow-sm hover:border-accent/20 transition-colors duration-300">
                   <h4 className="font-extrabold text-foreground text-xs sm:text-sm font-serif">Step {step.num}: {step.title}</h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">{step.desc}</p>
                 </div>
@@ -932,7 +930,7 @@ export default function MembershipPlansPage() {
           </div>
 
           {/* Good to know section exactly as requested */}
-          <div className="mt-12 sm:mt-16 p-5 sm:p-8 rounded-[24px] sm:rounded-[32px] border border-border bg-[#FFF8F0] dark:bg-[#2D2118]/30 space-y-3 sm:space-y-4 text-xs text-muted-foreground leading-relaxed shadow-sm">
+          <div className="mt-12 sm:mt-16 p-5 sm:p-8 rounded-[24px] sm:rounded-[32px] border border-border bg-[#3A2519] dark:bg-[#2B1A12]/40 space-y-3 sm:space-y-4 text-xs text-muted-foreground leading-relaxed shadow-sm">
             <h4 className="font-extrabold text-foreground font-serif text-sm">Good to know:</h4>
             <ul className="space-y-2 sm:space-y-3 list-disc pl-4 font-sans text-xs">
               <li>Memberships are typically valid for 12 months from the date of enrollment, with renewal reminders sent before expiry.</li>
@@ -944,7 +942,7 @@ export default function MembershipPlansPage() {
 
           <div className="text-center mt-8 sm:mt-12 flex flex-wrap justify-center gap-4 font-sans text-xs font-bold uppercase tracking-wider">
             <Link href="/contact">
-              <Button className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] font-bold rounded-2xl px-6 py-5 flex items-center gap-2 btn-magnetic">
+              <Button className="bg-[#D6AD63] text-[#2B1A12] dark:bg-[#3A2519] dark:text-[#D6AD63] font-bold rounded-2xl px-6 py-5 flex items-center gap-2 btn-magnetic">
                 Visit Us to Enroll
               </Button>
             </Link>
@@ -955,6 +953,7 @@ export default function MembershipPlansPage() {
             </a>
           </div>
         </section>
+        </div>
 
         {/* 6. Sample Savings — What a Discount Looks Like */}
         <section className="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/40">
@@ -971,11 +970,11 @@ export default function MembershipPlansPage() {
             <p className="text-[10px] text-accent font-medium sm:hidden italic">← Swipe horizontally to view table →</p>
           </div>
 
-          <div className="rounded-2xl sm:rounded-3xl border border-border bg-[#F8F3EB]/40 dark:bg-[#2D2118]/25 overflow-hidden shadow-sm">
+          <div className="rounded-2xl sm:rounded-3xl border border-border bg-[#2B1A12]/60 dark:bg-[#2B1A12]/35 overflow-hidden shadow-sm">
             <div className="table-scroll-container">
               <table className="w-full text-left border-collapse text-xs md:text-sm font-sans min-w-[550px]">
                 <thead>
-                  <tr className="border-b border-border bg-[#F8F3EB]/80 dark:bg-[#2D2118]/80 text-foreground font-bold">
+                  <tr className="border-b border-border bg-[#4A3021]/80 dark:bg-[#2B1A12]/80 text-foreground font-bold">
                     {sampleSavingsTable.headers.map((h, i) => (
                       <th key={i} className={`p-3.5 sm:p-4 md:p-5 ${i === 0 ? 'font-serif font-bold text-xs sm:text-sm' : ''}`}>{h}</th>
                     ))}
@@ -983,7 +982,7 @@ export default function MembershipPlansPage() {
                 </thead>
                 <tbody className="divide-y divide-border/60 text-muted-foreground">
                   {sampleSavingsTable.rows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#F8F3EB]/35 dark:hover:bg-[#2D2118]/20 transition-all duration-350">
+                    <tr key={idx} className="hover:bg-[#4A3021]/40 dark:hover:bg-[#2B1A12]/20 transition-all duration-350">
                       <td className="p-3.5 sm:p-4 md:p-5 font-medium text-foreground">{row[0]}</td>
                       <td className="p-3.5 sm:p-4 md:p-5">{row[1]}</td>
                       <td className="p-3.5 sm:p-4 md:p-5">{row[2]}</td>
@@ -999,8 +998,8 @@ export default function MembershipPlansPage() {
 
         {/* 7. Terms Section */}
         <section className="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-6 md:p-8 rounded-[32px] border border-[#E7D8C9] bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 space-y-4 text-xs md:text-sm text-muted-foreground leading-relaxed shadow-sm">
-            <h3 className="text-base font-extrabold text-[#2D2118] dark:text-[#FFF8F0] font-serif">Terms Applicable to All Plans</h3>
+          <div className="p-6 md:p-8 rounded-[32px] border border-[#9A7545] bg-[#4A3021]/70 dark:bg-[#2B1A12]/35 space-y-4 text-xs md:text-sm text-muted-foreground leading-relaxed shadow-sm">
+            <h3 className="text-base font-extrabold text-[#FFF8ED] dark:text-[#FFF8ED] font-serif">Terms Applicable to All Plans</h3>
             <ul className="space-y-2 list-disc pl-4 font-sans text-xs sm:text-sm text-muted-foreground/90">
               {terms.map((term, i) => (
                 <li key={i}>{term}</li>
@@ -1010,6 +1009,7 @@ export default function MembershipPlansPage() {
         </section>
 
         {/* 8. FAQs — Membership Plans */}
+        <div className="tone-light">
         <section className="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/40">
           <div className="text-center mb-16 space-y-3">
             <span className="text-[10px] font-bold tracking-widest text-accent uppercase">
@@ -1027,7 +1027,7 @@ export default function MembershipPlansPage() {
               return (
                 <div 
                   key={idx} 
-                  className="rounded-3xl border border-border bg-[#F8F3EB]/40 dark:bg-[#2D2118]/25 overflow-hidden transition-all duration-300 shadow-sm"
+                  className="rounded-3xl border border-border bg-[#2B1A12]/60 dark:bg-[#2B1A12]/35 overflow-hidden transition-all duration-300 shadow-sm"
                 >
                   <button
                     onClick={() => setActiveFaqIdx(isOpen ? null : idx)}
@@ -1055,9 +1055,10 @@ export default function MembershipPlansPage() {
             })}
           </div>
         </section>
+        </div>
 
         {/* 9. Closing CTA Banner */}
-        <section className="py-24 bg-[#2D2118] text-white border-t border-[#4A3428] relative overflow-hidden text-center">
+        <section className="py-24 bg-[#2B1A12] text-white border-t border-[#9A7545] relative overflow-hidden text-center">
           {/* Clinic Backdrop Image */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -1066,24 +1067,24 @@ export default function MembershipPlansPage() {
               fill
               className="object-cover object-center opacity-40 brightness-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#2D2118]/70 via-[#2D2118]/50 to-[#1A120B]/80" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#4A3021]/70 via-[#4A3021]/50 to-[#2B1A12]/80" />
           </div>
           
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
             <h2 className="text-3xl md:text-6xl font-extrabold font-serif leading-tight">
               Start Saving on Your Family's Dental Care Today
             </h2>
-            <p className="text-sm md:text-base text-[#E7D8C9]/85 max-w-xl mx-auto font-sans leading-relaxed">
+            <p className="text-sm md:text-base text-[#DCC7AC] max-w-xl mx-auto font-sans leading-relaxed">
               Speak to our team about which membership plan is right for you — no obligation, just honest guidance.
             </p>
             <div className="pt-4 font-sans flex flex-wrap justify-center items-center gap-4">
               <Link href="/appointment">
-                <button className="bg-accent hover:bg-accent/90 text-[#1A120B] font-bold px-9 py-4 rounded-2xl text-sm transition-all duration-300 btn-magnetic shadow-lg shadow-accent/20">
+                <button className="bg-accent hover:bg-accent/90 text-[#2B1A12] font-bold px-9 py-4 rounded-2xl text-sm transition-all duration-300 btn-magnetic shadow-lg shadow-accent/20">
                   Enroll in a Membership Plan
                 </button>
               </Link>
               <Link href="/meet-the-doctor">
-                <button className="border-2 border-[#E7D8C9] text-[#E7D8C9] hover:bg-[#E7D8C9] hover:text-[#2D2118] font-bold px-9 py-4 rounded-2xl text-sm flex items-center gap-2 transition-all duration-300">
+                <button className="border-2 border-[#9A7545] text-[#DCC7AC] hover:bg-[#F0E3D1] hover:text-[#FFF8ED] font-bold px-9 py-4 rounded-2xl text-sm flex items-center gap-2 transition-all duration-300">
                   Meet Dr. Ajila <ArrowRight className="w-4 h-4" />
                 </button>
               </Link>
@@ -1101,7 +1102,7 @@ export default function MembershipPlansPage() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setIsRecommendModalOpen(false)}
-                className="fixed inset-0 bg-[#2D2118]/75 backdrop-blur-md z-0"
+                className="fixed inset-0 bg-[#2B1A12]/75 backdrop-blur-md z-0"
               />
 
               {/* Modal Container */}
@@ -1110,7 +1111,7 @@ export default function MembershipPlansPage() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 15 }}
                 transition={{ type: 'spring', damping: 25, stiffness: 280 }}
-                className="relative bg-[#FFF8F0] dark:bg-[#2D2118] border border-accent/25 rounded-3xl p-6 sm:p-8 max-w-lg w-full z-10 shadow-2xl max-h-[90vh] overflow-y-auto font-sans"
+                className="relative bg-[#3A2519] dark:bg-[#2B1A12] border border-accent/25 rounded-3xl p-6 sm:p-8 max-w-lg w-full z-10 shadow-2xl max-h-[90vh] overflow-y-auto font-sans"
               >
                 {/* Close Button */}
                 <button
@@ -1139,40 +1140,40 @@ export default function MembershipPlansPage() {
                       {/* Name & Phone */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground/80">Full Name *</label>
+                          <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground">Full Name *</label>
                           <input
                             type="text"
                             required
                             placeholder="e.g., Rajesh Kumar"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl border border-border bg-[#F8F3EB]/40 dark:bg-[#1A120B]/40 focus:ring-1 focus:ring-accent focus:border-accent outline-none text-sm transition-all"
+                            className="w-full px-4 py-2.5 rounded-xl border border-border bg-[#2B1A12]/60 dark:bg-[#2B1A12]/40 focus:ring-1 focus:ring-accent focus:border-accent outline-none text-sm transition-all"
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground/80">WhatsApp / Phone *</label>
+                          <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground">WhatsApp / Phone *</label>
                           <input
                             type="tel"
                             required
                             placeholder="e.g., 9442157174"
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl border border-border bg-[#F8F3EB]/40 dark:bg-[#1A120B]/40 focus:ring-1 focus:ring-accent focus:border-accent outline-none text-sm transition-all"
+                            className="w-full px-4 py-2.5 rounded-xl border border-border bg-[#2B1A12]/60 dark:bg-[#2B1A12]/40 focus:ring-1 focus:ring-accent focus:border-accent outline-none text-sm transition-all"
                           />
                         </div>
                       </div>
 
                       {/* Question 1: Coverage */}
                       <div className="space-y-2">
-                        <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground/80">1. Who is this plan for?</label>
+                        <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground">1. Who is this plan for?</label>
                         <div className="grid grid-cols-2 gap-3">
                           <button
                             type="button"
                             onClick={() => setFormData({ ...formData, coverage: 'individual' })}
                             className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer ${
                               formData.coverage === 'individual'
-                                ? 'border-accent bg-[#4A3428] text-white'
-                                : 'border-border bg-transparent text-muted-foreground hover:bg-[#F8F3EB]/40'
+                                ? 'border-accent bg-[#4A3021] text-white'
+                                : 'border-border bg-transparent text-muted-foreground hover:bg-[#2B1A12]/60'
                             }`}
                           >
                             <span className="block font-bold text-sm">Just Myself</span>
@@ -1183,8 +1184,8 @@ export default function MembershipPlansPage() {
                             onClick={() => setFormData({ ...formData, coverage: 'family' })}
                             className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer ${
                               formData.coverage === 'family'
-                                ? 'border-accent bg-[#4A3428] text-white'
-                                : 'border-border bg-transparent text-muted-foreground hover:bg-[#F8F3EB]/40'
+                                ? 'border-accent bg-[#4A3021] text-white'
+                                : 'border-border bg-transparent text-muted-foreground hover:bg-[#2B1A12]/60'
                             }`}
                           >
                             <span className="block font-bold text-sm">My Family</span>
@@ -1196,15 +1197,15 @@ export default function MembershipPlansPage() {
                       {/* Question 2: Age Bracket */}
                       {formData.coverage === 'individual' && (
                         <div className="space-y-2">
-                          <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground/80">2. Select age bracket:</label>
+                          <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground">2. Select age bracket:</label>
                           <div className="grid grid-cols-2 gap-3">
                             <button
                               type="button"
                               onClick={() => setFormData({ ...formData, ageBracket: 'adult' })}
                               className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                                 formData.ageBracket === 'adult'
-                                  ? 'border-accent bg-[#4A3428] text-white'
-                                  : 'border-border bg-transparent text-muted-foreground hover:bg-[#F8F3EB]/40'
+                                  ? 'border-accent bg-[#4A3021] text-white'
+                                  : 'border-border bg-transparent text-muted-foreground hover:bg-[#2B1A12]/60'
                               }`}
                             >
                               <span className="block font-bold text-sm">Adult (18 - 60)</span>
@@ -1214,8 +1215,8 @@ export default function MembershipPlansPage() {
                               onClick={() => setFormData({ ...formData, ageBracket: 'senior' })}
                               className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                                 formData.ageBracket === 'senior'
-                                  ? 'border-accent bg-[#4A3428] text-white'
-                                  : 'border-border bg-transparent text-muted-foreground hover:bg-[#F8F3EB]/40'
+                                  ? 'border-accent bg-[#4A3021] text-white'
+                                  : 'border-border bg-transparent text-muted-foreground hover:bg-[#2B1A12]/60'
                               }`}
                             >
                               <span className="block font-bold text-sm">Senior (60+)</span>
@@ -1226,7 +1227,7 @@ export default function MembershipPlansPage() {
 
                       {/* Question 3: Concern */}
                       <div className="space-y-2">
-                        <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground/80">
+                        <label className="text-[10px] font-extrabold uppercase tracking-wide text-foreground">
                           {formData.coverage === 'individual' ? '3. What is your primary dental concern?' : '2. What is your family\'s primary dental concern?'}
                         </label>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1243,7 +1244,7 @@ export default function MembershipPlansPage() {
                               className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                                 formData.concern === item
                                   ? 'border-accent bg-accent/15 text-accent font-bold'
-                                  : 'border-border bg-[#F8F3EB]/25 text-muted-foreground hover:bg-[#F8F3EB]/40'
+                                  : 'border-border bg-[#4A3021]/25 text-muted-foreground hover:bg-[#2B1A12]/60'
                               }`}
                             >
                               {item}
@@ -1256,7 +1257,7 @@ export default function MembershipPlansPage() {
                     <Button
                       type="submit"
                       disabled={isSubmitting || !formData.name || !formData.phone}
-                      className="w-full py-5 bg-[#4A3428] hover:bg-[#6B4F3F] text-white rounded-2xl font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-50"
+                      className="w-full py-5 bg-[#4A3021] hover:bg-[#6B4F3F] text-white rounded-2xl font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <>
@@ -1271,12 +1272,12 @@ export default function MembershipPlansPage() {
                   </form>
                 ) : (
                   <div className="space-y-6 text-center py-4 font-sans">
-                    <div className="w-14 h-14 bg-emerald-500/10 border border-emerald-500/25 rounded-full flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-500">
+                    <div className="w-14 h-14 bg-[#E0B96F]/10 border border-[#E0B96F]/35 rounded-full flex items-center justify-center mx-auto text-[#E0B96F]">
                       <Check className="w-7 h-7" />
                     </div>
 
                     <div className="space-y-2">
-                      <span className="text-[9px] font-bold tracking-widest text-emerald-600 dark:text-emerald-500 uppercase bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 w-fit mx-auto block">
+                      <span className="text-[9px] font-bold tracking-widest text-[#E0B96F] uppercase bg-[#E0B96F]/10 px-3 py-1 rounded-full border border-[#E0B96F]/25 w-fit mx-auto block">
                         Analysis Complete
                       </span>
                       <h3 className="text-xl sm:text-2xl font-bold text-foreground font-serif">Plan Recommended!</h3>
@@ -1288,7 +1289,7 @@ export default function MembershipPlansPage() {
                         <span className="text-[10px] font-bold tracking-wider text-accent uppercase">Recommended Choice</span>
                         <Crown className="w-4 h-4 text-accent" />
                       </div>
-                      <h4 className="font-extrabold text-[#2D2118] dark:text-[#FFF8F0] text-lg font-serif">
+                      <h4 className="font-extrabold text-[#FFF8ED] dark:text-[#FFF8ED] text-lg font-serif">
                         {getRecommendation().planName}
                       </h4>
                       <p className="text-xs text-muted-foreground leading-relaxed">
@@ -1302,7 +1303,7 @@ export default function MembershipPlansPage() {
 
                     <Button
                       onClick={() => setIsRecommendModalOpen(false)}
-                      className="w-full py-4.5 bg-[#4A3428] hover:bg-[#6B4F3F] text-white rounded-2xl font-bold cursor-pointer shadow-md"
+                      className="w-full py-4.5 bg-[#4A3021] hover:bg-[#6B4F3F] text-white rounded-2xl font-bold cursor-pointer shadow-md"
                     >
                       Got it, Thank you!
                     </Button>

@@ -5,21 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { JsonLd } from '@/components/shared/json-ld';
-import { Check, Award, GraduationCap, Users, Heart, Shield, Sparkles, MapPin, ArrowRight } from 'lucide-react';
+import { Check, Award, MapPin, ArrowRight, MessageCircleHeart, ShieldPlus, BadgeIndianRupee } from 'lucide-react';
+import { ImplantIcon, FamilyTeethIcon } from '@/components/home/dental-icons';
 import { motion } from 'framer-motion';
 import { useCmsContent } from '@/hooks/use-cms-content';
-
-const fallbackAbout = {
-  title: 'About Fiji Dental Care',
-  subtitle: 'Specialist Dental Care, Rooted in Hosur',
-  introduction: 'At Fiji Dental Care, we believe a healthy, confident smile shouldn\'t require compromise — not on quality, not on comfort, and not on trust. Located in Hosur, our clinic was built around a simple idea: that specialist-level dental expertise and genuine, patient-first care can exist in the same place.',
-  mission: 'At the heart of it, Fiji Dental Care exists to make excellent dentistry accessible, understandable, and comfortable — for every member of your family, at every stage of life.',
-  vision: 'To establish Hosur\'s leading prosthodontic and implant center, providing world-class specialist treatments locally so patients never have to travel for precision oral care.',
-  mainImage: '/images/IMG-20260718-WA0019.jpg.jpeg'
-};
+import { aboutDefaults } from '@/lib/cms-schema';
 
 export default function AboutPage() {
-  const content = useCmsContent('about', fallbackAbout);
+  const content = useCmsContent('about', aboutDefaults);
   const breadcrumbData = {
     items: [
       { name: "Home", url: "https://fijidentalcare.in" },
@@ -46,27 +39,27 @@ export default function AboutPage() {
     {
       title: "Specialist Expertise, Locally Available",
       desc: "Advanced prosthodontic and implant care without the need to travel out of Hosur.",
-      icon: Award
+      icon: ImplantIcon
     },
     {
       title: "Transparent, Patient-First Communication",
       desc: "Clear explanations of diagnosis, treatment options, and costs before you decide.",
-      icon: Shield
+      icon: MessageCircleHeart
     },
     {
       title: "Comprehensive Care for the Whole Family",
       desc: "From paediatric dentistry to senior care, all in one clinic.",
-      icon: Users
+      icon: FamilyTeethIcon
     },
     {
       title: "Modern Standards of Hygiene & Safety",
       desc: "Rigorous sterilization protocols at every step.",
-      icon: Sparkles
+      icon: ShieldPlus
     },
     {
       title: "Flexible & Affordable Plans",
       desc: "Membership plans and payment options designed to make ongoing care easier to manage.",
-      icon: Heart
+      icon: BadgeIndianRupee
     }
   ];
 
@@ -120,14 +113,14 @@ export default function AboutPage() {
     <>
       <JsonLd type="BreadcrumbList" data={breadcrumbData} />
 
-      <article className="bg-[#FFF8F0] dark:bg-[#1A120B] min-h-screen font-sans text-foreground overflow-hidden relative">
+      <article className="bg-[#3A2519] dark:bg-[#2B1A12] min-h-screen font-sans text-foreground overflow-hidden relative">
         
         {/* Background Orbs */}
         <div className="absolute top-[5%] left-[-15%] w-[50%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,166,107,0.07),transparent_60%)] pointer-events-none" />
         <div className="absolute top-[50%] right-[-20%] w-[60%] aspect-square rounded-full bg-[radial-gradient(ellipse_at_center,rgba(74,52,40,0.05),transparent_60%)] pointer-events-none" />
 
         {/* ─── 1. Hero Banner ─── */}
-        <section className="py-16 md:py-24 bg-[#F8F3EB]/55 dark:bg-[#2D2118]/15 border-b border-border relative overflow-hidden">
+        <section className="py-16 md:py-24 bg-[#4A3021]/55 dark:bg-[#2B1A12]/15 border-b border-border relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               
@@ -143,7 +136,7 @@ export default function AboutPage() {
                 <h1 className="text-5xl md:text-7xl font-extrabold text-foreground font-serif leading-[1.05] tracking-tight">
                   {content.title}
                 </h1>
-                <p className="text-lg md:text-2xl text-[#6B4F3F] dark:text-[#E7D8C9] font-serif italic leading-relaxed">
+                <p className="text-lg md:text-2xl text-[#DCC7AC] dark:text-[#DCC7AC] font-serif italic leading-relaxed">
                   {content.subtitle}
                 </p>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-sans max-w-xl">
@@ -151,7 +144,7 @@ export default function AboutPage() {
                 </p>
                 <div className="flex flex-wrap gap-4 pt-2">
                   <Link href="/appointment">
-                    <Button className="bg-[#4A3428] text-[#FFF8F0] font-bold rounded-2xl px-7 py-5 hover:bg-[#6B4F3F] transition-all duration-300 btn-magnetic shadow-lg">
+                    <Button className="bg-[#D6AD63] text-[#2B1A12] font-bold rounded-2xl px-7 py-5 hover:bg-[#6B4F3F] transition-all duration-300 btn-magnetic shadow-lg">
                       Book a Consultation
                     </Button>
                   </Link>
@@ -176,13 +169,14 @@ export default function AboutPage() {
                       src={content.mainImage}
                       alt="Fiji Dental Care clinic environment"
                       fill
+                      sizes="(min-width: 640px) 384px, 100vw"
                       className="object-cover"
                       priority
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A120B]/40 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B1A12]/40 via-transparent to-transparent" />
                   </div>
                   {/* Floating badge */}
-                  <div className="absolute -bottom-5 -left-5 bg-[#FFF8F0] dark:bg-[#2D2118] border border-accent/30 rounded-2xl px-4 py-3 shadow-xl">
+                  <div className="absolute -bottom-5 -left-5 bg-[#3A2519] dark:bg-[#2B1A12] border border-accent/30 rounded-2xl px-4 py-3 shadow-xl">
                     <p className="text-[10px] text-muted-foreground font-sans uppercase tracking-widest">Location</p>
                     <p className="text-sm font-bold text-foreground font-serif">Hosur, Tamil Nadu</p>
                   </div>
@@ -194,7 +188,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── Stats Row ─── */}
-        <section className="border-b border-border/40 bg-[#2D2118] dark:bg-[#1A120B]">
+        <section className="border-b border-border/40 bg-[#2B1A12] dark:bg-[#2B1A12]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10">
               {stats.map((s, i) => (
@@ -207,8 +201,8 @@ export default function AboutPage() {
                   variants={fadeIn}
                 >
                   <div className="text-2xl md:text-4xl font-black text-accent font-serif">{s.value}</div>
-                  <div className="text-xs md:text-sm font-bold text-[#FFF8F0] mt-1">{s.label}</div>
-                  <div className="text-[10px] text-[#E7D8C9]/60 mt-0.5">{s.sub}</div>
+                  <div className="text-xs md:text-sm font-bold text-[#FFF8ED] mt-1">{s.label}</div>
+                  <div className="text-[10px] text-[#DCC7AC] mt-0.5">{s.sub}</div>
                 </motion.div>
               ))}
             </div>
@@ -264,7 +258,7 @@ export default function AboutPage() {
                 ].map((item, i) => (
                   <div
                     key={i}
-                    className="group flex items-start gap-5 p-5 rounded-2xl border border-border bg-[#F8F3EB]/60 dark:bg-[#2D2118]/25 hover:border-accent/30 hover:bg-[#F8F3EB]/90 dark:hover:bg-[#2D2118]/40 transition-all duration-300"
+                    className="group flex items-start gap-5 p-5 rounded-2xl border border-border bg-[#4A3021]/70 dark:bg-[#2B1A12]/35 hover:border-accent/30 hover:bg-[#4A3021]/90 dark:hover:bg-[#2B1A12]/40 transition-all duration-300"
                   >
                     <span className="text-3xl font-black text-accent/15 font-serif leading-none select-none shrink-0 group-hover:text-accent/25 transition-colors duration-300">
                       {item.num}
@@ -295,7 +289,7 @@ export default function AboutPage() {
               <p>
                 Led by Dr. Ajila Theresita, a qualified Prosthodontist and Implantologist, Fiji Dental Care was built to combine advanced clinical skill with the warmth and accessibility of a neighborhood clinic. Every decision — from the equipment we chose, to the way we designed our consultation process, to the treatment plans we offer — was made with one question in mind: what would make this easier and better for the patient?
               </p>
-              <div className="p-6 rounded-3xl bg-[#F8F3EB]/80 dark:bg-[#2D2118]/30 border border-accent/20 italic text-foreground/80 font-serif text-base leading-relaxed">
+              <div className="p-6 rounded-3xl bg-[#4A3021]/80 dark:bg-[#2B1A12]/40 border border-accent/20 italic text-foreground font-serif text-base leading-relaxed">
                 "Today, Fiji Dental Care serves patients of all ages from Hosur and the wider Chennai region, offering everything from routine check-ups and paediatric care to advanced implant and cosmetic dentistry, all under one roof."
               </div>
             </motion.div>
@@ -305,7 +299,7 @@ export default function AboutPage() {
 
         {/* ─── 3. Our Mission ─── */}
 
-        <section className="py-16 sm:py-20 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 border-b border-border/40 relative">
+        <section className="py-16 sm:py-20 tone-light border-b border-border/40 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
               
@@ -330,7 +324,7 @@ export default function AboutPage() {
 
               <div className="lg:col-span-8 space-y-5 font-sans">
                 <motion.p
-                  className="text-sm font-bold text-foreground/70 uppercase tracking-widest pb-2"
+                  className="text-sm font-bold text-foreground uppercase tracking-widest pb-2"
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: "-100px" }}
@@ -342,7 +336,7 @@ export default function AboutPage() {
                   {beliefs.map((belief, idx) => (
                     <motion.div
                       key={idx}
-                      className="group p-6 rounded-2xl border border-border bg-[#FFF8F0]/90 dark:bg-[#2D2118]/30 flex items-start gap-5 shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300"
+                      className="group p-6 rounded-2xl border border-border bg-[#3A2519]/90 dark:bg-[#2B1A12]/40 flex items-start gap-5 shadow-sm hover:border-accent/30 hover:shadow-md transition-all duration-300"
                       initial="hidden"
                       whileInView="visible"
                       viewport={{ once: true, margin: "-80px" }}
@@ -379,22 +373,23 @@ export default function AboutPage() {
                 {/* Photo fills the card */}
                 <div className="relative aspect-[3/4] w-full">
                   <Image
-                    src="/images/dental_profile_aji.webp"
+                    src="/images/dr-ajila-theresita.png"
                     alt="Dr. Ajila Theresita MDS — Lead Dental Specialist at Fiji Dental Care"
                     fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
                     className="object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A120B]/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2B1A12]/80 via-transparent to-transparent" />
                 </div>
                 {/* Simple name overlay at bottom */}
                 <div className="absolute bottom-0 left-0 right-0 p-6">
                   <span className="text-[9px] font-bold tracking-widest text-accent uppercase flex items-center gap-1.5 mb-1.5">
                     <Award className="w-3 h-3" /> Lead Dental Specialist
                   </span>
-                  <h3 className="text-xl font-extrabold text-[#FFF8F0] font-serif leading-snug">
+                  <h3 className="text-xl font-extrabold text-[#FFF8ED] font-serif leading-snug">
                     Dr. Ajila Theresita F
                   </h3>
-                  <p className="text-xs text-[#E7D8C9]/70 font-sans mt-0.5">
+                  <p className="text-xs text-[#DCC7AC] font-sans mt-0.5">
                     MDS Prosthodontics · Dr. MGR University
                   </p>
                 </div>
@@ -433,7 +428,7 @@ export default function AboutPage() {
 
               <div className="pt-2 font-sans">
                 <Link href="/meet-the-doctor">
-                  <Button variant="premium" className="bg-[#4A3428] text-[#FFF8F0] dark:bg-[#FFF8F0] dark:text-[#4A3428] border border-[#C9A66B]/30 hover:bg-[#6B4F3F] hover:text-white font-bold shadow-xl shadow-black/10 px-8 py-5 rounded-2xl btn-magnetic transition-all duration-300 flex items-center gap-2">
+                  <Button variant="premium" className="bg-[#D6AD63] text-[#2B1A12] dark:bg-[#3A2519] dark:text-[#D6AD63] border border-[#D6AD63]/30 hover:bg-[#E8C77E] hover:text-[#2B1A12] font-bold shadow-xl shadow-black/10 px-8 py-5 rounded-2xl btn-magnetic transition-all duration-300 flex items-center gap-2">
                     Read Dr. Ajila's Full Profile <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
@@ -444,7 +439,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 5. Our Facility ─── */}
-        <section className="py-16 sm:py-20 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 border-b border-border/40 relative">
+        <section className="py-16 sm:py-20 tone-light border-b border-border/40 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
               
@@ -477,15 +472,15 @@ export default function AboutPage() {
                   variants={fadeRight}
                 >
                   <div className="aspect-video rounded-3xl overflow-hidden relative shadow-md">
-                    <Image src="/images/IMG-20260718-WA0021.jpg.jpeg" alt="Fiji Dental Care clinic interior" fill className="object-cover" />
+                    <Image src="/images/IMG-20260718-WA0021.jpg.jpeg" alt="Fiji Dental Care clinic interior" fill sizes="(min-width: 1024px) 28vw, 50vw" className="object-cover" />
                   </div>
                   <div className="aspect-video rounded-3xl overflow-hidden relative shadow-md">
-                    <Image src="/images/IMG-20260718-WA0024.jpg.jpeg" alt="Fiji Dental Care treatment area" fill className="object-cover" />
+                    <Image src="/images/IMG-20260718-WA0024.jpg.jpeg" alt="Fiji Dental Care treatment area" fill sizes="(min-width: 1024px) 28vw, 50vw" className="object-cover" />
                   </div>
                 </motion.div>
 
                 <motion.div
-                  className="p-7 md:p-9 rounded-3xl border border-border bg-[#FFF8F0] dark:bg-[#2D2118]/30 shadow-sm space-y-5"
+                  className="p-7 md:p-9 rounded-3xl border border-border bg-[#3A2519] dark:bg-[#2B1A12]/40 shadow-sm space-y-5"
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: "-100px" }}
@@ -533,15 +528,15 @@ export default function AboutPage() {
               return (
                 <motion.div
                   key={i}
-                  className="group p-8 rounded-[28px] border border-border bg-[#F8F3EB]/50 dark:bg-[#2D2118]/25 space-y-4 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 shadow-sm w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+                  className="group p-8 rounded-[28px] border border-border bg-[#4A3021]/50 dark:bg-[#2B1A12]/35 space-y-4 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 shadow-sm w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: "-80px" }}
                   variants={fadeIn}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors duration-300">
-                      <Icon className="w-5 h-5" />
+                    <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors duration-300">
+                      <Icon className="w-6 h-6" strokeWidth={1.5} />
                     </div>
                     <span className="text-[10px] font-bold text-accent/60 font-serif tracking-widest">0{i + 1}</span>
                   </div>
@@ -554,7 +549,7 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 7. Our Values ─── */}
-        <section className="py-16 sm:py-20 bg-[#F8F3EB]/40 dark:bg-[#2D2118]/10 border-b border-border/40 relative">
+        <section className="py-16 sm:py-20 tone-light border-b border-border/40 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <motion.div
@@ -577,7 +572,7 @@ export default function AboutPage() {
               {values.map((v, i) => (
                 <motion.div
                   key={i}
-                  className="group relative p-8 rounded-[28px] border border-border bg-[#FFF8F0] dark:bg-[#2D2118]/30 space-y-3 hover:border-accent/25 hover:shadow-md transition-all duration-300 shadow-sm overflow-hidden"
+                  className="group relative p-8 rounded-[28px] border border-border bg-[#3A2519] dark:bg-[#2B1A12]/40 space-y-3 hover:border-accent/25 hover:shadow-md transition-all duration-300 shadow-sm overflow-hidden"
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: "-80px" }}
@@ -618,32 +613,33 @@ export default function AboutPage() {
         </section>
 
         {/* ─── 9. Closing CTA Banner ─── */}
-        <section className="py-20 bg-[#2D2118] text-white border-t border-[#4A3428] relative overflow-hidden text-center">
+        <section className="py-20 bg-[#2B1A12] text-white border-t border-[#9A7545] relative overflow-hidden text-center">
           <div className="absolute inset-0 z-0">
             <Image
               src="/images/IMG-20260718-WA0019.jpg.jpeg"
               alt="Fiji Dental Care Interior"
               fill
+              sizes="100vw"
               className="object-cover object-center opacity-40 brightness-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#2D2118]/70 via-[#2D2118]/50 to-[#1A120B]/80" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#4A3021]/70 via-[#4A3021]/50 to-[#2B1A12]/80" />
           </div>
           
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-7">
             <h2 className="text-4xl md:text-5xl font-extrabold font-serif leading-tight">
               Experience Specialist<br/>Dental Care, Close to Home
             </h2>
-            <p className="text-sm md:text-base text-[#E7D8C9]/80 max-w-xl mx-auto font-sans leading-relaxed">
+            <p className="text-sm md:text-base text-[#DCC7AC] max-w-xl mx-auto font-sans leading-relaxed">
               Book a consultation with Dr. Ajila Theresita and discover the Fiji Dental Care difference.
             </p>
             <div className="pt-2 font-sans flex flex-wrap justify-center items-center gap-4">
               <Link href="/appointment">
-                <button className="bg-accent hover:bg-accent/90 text-[#1A120B] font-bold px-9 py-4 rounded-2xl text-sm transition-all duration-300 btn-magnetic shadow-lg shadow-accent/20">
+                <button className="bg-accent hover:bg-accent/90 text-[#2B1A12] font-bold px-9 py-4 rounded-2xl text-sm transition-all duration-300 btn-magnetic shadow-lg shadow-accent/20">
                   Book an Appointment
                 </button>
               </Link>
               <Link href="/meet-the-doctor">
-                <button className="border-2 border-[#E7D8C9] text-[#E7D8C9] hover:bg-[#E7D8C9] hover:text-[#2D2118] font-bold px-9 py-4 rounded-2xl text-sm flex items-center gap-2 transition-all duration-300">
+                <button className="border-2 border-[#9A7545] text-[#DCC7AC] hover:bg-[#F0E3D1] hover:text-[#FFF8ED] font-bold px-9 py-4 rounded-2xl text-sm flex items-center gap-2 transition-all duration-300">
                   Meet Dr. Ajila <ArrowRight className="w-4 h-4" />
                 </button>
               </Link>
